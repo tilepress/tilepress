@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self';">
+  <title>TilePress — Send it once. Leave no trace.</title>
+  <meta name="description" content="Zero-knowledge encrypted notes, screenshots, and short clips. Keys live inside your URL fragment and never touch the server.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tilepress.app/">
+  <meta property="og:title" content="TilePress — Send it once. Leave no trace.">
+  <meta property="og:description" content="Encrypted notes, media drops up to 15 MB, and unlimited Live P2P transfer. Zero accounts, zero cookies, RAM-only burn-after-read.">
+  <meta property="og:url" content="https://tilepress.app/">
+  <meta property="og:image" content="https://tilepress.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TilePress — Send it once. Leave no trace.">
+  <meta name="twitter:description" content="Zero-knowledge encrypted notes, media, and unlimited WebRTC P2P file transfer.">
+  <meta name="twitter:image" content="https://tilepress.app/og.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TilePress","url":"https://tilepress.app/","applicationCategory":"SecurityApplication","operatingSystem":"Web Browser","description":"Zero-knowledge encrypted notes, media drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfer.","author":{"@type":"Person","name":"N. Vermeer"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TilePress">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='11' y='11' width='19' height='19' rx='4' fill='%23ffffff'/%3E%3Crect x='34' y='11' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='11' y='34' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='34' y='34' width='19' height='19' rx='4' fill='%23c84b31'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #faf9f5;
+  --surface-3: #efeeea;
+  --line: #e2e0d8;
+  --line-strong: #c9c6bc;
+  --ink: #111111;
+  --ink-2: #5e5c56;
+  --ink-3: #8a877f;
+  --vermilion: #c84b31;
+  --vermilion-soft: rgba(200, 75, 49, 0.1);
+  --ok: #1b6b4d;
+  --ok-soft: rgba(27, 107, 77, 0.08);
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { min-height: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.5; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+
+/* Full-bleed Swiss Top Bar */
+.topbar-wrap { width: 100%; border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); }
+.nav { width: 100%; max-width: 720px; margin: 0 auto; padding: 15px max(24px, env(safe-area-inset-right)) 15px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); user-select: none; cursor: pointer; }
+.brand-name { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.tabs { display: inline-flex; align-items: center; gap: 22px; }
+.tab {
+  position: relative; border: 0; background: transparent; color: var(--ink-2);
+  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500;
+  padding: 6px 0; cursor: pointer; transition: color 0.16s var(--ease);
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); font-weight: 600; }
+.tab.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ink);
+}
+.nav-sep { width: 1px; height: 14px; background: var(--line-strong); }
+.nav-clear {
+  border: 0; background: transparent; color: var(--ink-2);
+  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  padding: 6px 0; transition: color 0.16s var(--ease);
+}
+.nav-clear:hover { color: var(--vermilion); }
+.lang-select {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  border-radius: 6px; padding: 3px 6px; outline: none; cursor: pointer;
+}
+.lang-select:hover, .lang-select:focus { border-color: var(--ink); color: var(--ink); }
+
+/* Centered Editorial Column */
+.app { width: 100%; max-width: 720px; margin: 0 auto; padding: 34px max(24px, env(safe-area-inset-right)) 52px max(24px, env(safe-area-inset-left)); flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.app.compact-mode { justify-content: center; padding-top: 24px; padding-bottom: 48px; }
+
+/* Hero + Large Rubber Stamp Seal */
+.hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; min-width: 0; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2);
+}
+.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); flex-shrink: 0; }
+.hero h1 {
+  font-family: var(--font-serif); font-size: clamp(2.1rem, 4.8vw, 2.95rem);
+  font-weight: 400; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink);
+  text-wrap: balance;
+}
+.hero p { max-width: 52ch; font-size: 1rem; line-height: 1.56; color: var(--ink-2); }
+.hero-title-row { display: block; width: 100%; }
+.stamp-callout-row {
+  display: flex; justify-content: flex-end; width: 100%;
+  margin-top: -4px; margin-bottom: -10px; padding-right: 122px;
+}
+.stamp-callout {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-serif); font-style: italic; font-size: 0.92rem;
+  color: var(--vermilion); opacity: 0.88; cursor: pointer; user-select: none;
+  transition: opacity 0.16s ease, transform 0.2s var(--ease);
+}
+.stamp-callout:hover { opacity: 1; transform: translateX(3px); }
+
+.hero-stamp {
+  position: absolute; bottom: -2px; right: 0;
+  border: 0; background: transparent; padding: 0; flex-shrink: 0;
+  width: 106px; height: 106px; cursor: pointer;
+  transform: rotate(-10deg);
+  transition: transform 0.24s var(--ease), filter 0.2s ease;
+  filter: drop-shadow(0 3px 10px rgba(17, 17, 17, 0.07));
+}
+.hero-stamp svg { width: 106px; height: 106px; }
+.hero-stamp:hover { transform: rotate(0deg) scale(1.04); }
+.hero-stamp:active { transform: rotate(0deg) scale(0.95); }
+.hero-stamp.pop { animation: stampPop 0.28s var(--ease); }
+@keyframes stampPop {
+  0% { transform: rotate(-10deg) scale(1.08); }
+  45% { transform: rotate(-10deg) scale(0.93); }
+  100% { transform: rotate(-10deg) scale(1); }
+}
+
+@media (max-width: 620px) {
+  .hero p { padding-right: 88px; }
+  .hero-stamp { right: 0; bottom: 0; width: 76px; height: 76px; }
+  .hero-stamp svg { width: 76px; height: 76px; }
+  .stamp-callout-row { display: none; }
+}
+
+/* Crisp Pure-White Composer Card */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+}
+.card:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.12); }
+.drop-active { border: 1.5px dashed var(--vermilion) !important; background: #fffdfb !important; box-shadow: 0 0 0 3px var(--vermilion-soft) !important; }
+.pane { display: none; flex-direction: column; animation: enter 0.2s var(--ease); }
+.pane.active { display: flex; }
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.composer-pad { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 14px; }
+.lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lbl-mono { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lbl-hint { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); }
+.lbl-tools { display: inline-flex; align-items: center; gap: 10px; }
+.mono-pill {
+  border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2);
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
+  padding: 2px 7px; border-radius: 5px; cursor: pointer; transition: all 0.14s ease;
+}
+.mono-pill:hover { border-color: var(--ink); color: var(--ink); }
+.mono-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+textarea.msg-area {
+  width: 100%; min-height: 158px; border: 0; background: transparent; color: var(--ink);
+  font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; resize: vertical; outline: none;
+}
+textarea.msg-area.is-mono { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.6; }
+textarea.msg-area::placeholder { color: #73706a; }
+
+textarea.code {
+  width: 100%; min-height: 126px; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); color: var(--ink); font-family: var(--font-mono);
+  font-size: 0.82rem; padding: 13px 14px; resize: vertical; outline: none;
+}
+textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { border-color: var(--ink); }
+
+.attach-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+.attach-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px;
+  border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface);
+  color: var(--ink); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500;
+  cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
+}
+.attach-btn:hover { border-color: var(--ink); background: var(--surface-2); }
+.attach-btn svg { width: 14px; height: 14px; }
+.attach-info { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); }
+
+.quota-bar { width: 100%; height: 3px; background: var(--surface-3); overflow: hidden; border-radius: 999px; }
+.quota-fill { height: 100%; width: 0%; background: var(--ink); transition: width 0.22s var(--ease); }
+.quota-fill.warn { background: var(--vermilion); }
+
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.thumbs:empty { display: none; }
+.thumb { position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-tag { position: absolute; left: 4px; top: 4px; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; color: #fff; background: var(--ink); padding: 1px 4px; border-radius: 3px; }
+.thumb-file { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px 20px; text-align: center; background: var(--surface-2); }
+.thumb-ext { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.05em; color: var(--vermilion); background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.25); padding: 2px 6px; border-radius: 4px; }
+.thumb-fname { width: 100%; font-family: var(--font-mono); font-size: 0.58rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thumb-sz { position: absolute; left: 4px; bottom: 4px; font-family: var(--font-mono); font-size: 0.58rem; color: #fff; background: rgba(17,17,17,0.72); padding: 1px 4px; border-radius: 3px; }
+.thumb-rm { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 4px; border: 0; background: rgba(17,17,17,0.78); color: #fff; font-size: 0.85rem; line-height: 1; cursor: pointer; }
+.thumb-rm:hover { background: var(--vermilion); }
+
+/* Hairline 3-Column Swiss Control Strip */
+.opts-strip { display: grid; grid-template-columns: 1.25fr 1fr 1fr; border-top: 1px solid var(--line); }
+@media (max-width: 620px) { .opts-strip { grid-template-columns: 1fr; } }
+.opt-cell { padding: 14px 20px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--line); }
+.opt-cell:last-child { border-right: 0; }
+@media (max-width: 620px) { .opt-cell { border-right: 0; border-bottom: 1px solid var(--line); } .opt-cell:last-child { border-bottom: 0; } }
+
+.pass-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pass-inline input { width: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 0.9rem; outline: none; padding: 2px 0; }
+.pass-inline input::placeholder { color: var(--ink-3); }
+.eye { border: 0; background: transparent; color: var(--ink-3); cursor: pointer; padding: 2px; display: flex; }
+.eye:hover { color: var(--ink); }
+
+.opt-cell select { width: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 0.92rem; font-weight: 500; outline: none; cursor: pointer; padding: 2px 0; }
+
+.policy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; user-select: none; }
+.policy-label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+.switch { position: relative; width: 38px; height: 22px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: background 0.18s var(--ease); }
+.slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform 0.18s var(--ease); }
+.switch input:checked + .slider { background: var(--vermilion); }
+.switch input:checked + .slider::before { transform: translateX(16px); }
+
+/* Bottom Action Row */
+.action-strip { padding: 14px 22px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); }
+.local-note { display: inline-flex; align-items: center; gap: 7px; font-size: 0.83rem; color: var(--ink-2); }
+.local-note svg { width: 14px; height: 14px; color: var(--ink-3); }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.15s var(--ease); white-space: nowrap; text-decoration: none; }
+.btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface-2); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--ink); color: #ffffff; border-color: var(--ink); font-weight: 550; }
+.btn-primary:hover:not(:disabled) { background: #2a2a2a; border-color: #2a2a2a; }
+.btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink-2); }
+.btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); background: var(--surface-2); }
+.btn-demo { background: var(--vermilion-soft); border-color: rgba(200,75,49,0.34); color: #9c331e; font-weight: 600; }
+.btn-demo:hover:not(:disabled) { background: rgba(200,75,49,0.16); border-color: var(--vermilion); color: #7c2413; }
+.btn-danger { background: transparent; border-color: rgba(200,75,49,0.34); color: #9c331e; }
+.btn-danger:hover:not(:disabled) { background: var(--vermilion); border-color: var(--vermilion); color: #ffffff; }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 0.8rem; border-radius: 7px; }
+
+.status { margin: 0 22px 14px; font-size: 0.82rem; padding: 9px 12px; border-radius: 7px; display: none; }
+.status.show { display: block; }
+.status.err { background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.28); color: #8c2a17; }
+.status.ok { background: var(--ok-soft); border: 1px solid rgba(27,107,77,0.25); color: var(--ok); }
+.status-link { display: inline-block; margin-left: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Output Link Box */
+.output { display: none; flex-direction: column; gap: 11px; padding: 16px 22px 20px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.output.show { display: flex; }
+.short-box { background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.88rem; font-weight: 500; color: var(--ink); text-align: center; word-break: break-all; user-select: all; }
+.qr-box { display: flex; justify-content: center; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.qr-box svg { display: block; border-radius: 6px; }
+.out-code { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
+.proof-toggle { background: transparent; border: 0; color: var(--ink-2); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+.proof-toggle:hover { color: var(--ink); }
+
+.key-box { display: none; flex-direction: column; gap: 8px; padding: 13px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line-strong); }
+.key-box.show { display: flex; }
+.key-box input { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; font-size: 0.9rem; outline: none; }
+
+/* Live P2P */
+.p2p-wrap { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.p2p-zone { border: 1px dashed var(--ink-3); border-radius: var(--radius-sm); background: var(--surface-2); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease; }
+.p2p-zone:hover { border-color: var(--ink); background: var(--surface); }
+.p2p-icon { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.p2p-zone strong { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--ink); }
+.p2p-zone span { font-size: 0.85rem; color: var(--ink-2); max-width: 44ch; }
+.p2p-panel { display: none; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.p2p-panel.show { display: flex; }
+.p2p-file-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.p2p-fname { font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p2p-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); white-space: nowrap; }
+.p2p-state { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-2); }
+.p2p-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+.p2p-dot.live { background: var(--vermilion); }
+.p2p-dot.err { background: #a82020; }
+.p2p-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.p2p-fill { height: 100%; width: 0%; background: var(--vermilion); transition: width 0.12s linear; }
+.p2p-recv-list { display: flex; flex-direction: column; gap: 6px; }
+.p2p-recv-list.hidden { display: none; }
+.p2p-recv-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+
+/* Reader */
+.reader { display: none; flex-direction: column; gap: 18px; padding: 22px; }
+.reader.show { display: flex; }
+.reader-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.reader-pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--vermilion); background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.24); padding: 4px 10px; border-radius: 999px; }
+.reader-body { max-width: 62ch; margin: 4px auto 0; width: 100%; font-size: 1.03rem; line-height: 1.82; color: var(--ink); word-wrap: break-word; }
+.reader-body.serif { font-family: var(--font-serif); font-size: 1.12rem; }
+.reader-body h1, .reader-body h2, .reader-body h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.015em; line-height: 1.24; margin: 1.3em 0 0.45em; }
+.reader-body h1:first-child, .reader-body h2:first-child, .reader-body h3:first-child { margin-top: 0; }
+.reader-body h1 { font-size: 1.7rem; }
+.reader-body h2 { font-size: 1.35rem; }
+.reader-body h3 { font-size: 1.14rem; }
+.reader-body p { margin-bottom: 0.95em; }
+.reader-body ul, .reader-body ol { margin: 0.5em 0 1em 1.4em; }
+.reader-body li { margin-bottom: 0.35em; }
+.reader-body blockquote { border-left: 2px solid var(--ink); padding: 4px 14px; color: var(--ink-2); margin: 1em 0; font-style: italic; }
+.reader-body code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surface-3); padding: 2px 5px; border-radius: 4px; }
+.reader-body pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 13px 15px; overflow-x: auto; margin: 1em 0; }
+.reader-body pre code { background: transparent; padding: 0; }
+.reader-body hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
+.reader-body a { color: var(--ink); text-underline-offset: 3px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.gallery:empty { display: none; }
+.gal-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.gal-item img, .gal-item video { width: 100%; max-height: 460px; object-fit: contain; background: #141414; display: block; }
+.gal-file-card { padding: 26px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: var(--surface-2); }
+.gal-file-badge { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--vermilion); background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.28); padding: 6px 12px; border-radius: 6px; }
+.gal-file-sz { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
+.gal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); background: var(--surface); }
+.gal-name { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-cta { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Swiss 3-Column Trust Ledger */
+.trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+@media (max-width: 620px) { .trust-strip { grid-template-columns: 1fr; gap: 18px; } }
+.trust-item { border-top: 1px solid var(--line-strong); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.trust-item strong { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.trust-item span { font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
+
+/* Bottom Editorial Footer */
+.footer-wrap { width: 100%; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); }
+.footer { width: 100%; max-width: 720px; margin: 0 auto; padding: 18px max(24px, env(safe-area-inset-right)) 18px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--ink-3); }
+.footer-links { display: flex; gap: 20px; }
+.foot { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
+.hidden { display: none; }
+
+.toast { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(12px); background: var(--ink); color: #fff; font-size: 0.8rem; font-weight: 500; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.2s var(--ease); z-index: 100; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (pointer: coarse) {
+  .thumb-rm { width: 30px; height: 30px; font-size: 1rem; border-radius: 6px; }
+  .mono-pill { padding: 5px 10px; font-size: 0.72rem; }
+  .eye { padding: 6px; }
+}
+
+@media (max-width: 520px) {
+  .nav { padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); gap: 10px; }
+  .nav-right { gap: 12px; width: 100%; justify-content: space-between; }
+  .tabs { gap: 14px; }
+  .tab, .nav-clear { font-size: 0.84rem; }
+  .app { padding: 24px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); gap: 22px; }
+  .composer-pad { padding: 16px; }
+  .action-strip { padding: 12px 16px; }
+  .action-strip .btn-group { width: 100%; }
+  .action-strip .btn-group .btn { flex: 1; }
+  .opt-cell { padding: 12px 16px; }
+  .footer { padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
+  textarea, input[type="password"], input[type="text"], select { font-size: 16px !important; }
+}
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="nav">
+      <div id="brandBtn" class="brand">
+        <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" style="display:block;flex-shrink:0;">
+          <rect x="1" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="13.25" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="25.5" y="1" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
+          <rect x="1" y="13.25" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
+          <rect x="13.25" y="13.25" width="9.5" height="9.5" rx="2" fill="#c84b31"/>
+          <rect x="25.5" y="13.25" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="1" y="25.5" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="13.25" y="25.5" width="9.5" height="9.5" rx="2" fill="#a8a59e"/>
+          <rect x="25.5" y="25.5" width="9.5" height="9.5" rx="2" fill="#e9e7e0" stroke="#c9c6bc" stroke-width="1"/>
+        </svg>
+        <span class="brand-name">TilePress</span>
+      </div>
+      <div class="nav-right">
+        <nav class="tabs" aria-label="Mode">
+          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Drop</button>
+          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live P2P</button>
+          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open</button>
+        </nav>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" id="clearBtn" class="nav-clear" data-i18n="clear">Clear</button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="pt">PT</option>
+          <option value="ru">RU</option>
+          <option value="tr">TR</option>
+        </select>
+      </div>
+    </header>
+  </div>
+
+  <main class="app">
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge"><span class="pulse-dot"></span><span data-i18n="kicker">ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL</span></span>
+        <div class="hero-title-row">
+          <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
+        </div>
+        <div class="stamp-callout-row">
+          <span class="stamp-callout" id="stampCallout">
+            <span data-i18n="pickTimeCallout">Pick time</span>
+            <svg viewBox="0 0 68 18" width="60" height="16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 11 C 20 14, 44 12, 64 6"/>
+              <path d="M58 4 L 64.5 5.8 L 60.5 11.5"/>
+            </svg>
+          </span>
+        </div>
+        <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
+      </div>
+      <button type="button" id="ttlStamp" class="hero-stamp" aria-label="Change expiration time" title="Click to change expiration">
+        <svg viewBox="0 0 140 140" width="116" height="116">
+          <defs>
+            <path id="stampRingPath" d="M 70,70 m -49,0 a 49,49 0 1,1 98,0 a 49,49 0 1,1 -98,0"/>
+          </defs>
+          <circle cx="70" cy="70" r="64" fill="#f7f6f2" stroke="#c84b31" stroke-width="2.6"/>
+          <circle cx="70" cy="70" r="59" fill="none" stroke="#c84b31" stroke-width="0.9"/>
+          <circle cx="70" cy="70" r="39" fill="none" stroke="#c84b31" stroke-width="1"/>
+          <text fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="1.2">
+            <textPath id="stampRingText" href="#stampRingPath" startOffset="0%">MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ •</textPath>
+          </text>
+          <text id="ttlStampNum" x="70" y="70" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, Cambria, serif" font-size="36" font-weight="600">1</text>
+          <text id="ttlStampUnit" x="70" y="88" text-anchor="middle" fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">HOUR</text>
+        </svg>
+      </button>
+    </section>
+
+    <section id="mainCard" class="card">
+      <div id="pane-write" class="pane active">
+        <div class="composer-pad">
+          <div class="lbl-row">
+            <label class="lbl-mono" for="writeInput" data-i18n="msgLabel">MESSAGE</label>
+            <div class="lbl-tools">
+              <span class="lbl-hint" data-i18n="msgHint">Markdown · paste screenshots with Ctrl+V</span>
+              <button type="button" id="msgMonoBtn" class="mono-pill" title="Toggle monospace font">Mono</button>
+            </div>
+          </div>
+          <textarea id="writeInput" class="msg-area" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
+
+          <div class="attach-bar">
+            <button type="button" id="addImgBtn" class="attach-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              <span data-i18n="attach">Attach file</span>
+            </button>
+            <input type="file" id="imgInput" class="hidden" multiple>
+            <span id="attachInfo" class="attach-info" data-i18n="attachHint">Images, video &amp; files · 15 MB max</span>
+          </div>
+          <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
+          <div id="thumbs" class="thumbs"></div>
+        </div>
+
+        <div class="opts-strip">
+          <div class="opt-cell">
+            <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSPHRASE</label>
+            <div class="pass-inline">
+              <input type="password" id="writeKey" data-i18n-ph="passPh" placeholder="Optional extra lock" autocomplete="off">
+              <button type="button" class="eye" data-toggle="writeKey" aria-label="Toggle visibility">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="opt-cell">
+            <label class="lbl-mono" for="ttlSelect" data-i18n="expLabel">EXPIRES</label>
+            <select id="ttlSelect" aria-label="Expiration">
+              <option value="5" data-i18n="ttl5">5 min</option>
+              <option value="15" data-i18n="ttl15">15 min</option>
+              <option value="30" data-i18n="ttl30">30 min</option>
+              <option value="60" selected data-i18n="ttl60">1 hour</option>
+              <option value="180" data-i18n="ttl180">3 hours</option>
+              <option value="1440" data-i18n="ttl1440">24 hours</option>
+            </select>
+          </div>
+
+          <div class="opt-cell">
+            <span class="lbl-mono" data-i18n="policyLabel">POLICY</span>
+            <label class="policy-row" title="Stored in RAM only, deleted on first view">
+              <span class="policy-label" data-i18n="burnLabel">Burn after read</span>
+              <span class="switch">
+                <input type="checkbox" id="burnToggle" checked>
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="action-strip">
+          <span class="local-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
+          </span>
+          <div class="btn-group">
+            <button type="button" id="offlineBtn" class="btn btn-ghost" data-i18n="offlineBtn">Offline code</button>
+            <button type="button" id="shortBtn" class="btn btn-primary" data-i18n="createBtn">Create secure link →</button>
+          </div>
+        </div>
+
+        <div id="writeStatus" class="status" role="status"></div>
+
+        <div id="outBox" class="output">
+          <div id="shortUrlBox" class="short-box hidden"></div>
+          <div class="row">
+            <span id="outInfo" class="foot"></span>
+            <div class="btn-group">
+              <button type="button" id="copyMainBtn" class="btn btn-sm" data-i18n="copyLink">Copy link</button>
+              <button type="button" id="qrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
+              <button type="button" id="downloadBtn" class="btn btn-ghost btn-sm" data-i18n="dlTxt">Download .txt</button>
+              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Destroy</button>
+            </div>
+          </div>
+          <div id="qrBox" class="qr-box hidden"></div>
+          <div id="outCode" class="out-code hidden"></div>
+          <button type="button" id="proofToggle" class="proof-toggle hidden" data-i18n="proofToggle">See what the server saw</button>
+          <div id="proofBox" class="out-code hidden"></div>
+        </div>
+      </div>
+
+      <div id="pane-p2p" class="pane">
+        <div class="p2p-wrap">
+          <div id="p2pDropZone" class="p2p-zone" role="button" tabindex="0" aria-label="Choose a file to send directly peer-to-peer">
+            <div class="p2p-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <strong data-i18n="p2pTitle">Drop any file for direct P2P transfer</strong>
+            <span data-i18n="p2pSub">No file size limit. Streamed device-to-device with WebRTC DTLS encryption — never stored online. Keep this tab open until transfer finishes.</span>
+            <input type="file" id="p2pFileInput" class="hidden" multiple>
+          </div>
+
+          <div id="p2pPanel" class="p2p-panel">
+            <div class="p2p-file-row">
+              <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
+              <span id="p2pFileSize" class="p2p-meta">—</span>
+            </div>
+            <div id="p2pLinkBox" class="short-box hidden"></div>
+            <div id="p2pQrBox" class="qr-box hidden"></div>
+            <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
+            <div class="row">
+              <span class="p2p-state"><span id="p2pDot" class="p2p-dot"></span><span id="p2pStatusText" data-i18n="p2pIdle">Idle</span></span>
+              <span id="p2pSpeed" class="p2p-meta"></span>
+            </div>
+            <div id="p2pRecvList" class="p2p-recv-list hidden"></div>
+            <div class="row">
+              <div class="btn-group">
+                <button type="button" id="p2pCopyBtn" class="btn btn-sm hidden" data-i18n="copyLink">Copy link</button>
+                <button type="button" id="p2pQrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
+                <button type="button" id="p2pDiskBtn" class="btn btn-ghost btn-sm hidden" data-i18n="p2pDiskBtn">Stream to disk</button>
+                <a id="p2pSaveBtn" class="btn btn-primary btn-sm hidden" download data-i18n="p2pSave">Save file</a>
+              </div>
+              <button type="button" id="p2pStopBtn" class="btn btn-ghost btn-sm" data-i18n="p2pStop">Stop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-read" class="pane">
+        <div class="composer-pad">
+          <div class="lbl-row">
+            <label class="lbl-mono" for="codeInput" data-i18n="openLabel">LINK, ID, OR OFFLINE CODE</label>
+            <span class="lbl-hint" data-i18n="openHint">Ctrl+V or drop file</span>
+          </div>
+          <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="Paste https://tilepress.app/#… or an offline ~… code"></textarea>
+          <div id="keyBox" class="key-box">
+            <label class="lbl-mono" for="readKey" data-i18n="readPassLabel">PASSPHRASE REQUIRED</label>
+            <div class="pass-inline">
+              <input type="password" id="readKey" data-i18n-ph="readPassPh" placeholder="Enter passphrase" autocomplete="off">
+              <button type="button" class="eye" data-toggle="readKey" aria-label="Toggle visibility">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="readStatus" class="status" role="status"></div>
+        <div class="action-strip">
+          <div class="btn-group">
+            <button type="button" id="fileBtn" class="btn btn-ghost btn-sm" data-i18n="chooseFile">Choose file</button>
+            <button type="button" id="demoBtn" class="btn btn-demo btn-sm" data-i18n="tryDemo">Try demo</button>
+            <input type="file" id="fileInput" class="hidden" accept=".txt,.tp,text/plain">
+          </div>
+          <button type="button" id="openBtn" class="btn btn-primary" data-i18n="openBtn">Decrypt &amp; open</button>
+        </div>
+      </div>
+
+      <div id="readerView" class="reader">
+        <div class="reader-bar">
+          <span id="readerBadge" class="reader-pill" data-i18n="decryptedBadge">Decrypted locally</span>
+          <div class="btn-group">
+            <button type="button" id="fontBtn" class="btn btn-ghost btn-sm">Aa Serif</button>
+            <button type="button" id="copyTextBtn" class="btn btn-sm" data-i18n="copyText">Copy text</button>
+            <button type="button" id="closeReaderBtn" class="btn btn-primary btn-sm" data-i18n="close">Close</button>
+          </div>
+        </div>
+        <article id="readerBody" class="reader-body"></article>
+        <div id="readerGallery" class="gallery"></div>
+        <div class="reader-cta">
+          <span data-i18n="ctaNote">Decrypted entirely in your browser.</span>
+          <button type="button" id="sendNewBtn" class="btn btn-sm" data-i18n="sendBack">Send a note back →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Privacy guarantees">
+      <div class="trust-item">
+        <strong data-i18n="t1Title">01 / Keys stay in #hash</strong>
+        <span data-i18n="t1Desc">Fragments never cross HTTP. Even a database dump reveals nothing.</span>
+      </div>
+      <div class="trust-item">
+        <strong data-i18n="t2Title">02 / RAM-only burn notes</strong>
+        <span data-i18n="t2Desc">Burn-after-read messages skip disk and vanish on first open.</span>
+      </div>
+      <div class="trust-item">
+        <strong data-i18n="t3Title">03 / No accounts or cookies</strong>
+        <span data-i18n="t3Desc">Zero tracking, zero localStorage. Open, send, done.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-wrap">
+    <footer class="footer">
+      <span data-i18n="footerLeft">TILEPRESS // ZERO-KNOWLEDGE ENCRYPTED TRANSFER</span>
+      <div class="footer-links">
+        <span>AES-GCM</span>
+        <span>WebRTC DTLS</span>
+        <a href="/about#cli-mcp" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">CLI &amp; MCP</a>
+        <a href="/about#pricing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pricing</a>
+        <a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">About</a>
+        <a href="/terms" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script>
+(() => {
+  'use strict';
+
+  /* --- i18n.js --- */
+const I18N = {
+  en: {
+    tabDrop: 'Drop', tabP2p: 'Live P2P', tabOpen: 'Open', clear: 'Clear',
+    kicker: 'ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL',
+    heroTitle: 'Send it once. Leave no trace.',
+    pickTimeCallout: 'Pick time',
+    heroSub: 'Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.',
+    msgLabel: 'MESSAGE', msgHint: 'Markdown · paste screenshots with Ctrl+V',
+    msgPh: 'Write an encrypted note, paste a secret, or drop files...',
+    attach: 'Attach file', attachHint: 'Images, video & files · 15 MB max',
+    passLabel: 'PASSPHRASE', passPh: 'Optional extra lock',
+    expLabel: 'EXPIRES', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 hour', ttl180: '3 hours', ttl1440: '24 hours',
+    policyLabel: 'POLICY', burnLabel: 'Burn after read',
+    localNote: 'Encrypted locally before upload', offlineNote: 'Offline file mode',
+    offlineBtn: 'Offline code', genOfflineBtn: 'Generate code →', createBtn: 'Create secure link →',
+    copyLink: 'Copy link', qrBtn: 'QR', dlTxt: 'Download .txt', dlMedia: 'Download', revokeBtn: 'Destroy', revokedToast: 'Link destroyed', revokeErr: 'Could not destroy link', expiresIn: '{t} left', expiredTag: 'Expired',
+    proofToggle: 'See what the server saw',
+    p2pTitle: 'Drop any file for direct P2P transfer',
+    p2pSub: 'No file size limit. Streamed device-to-device with WebRTC DTLS encryption — never stored online. Keep this tab open until transfer finishes.',
+    p2pIdle: 'Idle', p2pSave: 'Save file', p2pDiskBtn: 'Stream to disk', p2pStop: 'Stop',
+    openLabel: 'LINK, ID, OR OFFLINE CODE', openHint: 'Ctrl+V or drop file',
+    openPh: 'Paste https://tilepress.app/#… or an offline ~… code',
+    readPassLabel: 'PASSPHRASE REQUIRED', readPassPh: 'Enter passphrase',
+    chooseFile: 'Choose file', tryDemo: 'Try demo', openBtn: 'Decrypt & open',
+    decryptedBadge: 'Decrypted locally', badgeBurnRam: 'Decrypted · destroyed from RAM', badgeOffline: 'Decrypted offline',
+    copyText: 'Copy text', close: 'Close',
+    ctaNote: 'Decrypted entirely in your browser.', sendBack: 'Send a note back →',
+    t1Title: '01 / Keys stay in #hash', t1Desc: 'Fragments never cross HTTP. Even a database dump reveals nothing.',
+    t2Title: '02 / RAM-only burn notes', t2Desc: 'Burn-after-read messages skip disk and vanish on first open.',
+    t3Title: '03 / No accounts or cookies', t3Desc: 'Zero tracking, zero localStorage. Open, send, done.',
+    footerLeft: 'TILEPRESS // ZERO-KNOWLEDGE ENCRYPTED TRANSFER',
+    quotaUsed: '{n} file(s) · {used} / 15 MB ({free} left)',
+    errTooLarge: 'File too large ({free} remaining)', sendViaP2p: 'Send via Live P2P →',
+    errPayloadLimit: 'Total payload exceeds 15 MB limit',
+    errWriteEmpty: 'Write a message or attach media first',
+    errWrongPass: 'Wrong passphrase', errInvalidCode: 'Invalid link or code',
+    errMissingKey: 'Missing link key', errInvalidKey: 'Invalid link key',
+    errNotFound: 'Not found, expired, or already burned',
+    errRateLimit: 'Too many requests — wait a minute',
+    errRamFull: 'RAM burn pool is full — try again shortly',
+    errConn: 'Connection error', errCreateLink: 'Could not create link',
+    errCreateCode: 'Could not generate code', errReadFile: 'Could not read file',
+    hintExistingCode: 'Looks like an existing code — switch to Open to decrypt it.',
+    burnFetchedPass: 'Burn note fetched — enter passphrase to unlock.',
+    passRequiredMsg: 'Passphrase required.',
+    burnGuardMsg: 'One-time burn note ready — click "Decrypt & open" to reveal and destroy it.',
+    outBurnRam: 'Burn (RAM)', outPassLocked: 'Passphrase locked', outAutoKey: 'Auto-keyed in #hash',
+    outOfflineCode: 'Offline code', outFiles: '{n} file(s)',
+    toastLinkCopied: 'Link copied to clipboard', toastLinkReady: 'Link ready',
+    toastCodeCopied: 'Code copied', toastCopied: 'Copied', toastCopyErr: 'Copy failed',
+    toastCleared: 'Cleared', toastAttached: '{n} file(s) attached',
+    p2pDiskActive: 'Streaming directly to disk', p2pSavedDisk: 'Saved directly to disk!',
+    p2pSending: 'Sending directly…', p2pDelivered: 'Delivered directly!', p2pDoneToast: 'Transfer complete',
+    p2pOnlineOnly: 'Live P2P requires online mode', p2pCreating: 'Creating channel…',
+    p2pWaiting: 'Waiting for receiver…', p2pCopied: 'P2P link copied',
+    p2pStreaming: 'Connected — streaming',
+    p2pFirewallErr: 'Firewall blocked direct P2P — use Drop for files ≤ 15 MB',
+    p2pDisconnected: 'Peer disconnected', p2pTransferErr: 'Transfer failed',
+    p2pPreparing: 'Connected — preparing file…', p2pChannelErr: 'Channel error',
+    p2pPeerJoined: 'Receiver joined — connecting…', p2pPeerClosed: 'Receiver closed connection',
+    p2pStartErr: 'Could not start P2P session', p2pConnecting: 'Connecting to sender…',
+    p2pJoining: 'Joining channel…', p2pReceiving: 'Receiving directly…',
+    p2pReadySave: 'Received — ready to save!', p2pRoomNotFound: 'Room not found or expired',
+    p2pStoppedToast: 'P2P session closed'
+  },
+  tr: {
+    tabDrop: 'Bırak', tabP2p: 'Canlı P2P', tabOpen: 'Aç', clear: 'Temizle',
+    kicker: 'SIFIR BİLGİ · OTOMATİK SİLİNMELİ · 15 MB HAVUZ',
+    heroTitle: 'Bir kez gönder. İz bırakma.',
+    pickTimeCallout: 'Süreyi seç',
+    heroSub: 'Şifreli not, ekran görüntüsü ve kısa video — anahtar yalnızca bağlantı sonunda kalır, sunucuya hiç ulaşmaz.',
+    msgLabel: 'MESAJ', msgHint: 'Markdown · ekran görüntüsü için Ctrl+V',
+    msgPh: 'Şifreli bir not yaz, özel bilgi yapıştır veya dosya bırak...',
+    attach: 'Dosya ekle', attachHint: 'Görsel, video ve dosyalar · maks. 15 MB',
+    passLabel: 'PAROLA', passPh: 'İsteğe bağlı ek kilit',
+    expLabel: 'SÜRE', ttl5: '5 dk', ttl15: '15 dk', ttl30: '30 dk', ttl60: '1 saat', ttl180: '3 saat', ttl1440: '24 saat',
+    policyLabel: 'KURAL', burnLabel: 'Tek okuma',
+    localNote: 'Yüklenmeden önce tarayıcıda şifrelenir', offlineNote: 'Çevrimdışı dosya modu',
+    offlineBtn: 'Çevrimdışı kod', genOfflineBtn: 'Kod üret →', createBtn: 'Güvenli link üret →',
+    copyLink: 'Linki kopyala', qrBtn: 'QR', dlTxt: '.txt indir', dlMedia: 'İndir', revokeBtn: 'İmha et', revokedToast: 'Link imha edildi', revokeErr: 'Link imha edilemedi', expiresIn: '{t} kaldı', expiredTag: 'Süresi doldu',
+    proofToggle: 'Sunucu ne gördü?',
+    p2pTitle: 'Doğrudan P2P aktarım için dosya bırak',
+    p2pSub: 'Boyut sınırı yok. WebRTC DTLS ile doğrudan cihazdan cihaza akar, sunucuya hiç yazılmaz. Aktarım bitene kadar bu sekmeyi açık tut.',
+    p2pIdle: 'Hazır', p2pSave: 'Dosyayı kaydet', p2pDiskBtn: 'Doğrudan diske yaz', p2pStop: 'Durdur',
+    openLabel: 'LİNK, ID VEYA ÇEVRİMDIŞI KOD', openHint: 'Ctrl+V veya dosya bırak',
+    openPh: 'https://tilepress.app/#… veya çevrimdışı ~… kodunu yapıştır',
+    readPassLabel: 'PAROLA GEREKLİ', readPassPh: 'Parolayı gir',
+    chooseFile: 'Dosya seç', tryDemo: 'Örnek aç', openBtn: 'Çöz ve aç',
+    decryptedBadge: 'Tarayıcıda çözüldü', badgeBurnRam: 'Çözüldü · RAM’den imha edildi', badgeOffline: 'Çevrimdışı çözüldü',
+    copyText: 'Metni kopyala', close: 'Kapat',
+    ctaNote: 'Tamamen tarayıcında çözüldü.', sendBack: 'Yeni not gönder →',
+    t1Title: '01 / Anahtar #hash içinde kalır', t1Desc: 'Parçalar HTTP ile gönderilmez. Veritabanı alınsa bile okunamaz.',
+    t2Title: '02 / RAM-only tek okuma', t2Desc: 'Tek okuma notları diske yazılmaz, ilk açılışta anında silinir.',
+    t3Title: '03 / Hesap ve çerez yok', t3Desc: 'İzleme yok, localStorage yok. Aç, gönder, çık.',
+    footerLeft: 'TILEPRESS // SIFIR BİLGİLİ ŞİFRELİ AKTARIM',
+    quotaUsed: '{n} dosya · {used} / 15 MB ({free} kaldı)',
+    errTooLarge: 'Dosya çok büyük ({free} yer kaldı)', sendViaP2p: 'Canlı P2P ile gönder →',
+    errPayloadLimit: 'Toplam boyut 15 MB sınırını aşıyor',
+    errWriteEmpty: 'Önce bir mesaj yazın veya medya ekleyin',
+    errWrongPass: 'Parola hatalı', errInvalidCode: 'Geçersiz link veya kod',
+    errMissingKey: 'Link anahtarı eksik', errInvalidKey: 'Geçersiz link anahtarı',
+    errNotFound: 'Bulunamadı, süresi doldu veya zaten okunup silindi',
+    errRateLimit: 'Çok fazla istek — lütfen bir dakika bekleyin',
+    errRamFull: 'RAM tek-okuma havuzu dolu — birazdan tekrar deneyin',
+    errConn: 'Bağlantı hatası', errCreateLink: 'Link oluşturulamadı',
+    errCreateCode: 'Kod üretilemedi', errReadFile: 'Dosya okunamadı',
+    hintExistingCode: 'Şifreli bir kod yapıştırdınız — çözmek için Aç sekmesine geçin.',
+    burnFetchedPass: 'Tek okumalık not alındı — açmak için parolayı girin.',
+    passRequiredMsg: 'Parola gerekli.',
+    burnGuardMsg: 'Tek okumalık RAM notu hazır — görüntüleyip imha etmek için "Çöz ve aç" butonuna tıklayın.',
+    outBurnRam: 'Tek okuma (RAM)', outPassLocked: 'Parola kilitli', outAutoKey: '#hash anahtarlı',
+    outOfflineCode: 'Çevrimdışı kod', outFiles: '{n} dosya',
+    toastLinkCopied: 'Link panoya kopyalandı', toastLinkReady: 'Link hazır',
+    toastCodeCopied: 'Kod kopyalandı', toastCopied: 'Kopyalandı', toastCopyErr: 'Kopyalanamadı',
+    toastCleared: 'Temizlendi', toastAttached: '{n} dosya eklendi',
+    p2pDiskActive: 'Doğrudan diske yazılıyor', p2pSavedDisk: 'Doğrudan diske kaydedildi!',
+    p2pSending: 'Doğrudan gönderiliyor…', p2pDelivered: 'Doğrudan iletildi!', p2pDoneToast: 'Aktarım tamamlandı',
+    p2pOnlineOnly: 'Canlı P2P çevrimiçi mod gerektirir', p2pCreating: 'Kanal açılıyor…',
+    p2pWaiting: 'Alıcı bekleniyor…', p2pCopied: 'P2P linki kopyalandı',
+    p2pStreaming: 'Bağlandı — aktarılıyor',
+    p2pFirewallErr: 'Güvenlik duvarı doğrudan P2P bağlantısını engelledi — ≤ 15 MB için Bırak sekmesini kullanın',
+    p2pDisconnected: 'Karşı taraf ayrıldı', p2pTransferErr: 'Aktarım başarısız',
+    p2pPreparing: 'Bağlandı — dosya hazırlanıyor…', p2pChannelErr: 'Kanal hatası',
+    p2pPeerJoined: 'Alıcı katıldı — bağlanılıyor…', p2pPeerClosed: 'Alıcı bağlantıyı kapattı',
+    p2pStartErr: 'P2P oturumu başlatılamadı', p2pConnecting: 'Göndericiye bağlanılıyor…',
+    p2pJoining: 'Kanala katılınıyor…', p2pReceiving: 'Doğrudan alınıyor…',
+    p2pReadySave: 'Alındı — kaydetmeye hazır!', p2pRoomNotFound: 'Oda bulunamadı veya süresi doldu',
+    p2pStoppedToast: 'P2P oturumu kapatıldı'
+  },
+  de: {
+    tabDrop: 'Senden', tabP2p: 'Live-P2P', tabOpen: 'Öffnen', clear: 'Leeren',
+    kicker: 'ZERO-KNOWLEDGE · SELBSTLÖSCHEND · 15 MB LIMIT',
+    heroTitle: 'Einmal senden. Keine Spuren.', pickTimeCallout: 'Zeit wählen',
+    heroSub: 'Verschlüsselte Notizen, Screenshots und kurze Clips — der Schlüssel bleibt im URL-Fragment und erreicht nie den Server.',
+    msgLabel: 'NACHRICHT', msgHint: 'Markdown · Screenshots mit Strg+V',
+    msgPh: 'Verschlüsselte Notiz schreiben oder Dateien ablegen...',
+    attach: 'Datei anhängen', attachHint: 'Bilder, Videos & Dateien · max. 15 MB',
+    passLabel: 'PASSWORT', passPh: 'Optionaler Zusatzschutz',
+    expLabel: 'ABLAUF', ttl5: '5 Min.', ttl15: '15 Min.', ttl30: '30 Min.', ttl60: '1 Std.', ttl180: '3 Std.', ttl1440: '24 Std.',
+    policyLabel: 'REGEL', burnLabel: 'Einmal lesen',
+    localNote: 'Lokal im Browser verschlüsselt', offlineNote: 'Offline-Dateimodus',
+    offlineBtn: 'Offline-Code', genOfflineBtn: 'Code erzeugen →', createBtn: 'Link erstellen →',
+    copyLink: 'Link kopieren', qrBtn: 'QR', dlTxt: '.txt laden', dlMedia: 'Laden', revokeBtn: 'Löschen', revokedToast: 'Link gelöscht', revokeErr: 'Konnte nicht löschen', expiresIn: 'noch {t}', expiredTag: 'Abgelaufen',
+    proofToggle: 'Was der Server sah',
+    p2pTitle: 'Datei für direkten P2P-Transfer ablegen',
+    p2pSub: 'Kein Größenlimit. Direkt von Gerät zu Gerät per WebRTC DTLS — nichts wird online gespeichert. Tab bis zum Ende offen lassen.',
+    p2pIdle: 'Bereit', p2pSave: 'Datei speichern', p2pDiskBtn: 'Direkt speichern', p2pStop: 'Stopp',
+    openLabel: 'LINK, ID ODER OFFLINE-CODE', openHint: 'Strg+V oder Datei ablegen',
+    openPh: 'https://tilepress.app/#… oder Offline-Code einfügen',
+    readPassLabel: 'PASSWORT ERFORDERLICH', readPassPh: 'Passwort eingeben',
+    chooseFile: 'Datei wählen', tryDemo: 'Demo testen', openBtn: 'Entschlüsseln',
+    decryptedBadge: 'Lokal entschlüsselt', badgeBurnRam: 'Entschlüsselt · aus RAM gelöscht', badgeOffline: 'Offline entschlüsselt',
+    copyText: 'Text kopieren', close: 'Schließen',
+    ctaNote: 'Vollständig lokal entschlüsselt.', sendBack: 'Antwort senden →',
+    t1Title: '01 / Schlüssel im #hash', t1Desc: 'Fragmente werden nie über HTTP gesendet.',
+    t2Title: '02 / RAM-only Einmalnotizen', t2Desc: 'Werden nie auf Festplatte gespeichert und sofort gelöscht.',
+    t3Title: '03 / Keine Konten, keine Cookies', t3Desc: 'Kein Tracking, kein localStorage. Einfach senden.',
+    footerLeft: 'TILEPRESS // ZERO-KNOWLEDGE VERSCHLÜSSELT',
+    quotaUsed: '{n} Datei(en) · {used} / 15 MB ({free} frei)',
+    errTooLarge: 'Datei zu groß ({free} übrig)', sendViaP2p: 'Per Live-P2P senden →', errPayloadLimit: 'Gesamtgröße überschreitet 15 MB',
+    errWriteEmpty: 'Zuerst Nachricht schreiben oder Medien anhängen',
+    errWrongPass: 'Falsches Passwort', errInvalidCode: 'Ungültiger Link oder Code',
+    errMissingKey: 'Schlüssel im Link fehlt', errInvalidKey: 'Ungültiger Schlüssel',
+    errNotFound: 'Nicht gefunden, abgelaufen oder bereits gelöscht',
+    errRateLimit: 'Zu viele Anfragen — bitte kurz warten', errRamFull: 'RAM-Pool voll — gleich erneut versuchen',
+    errConn: 'Verbindungsfehler', errCreateLink: 'Link konnte nicht erstellt werden',
+    errCreateCode: 'Code konnte nicht erzeugt werden', errReadFile: 'Datei nicht lesbar',
+    hintExistingCode: 'Sieht wie ein Code aus — zum Entschlüsseln zu Öffnen wechseln.',
+    burnFetchedPass: 'Einmalnotiz geladen — Passwort eingeben.', passRequiredMsg: 'Passwort erforderlich.',
+    burnGuardMsg: 'Einmalnotiz bereit — auf „Entschlüsseln“ klicken, um sie anzuzeigen und zu löschen.',
+    outBurnRam: 'Einmalig (RAM)', outPassLocked: 'Passwortgeschützt', outAutoKey: 'Schlüssel im #hash',
+    outOfflineCode: 'Offline-Code', outFiles: '{n} Datei(en)',
+    toastLinkCopied: 'Link kopiert', toastLinkReady: 'Link bereit', toastCodeCopied: 'Code kopiert',
+    toastCopied: 'Kopiert', toastCopyErr: 'Kopieren fehlgeschlagen', toastCleared: 'Geleert', toastAttached: '{n} Datei(en) angehängt',
+    p2pDiskActive: 'Direkt auf Festplatte schreiben', p2pSavedDisk: 'Direkt gespeichert!',
+    p2pSending: 'Wird direkt gesendet…', p2pDelivered: 'Direkt übertragen!', p2pDoneToast: 'Transfer abgeschlossen',
+    p2pOnlineOnly: 'Live-P2P erfordert Online-Modus', p2pCreating: 'Kanal wird erstellt…',
+    p2pWaiting: 'Warte auf Empfänger…', p2pCopied: 'P2P-Link kopiert', p2pStreaming: 'Verbunden — Übertragung',
+    p2pFirewallErr: 'Firewall blockiert direktes P2P — für ≤ 15 MB Senden nutzen',
+    p2pDisconnected: 'Verbindung getrennt', p2pTransferErr: 'Transfer fehlgeschlagen',
+    p2pPreparing: 'Verbunden — Datei wird vorbereitet…', p2pChannelErr: 'Kanalfehler',
+    p2pPeerJoined: 'Empfänger verbunden…', p2pPeerClosed: 'Empfänger hat getrennt',
+    p2pStartErr: 'P2P konnte nicht gestartet werden', p2pConnecting: 'Verbinde mit Sender…',
+    p2pJoining: 'Trete Kanal bei…', p2pReceiving: 'Direkter Empfang…',
+    p2pReadySave: 'Empfangen — bereit zum Speichern!', p2pRoomNotFound: 'Raum nicht gefunden oder abgelaufen',
+    p2pStoppedToast: 'P2P-Sitzung beendet'
+  }
+};
+
+  /* --- i18n-extra.js --- */
+Object.assign(I18N, {
+  es: {
+    tabDrop: 'Enviar', tabP2p: 'P2P vivo', tabOpen: 'Abrir', clear: 'Limpiar',
+    kicker: 'ZERO-KNOWLEDGE · AUTOEXPIRABLE · 15 MB MÁX',
+    heroTitle: 'Envíalo una vez. Sin rastro.', pickTimeCallout: 'Elegir tiempo',
+    heroSub: 'Notas cifradas, capturas y clips cortos — la clave queda en el fragmento de la URL y nunca toca el servidor.',
+    msgLabel: 'MENSAJE', msgHint: 'Markdown · pega capturas con Ctrl+V',
+    msgPh: 'Escribe una nota cifrada o suelta archivos...',
+    attach: 'Adjuntar archivo', attachHint: 'Imágenes, video y archivos · 15 MB máx',
+    passLabel: 'CONTRASEÑA', passPh: 'Bloqueo extra opcional',
+    expLabel: 'EXPIRA', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 hora', ttl180: '3 horas', ttl1440: '24 horas',
+    policyLabel: 'POLÍTICA', burnLabel: 'Destruir al leer',
+    localNote: 'Cifrado localmente antes de subir', offlineNote: 'Modo sin conexión',
+    offlineBtn: 'Código offline', genOfflineBtn: 'Generar código →', createBtn: 'Crear enlace →',
+    copyLink: 'Copiar enlace', qrBtn: 'QR', dlTxt: 'Descargar .txt', dlMedia: 'Descargar', revokeBtn: 'Destruir', revokedToast: 'Enlace destruido', revokeErr: 'No se pudo destruir', expiresIn: 'quedan {t}', expiredTag: 'Expirado',
+    proofToggle: 'Ver qué recibió el servidor',
+    p2pTitle: 'Suelta un archivo para envío P2P directo',
+    p2pSub: 'Sin límite de tamaño. De dispositivo a dispositivo con WebRTC DTLS — nunca se almacena. Mantén la pestaña abierta.',
+    p2pIdle: 'Listo', p2pSave: 'Guardar archivo', p2pDiskBtn: 'Guardar directo', p2pStop: 'Detener',
+    openLabel: 'ENLACE, ID O CÓDIGO OFFLINE', openHint: 'Ctrl+V o suelta archivo',
+    openPh: 'Pega https://tilepress.app/#… o un código ~…',
+    readPassLabel: 'CONTRASEÑA REQUERIDA', readPassPh: 'Introduce la contraseña',
+    chooseFile: 'Elegir archivo', tryDemo: 'Ver demo', openBtn: 'Descifrar',
+    decryptedBadge: 'Descifrado localmente', badgeBurnRam: 'Descifrado · borrado de RAM', badgeOffline: 'Descifrado offline',
+    copyText: 'Copiar texto', close: 'Cerrar',
+    ctaNote: 'Descifrado totalmente en tu navegador.', sendBack: 'Enviar una nota →',
+    t1Title: '01 / Claves en el #hash', t1Desc: 'Los fragmentos nunca se envían por HTTP.',
+    t2Title: '02 / Notas efímeras en RAM', t2Desc: 'Omiten el disco y se eliminan al abrirlas.',
+    t3Title: '03 / Sin cuentas ni cookies', t3Desc: 'Cero rastreo, cero localStorage. Abre y envía.',
+    footerLeft: 'TILEPRESS // TRANSFERENCIA CIFRADA ZERO-KNOWLEDGE',
+    quotaUsed: '{n} archivo(s) · {used} / 15 MB ({free} libre)',
+    errTooLarge: 'Archivo demasiado grande ({free} disponible)', sendViaP2p: 'Enviar por P2P vivo →', errPayloadLimit: 'El tamaño supera el límite de 15 MB',
+    errWriteEmpty: 'Escribe un mensaje o adjunta archivos primero',
+    errWrongPass: 'Contraseña incorrecta', errInvalidCode: 'Enlace o código no válido',
+    errMissingKey: 'Falta la clave del enlace', errInvalidKey: 'Clave no válida',
+    errNotFound: 'No encontrado, expirado o ya destruido',
+    errRateLimit: 'Demasiadas solicitudes — espera un minuto', errRamFull: 'Memoria ocupada — reintenta pronto',
+    errConn: 'Error de conexión', errCreateLink: 'No se pudo crear el enlace',
+    errCreateCode: 'No se pudo generar el código', errReadFile: 'No se pudo leer el archivo',
+    hintExistingCode: 'Parece un código cifrado — cambia a Abrir para descifrarlo.',
+    burnFetchedPass: 'Nota efímera recibida — introduce la contraseña.', passRequiredMsg: 'Contraseña requerida.',
+    burnGuardMsg: 'Nota de lectura única lista — pulsa «Descifrar» para verla y destruirla.',
+    outBurnRam: 'Lectura única (RAM)', outPassLocked: 'Con contraseña', outAutoKey: 'Clave en #hash',
+    outOfflineCode: 'Código offline', outFiles: '{n} archivo(s)',
+    toastLinkCopied: 'Enlace copiado', toastLinkReady: 'Enlace listo', toastCodeCopied: 'Código copiado',
+    toastCopied: 'Copiado', toastCopyErr: 'Error al copiar', toastCleared: 'Limpiado', toastAttached: '{n} archivo(s) adjunto(s)',
+    p2pDiskActive: 'Escribiendo directo en disco', p2pSavedDisk: '¡Guardado directo en disco!',
+    p2pSending: 'Enviando directamente…', p2pDelivered: '¡Entregado directamente!', p2pDoneToast: 'Transferencia completa',
+    p2pOnlineOnly: 'P2P requiere modo en línea', p2pCreating: 'Creando canal…',
+    p2pWaiting: 'Esperando al receptor…', p2pCopied: 'Enlace P2P copiado', p2pStreaming: 'Conectado — enviando',
+    p2pFirewallErr: 'El firewall bloqueó P2P directo — usa Enviar para ≤ 15 MB',
+    p2pDisconnected: 'Par desconectado', p2pTransferErr: 'Error de transferencia',
+    p2pPreparing: 'Conectado — preparando archivo…', p2pChannelErr: 'Error de canal',
+    p2pPeerJoined: 'Receptor unido — conectando…', p2pPeerClosed: 'El receptor cerró la conexión',
+    p2pStartErr: 'No se pudo iniciar P2P', p2pConnecting: 'Conectando al emisor…',
+    p2pJoining: 'Uniéndose al canal…', p2pReceiving: 'Recibiendo directamente…',
+    p2pReadySave: '¡Recibido — listo para guardar!', p2pRoomNotFound: 'Sala no encontrada o expirada',
+    p2pStoppedToast: 'Sesión P2P cerrada'
+  },
+  fr: {
+    tabDrop: 'Déposer', tabP2p: 'P2P direct', tabOpen: 'Ouvrir', clear: 'Effacer',
+    kicker: 'ZERO-KNOWLEDGE · EXPIRATION AUTO · 15 MO',
+    heroTitle: 'Envoyez une fois. Sans trace.', pickTimeCallout: 'Choisir la durée',
+    heroSub: 'Notes chiffrées, captures et courtes vidéos — la clé reste dans le fragment d’URL et ne touche jamais le serveur.',
+    msgLabel: 'MESSAGE', msgHint: 'Markdown · collez des captures avec Ctrl+V',
+    msgPh: 'Écrivez une note chiffrée ou déposez des fichiers...',
+    attach: 'Joindre un fichier', attachHint: 'Images, vidéos & fichiers · 15 Mo max',
+    passLabel: 'MOT DE PASSE', passPh: 'Verrou supplémentaire optionnel',
+    expLabel: 'EXPIRE', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 heure', ttl180: '3 heures', ttl1440: '24 heures',
+    policyLabel: 'RÈGLE', burnLabel: 'Détruire à la lecture',
+    localNote: 'Chiffré localement avant envoi', offlineNote: 'Mode hors ligne',
+    offlineBtn: 'Code hors ligne', genOfflineBtn: 'Générer le code →', createBtn: 'Créer le lien →',
+    copyLink: 'Copier le lien', qrBtn: 'QR', dlTxt: 'Télécharger .txt', dlMedia: 'Télécharger', revokeBtn: 'Détruire', revokedToast: 'Lien détruit', revokeErr: 'Impossible de détruire', expiresIn: '{t} rest.', expiredTag: 'Expiré',
+    proofToggle: 'Voir ce que reçoit le serveur',
+    p2pTitle: 'Déposez un fichier en transfert P2P direct',
+    p2pSub: 'Sans limite de taille. Directement via WebRTC DTLS — jamais stocké en ligne. Gardez cet onglet ouvert.',
+    p2pIdle: 'Prêt', p2pSave: 'Enregistrer', p2pDiskBtn: 'Écrire sur disque', p2pStop: 'Arrêter',
+    openLabel: 'LIEN, ID OU CODE HORS LIGNE', openHint: 'Ctrl+V ou déposez un fichier',
+    openPh: 'Collez https://tilepress.app/#… ou un code ~…',
+    readPassLabel: 'MOT DE PASSE REQUIS', readPassPh: 'Entrez le mot de passe',
+    chooseFile: 'Choisir un fichier', tryDemo: 'Tester la démo', openBtn: 'Déchiffrer',
+    decryptedBadge: 'Déchiffré localement', badgeBurnRam: 'Déchiffré · effacé de la RAM', badgeOffline: 'Déchiffré hors ligne',
+    copyText: 'Copier le texte', close: 'Fermer',
+    ctaNote: 'Déchiffré entièrement dans votre navigateur.', sendBack: 'Envoyer une note →',
+    t1Title: '01 / Clés dans le #hash', t1Desc: 'Les fragments ne transitent jamais par HTTP.',
+    t2Title: '02 / Lecture unique en RAM', t2Desc: 'Aucune écriture disque, supprimé à la lecture.',
+    t3Title: '03 / Sans compte ni cookie', t3Desc: 'Zéro suivi, zéro localStorage.',
+    footerLeft: 'TILEPRESS // TRANSFERT CHIFFRÉ ZERO-KNOWLEDGE',
+    quotaUsed: '{n} fichier(s) · {used} / 15 Mo ({free} libre)',
+    errTooLarge: 'Fichier trop lourd ({free} restant)', sendViaP2p: 'Envoyer en P2P direct →', errPayloadLimit: 'La taille dépasse la limite de 15 Mo',
+    errWriteEmpty: 'Écrivez un message ou joignez un média',
+    errWrongPass: 'Mot de passe incorrect', errInvalidCode: 'Lien ou code invalide',
+    errMissingKey: 'Clé manquante dans le lien', errInvalidKey: 'Clé invalide',
+    errNotFound: 'Introuvable, expiré ou déjà détruit',
+    errRateLimit: 'Trop de requêtes — patientez une minute', errRamFull: 'Mémoire saturée — réessayez bientôt',
+    errConn: 'Erreur de connexion', errCreateLink: 'Impossible de créer le lien',
+    errCreateCode: 'Impossible de générer le code', errReadFile: 'Lecture du fichier impossible',
+    hintExistingCode: 'Code détecté — passez sur Ouvrir pour le déchiffrer.',
+    burnFetchedPass: 'Note unique récupérée — entrez le mot de passe.', passRequiredMsg: 'Mot de passe requis.',
+    burnGuardMsg: 'Note à lecture unique prête — cliquez sur « Déchiffrer » pour l’ouvrir et la détruire.',
+    outBurnRam: 'Lecture unique (RAM)', outPassLocked: 'Protégé par mot de passe', outAutoKey: 'Clé dans #hash',
+    outOfflineCode: 'Code hors ligne', outFiles: '{n} fichier(s)',
+    toastLinkCopied: 'Lien copié', toastLinkReady: 'Lien prêt', toastCodeCopied: 'Code copié',
+    toastCopied: 'Copié', toastCopyErr: 'Échec de copie', toastCleared: 'Effacé', toastAttached: '{n} fichier(s) joint(s)',
+    p2pDiskActive: 'Écriture directe sur disque', p2pSavedDisk: 'Enregistré sur le disque !',
+    p2pSending: 'Envoi direct…', p2pDelivered: 'Transféré directement !', p2pDoneToast: 'Transfert terminé',
+    p2pOnlineOnly: 'Le P2P nécessite une connexion', p2pCreating: 'Création du canal…',
+    p2pWaiting: 'En attente du destinataire…', p2pCopied: 'Lien P2P copié', p2pStreaming: 'Connecté — transfert',
+    p2pFirewallErr: 'Pare-feu bloquant le P2P direct — utilisez Déposer (≤ 15 Mo)',
+    p2pDisconnected: 'Pair déconnecté', p2pTransferErr: 'Échec du transfert',
+    p2pPreparing: 'Connecté — préparation…', p2pChannelErr: 'Erreur de canal',
+    p2pPeerJoined: 'Destinataire joint — connexion…', p2pPeerClosed: 'Connexion fermée par le pair',
+    p2pStartErr: 'Impossible de lancer le P2P', p2pConnecting: 'Connexion à l’émetteur…',
+    p2pJoining: 'Connexion au canal…', p2pReceiving: 'Réception directe…',
+    p2pReadySave: 'Reçu — prêt à enregistrer !', p2pRoomNotFound: 'Salon introuvable ou expiré',
+    p2pStoppedToast: 'Session P2P fermée'
+  },
+  pt: {
+    tabDrop: 'Enviar', tabP2p: 'P2P ao vivo', tabOpen: 'Abrir', clear: 'Limpar',
+    kicker: 'ZERO-KNOWLEDGE · AUTOEXPIRA · 15 MB MÁX',
+    heroTitle: 'Envie uma vez. Sem rastros.', pickTimeCallout: 'Escolher tempo',
+    heroSub: 'Notas criptografadas, capturas e vídeos curtos — a chave fica no fragmento da URL e nunca chega ao servidor.',
+    msgLabel: 'MENSAGEM', msgHint: 'Markdown · cole capturas com Ctrl+V',
+    msgPh: 'Escreva uma nota criptografada ou solte arquivos...',
+    attach: 'Anexar arquivo', attachHint: 'Imagens, vídeo e arquivos · 15 MB máx',
+    passLabel: 'SENHA', passPh: 'Trava extra opcional',
+    expLabel: 'EXPIRA', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 hora', ttl180: '3 horas', ttl1440: '24 horas',
+    policyLabel: 'POLÍTICA', burnLabel: 'Apagar ao ler',
+    localNote: 'Criptografado localmente antes do envio', offlineNote: 'Modo offline',
+    offlineBtn: 'Código offline', genOfflineBtn: 'Gerar código →', createBtn: 'Criar link →',
+    copyLink: 'Copiar link', qrBtn: 'QR', dlTxt: 'Baixar .txt', dlMedia: 'Baixar', revokeBtn: 'Destruir', revokedToast: 'Link destruído', revokeErr: 'Falha ao destruir', expiresIn: 'restam {t}', expiredTag: 'Expirado',
+    proofToggle: 'Ver o que o servidor recebeu',
+    p2pTitle: 'Solte um arquivo para P2P direto',
+    p2pSub: 'Sem limite de tamanho. Via WebRTC DTLS — nunca armazenado online. Mantenha esta aba aberta.',
+    p2pIdle: 'Pronto', p2pSave: 'Salvar arquivo', p2pDiskBtn: 'Gravar no disco', p2pStop: 'Parar',
+    openLabel: 'LINK, ID OU CÓDIGO OFFLINE', openHint: 'Ctrl+V ou solte arquivo',
+    openPh: 'Cole https://tilepress.app/#… ou um código ~…',
+    readPassLabel: 'SENHA NECESSÁRIA', readPassPh: 'Digite a senha',
+    chooseFile: 'Escolher arquivo', tryDemo: 'Ver demo', openBtn: 'Descriptografar',
+    decryptedBadge: 'Descriptografado localmente', badgeBurnRam: 'Descriptografado · apagado da RAM', badgeOffline: 'Descriptografado offline',
+    copyText: 'Copiar texto', close: 'Fechar',
+    ctaNote: 'Descriptografado totalmente no navegador.', sendBack: 'Enviar uma nota →',
+    t1Title: '01 / Chaves no #hash', t1Desc: 'Fragmentos nunca trafegam por HTTP.',
+    t2Title: '02 / Notas efêmeras em RAM', t2Desc: 'Não tocam o disco e somem ao abrir.',
+    t3Title: '03 / Sem contas ou cookies', t3Desc: 'Zero rastreamento, zero localStorage.',
+    footerLeft: 'TILEPRESS // TRANSFERÊNCIA ZERO-KNOWLEDGE',
+    quotaUsed: '{n} arquivo(s) · {used} / 15 MB ({free} livre)',
+    errTooLarge: 'Arquivo muito grande ({free} restante)', sendViaP2p: 'Enviar via P2P ao vivo →', errPayloadLimit: 'O total excede o limite de 15 MB',
+    errWriteEmpty: 'Escreva uma mensagem ou anexe mídia primeiro',
+    errWrongPass: 'Senha incorreta', errInvalidCode: 'Link ou código inválido',
+    errMissingKey: 'Chave ausente no link', errInvalidKey: 'Chave inválida',
+    errNotFound: 'Não encontrado, expirado ou já apagado',
+    errRateLimit: 'Muitas requisições — aguarde um minuto', errRamFull: 'Memória ocupada — tente novamente',
+    errConn: 'Erro de conexão', errCreateLink: 'Não foi possível criar o link',
+    errCreateCode: 'Não foi possível gerar o código', errReadFile: 'Erro ao ler arquivo',
+    hintExistingCode: 'Parece um código existente — mude para Abrir para descriptografar.',
+    burnFetchedPass: 'Nota única recebida — digite a senha.', passRequiredMsg: 'Senha necessária.',
+    burnGuardMsg: 'Nota de leitura única pronta — clique em "Descriptografar" para abrir e apagar.',
+    outBurnRam: 'Leitura única (RAM)', outPassLocked: 'Protegido por senha', outAutoKey: 'Chave no #hash',
+    outOfflineCode: 'Código offline', outFiles: '{n} arquivo(s)',
+    toastLinkCopied: 'Link copiado', toastLinkReady: 'Link pronto', toastCodeCopied: 'Código copiado',
+    toastCopied: 'Copiado', toastCopyErr: 'Falha ao copiar', toastCleared: 'Limpo', toastAttached: '{n} arquivo(s) anexado(s)',
+    p2pDiskActive: 'Gravando direto no disco', p2pSavedDisk: 'Salvo direto no disco!',
+    p2pSending: 'Enviando diretamente…', p2pDelivered: 'Entregue diretamente!', p2pDoneToast: 'Transferência concluída',
+    p2pOnlineOnly: 'P2P requer modo online', p2pCreating: 'Criando canal…',
+    p2pWaiting: 'Aguardando destinatário…', p2pCopied: 'Link P2P copiado', p2pStreaming: 'Conectado — enviando',
+    p2pFirewallErr: 'Firewall bloqueou P2P direto — use Enviar para ≤ 15 MB',
+    p2pDisconnected: 'Par desconectado', p2pTransferErr: 'Falha na transferência',
+    p2pPreparing: 'Conectado — preparando arquivo…', p2pChannelErr: 'Erro de canal',
+    p2pPeerJoined: 'Destinatário entrou — conectando…', p2pPeerClosed: 'Destinatário fechou a conexão',
+    p2pStartErr: 'Não foi possível iniciar P2P', p2pConnecting: 'Conectando ao remetente…',
+    p2pJoining: 'Entrando no canal…', p2pReceiving: 'Recebendo diretamente…',
+    p2pReadySave: 'Recebido — pronto para salvar!', p2pRoomNotFound: 'Sala não encontrada ou expirada',
+    p2pStoppedToast: 'Sessão P2P encerrada'
+  },
+  ru: {
+    tabDrop: 'Отправить', tabP2p: 'Live P2P', tabOpen: 'Открыть', clear: 'Очистить',
+    kicker: 'ZERO-KNOWLEDGE · АВТОУДАЛЕНИЕ · 15 МБ',
+    heroTitle: 'Отправь раз. Без следов.', pickTimeCallout: 'Выбрать срок',
+    heroSub: 'Зашифрованные заметки, скриншоты и короткие видео — ключ остаётся в #фрагменте ссылки и не попадает на сервер.',
+    msgLabel: 'СООБЩЕНИЕ', msgHint: 'Markdown · скриншоты через Ctrl+V',
+    msgPh: 'Напишите заметку или перетащите файлы...',
+    attach: 'Прикрепить файл', attachHint: 'Фото, видео и файлы · до 15 МБ',
+    passLabel: 'ПАРОЛЬ', passPh: 'Доп. защита (необязательно)',
+    expLabel: 'СРОК', ttl5: '5 мин', ttl15: '15 мин', ttl30: '30 мин', ttl60: '1 час', ttl180: '3 часа', ttl1440: '24 часа',
+    policyLabel: 'ПРАВИЛО', burnLabel: 'Удалить после чтения',
+    localNote: 'Шифруется локально в браузере', offlineNote: 'Офлайн-режим',
+    offlineBtn: 'Офлайн-код', genOfflineBtn: 'Создать код →', createBtn: 'Создать ссылку →',
+    copyLink: 'Копировать', qrBtn: 'QR', dlTxt: 'Скачать .txt', dlMedia: 'Скачать', revokeBtn: 'Удалить', revokedToast: 'Ссылка удалена', revokeErr: 'Не удалось удалить', expiresIn: 'осталось {t}', expiredTag: 'Истекло',
+    proofToggle: 'Что получил сервер?',
+    p2pTitle: 'Перетащите файл для прямой P2P-передачи',
+    p2pSub: 'Без лимита размера. Напрямую через WebRTC DTLS — ничего не хранится на сервере. Не закрывайте вкладку.',
+    p2pIdle: 'Готово', p2pSave: 'Сохранить', p2pDiskBtn: 'Запись на диск', p2pStop: 'Стоп',
+    openLabel: 'ССЫЛКА, ID ИЛИ ОФЛАЙН-КОД', openHint: 'Ctrl+V или файл',
+    openPh: 'Вставьте https://tilepress.app/#… или код ~…',
+    readPassLabel: 'НУЖЕН ПАРОЛЬ', readPassPh: 'Введите пароль',
+    chooseFile: 'Выбрать файл', tryDemo: 'Демо', openBtn: 'Расшифровать',
+    decryptedBadge: 'Расшифровано локально', badgeBurnRam: 'Расшифровано · удалено из RAM', badgeOffline: 'Расшифровано офлайн',
+    copyText: 'Копировать текст', close: 'Закрыть',
+    ctaNote: 'Расшифровано полностью в вашем браузере.', sendBack: 'Отправить заметку →',
+    t1Title: '01 / Ключ в #hash', t1Desc: 'Фрагмент URL никогда не отправляется по HTTP.',
+    t2Title: '02 / Одноразовые заметки в RAM', t2Desc: 'Не пишутся на диск и исчезают при открытии.',
+    t3Title: '03 / Без аккаунтов и cookie', t3Desc: 'Ноль трекинга и localStorage.',
+    footerLeft: 'TILEPRESS // ЗАШИФРОВАННАЯ ПЕРЕДАЧА',
+    quotaUsed: '{n} файл(ов) · {used} / 15 МБ ({free} свободно)',
+    errTooLarge: 'Файл слишком большой (осталось {free})', sendViaP2p: 'Отправить через Live P2P →', errPayloadLimit: 'Размер превышает лимит 15 МБ',
+    errWriteEmpty: 'Сначала напишите сообщение или прикрепите файл',
+    errWrongPass: 'Неверный пароль', errInvalidCode: 'Неверная ссылка или код',
+    errMissingKey: 'В ссылке отсутствует ключ', errInvalidKey: 'Неверный ключ ссылки',
+    errNotFound: 'Не найдено, истекло или уже удалено',
+    errRateLimit: 'Слишком много запросов — подождите минуту', errRamFull: 'Память переполнена — повторите позже',
+    errConn: 'Ошибка соединения', errCreateLink: 'Не удалось создать ссылку',
+    errCreateCode: 'Не удалось создать код', errReadFile: 'Не удалось прочитать файл',
+    hintExistingCode: 'Похоже на шифр-код — откройте вкладку «Открыть».',
+    burnFetchedPass: 'Одноразовая заметка получена — введите пароль.', passRequiredMsg: 'Требуется пароль.',
+    burnGuardMsg: 'Одноразовая заметка готова — нажмите «Расшифровать», чтобы открыть и удалить её.',
+    outBurnRam: 'Одноразовая (RAM)', outPassLocked: 'Защищено паролем', outAutoKey: 'Ключ в #hash',
+    outOfflineCode: 'Офлайн-код', outFiles: '{n} файл(ов)',
+    toastLinkCopied: 'Ссылка скопирована', toastLinkReady: 'Ссылка готова', toastCodeCopied: 'Код скопирован',
+    toastCopied: 'Скопировано', toastCopyErr: 'Ошибка копирования', toastCleared: 'Очищено', toastAttached: 'Прикреплено: {n}',
+    p2pDiskActive: 'Прямая запись на диск', p2pSavedDisk: 'Сохранено прямо на диск!',
+    p2pSending: 'Прямая отправка…', p2pDelivered: 'Доставлено напрямую!', p2pDoneToast: 'Передача завершена',
+    p2pOnlineOnly: 'Live P2P требует онлайн-режима', p2pCreating: 'Создание канала…',
+    p2pWaiting: 'Ожидание получателя…', p2pCopied: 'P2P-ссылка скопирована', p2pStreaming: 'Подключено — передача',
+    p2pFirewallErr: 'Сеть блокирует прямой P2P — для ≤ 15 МБ используйте «Отправить»',
+    p2pDisconnected: 'Пир отключился', p2pTransferErr: 'Ошибка передачи',
+    p2pPreparing: 'Подключено — подготовка…', p2pChannelErr: 'Ошибка канала',
+    p2pPeerJoined: 'Получатель подключился…', p2pPeerClosed: 'Получатель закрыл соединение',
+    p2pStartErr: 'Не удалось запустить P2P', p2pConnecting: 'Подключение к отправителю…',
+    p2pJoining: 'Вход в канал…', p2pReceiving: 'Прямой приём…',
+    p2pReadySave: 'Получено — готово к сохранению!', p2pRoomNotFound: 'Комната не найдена или истекла',
+    p2pStoppedToast: 'P2P-сессия закрыта'
+  }
+});
+
+let currentLang = 'en';
+
+function tr(key, vars = {}) {
+  const dict = I18N[currentLang] || I18N.en;
+  let str = dict[key] ?? I18N.en[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.split(`{${k}}`).join(String(v));
+  }
+  return str;
+}
+
+function detectLanguage() {
+  const langs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || 'en'];
+  for (const l of langs) {
+    const code = String(l).slice(0, 2).toLowerCase();
+    if (I18N[code]) return code;
+  }
+  return 'en';
+}
+
+function getStampData(lang, ttlMinutes) {
+  const m = String(ttlMinutes);
+  const ringMap = {
+    en: 'MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ • ',
+    tr: 'MAX 24 SAAT • İZ BIRAKMA • TEK OKUMA • ',
+    de: 'MAX 24 STD • KEINE SPUREN • EINMAL LESEN • ',
+    es: 'MÁX 24 HORAS • SIN RASTRO • UN USO • ',
+    fr: 'MAX 24 HEURES • SANS TRACE • LECTURE UNIQUE • ',
+    pt: 'MÁX 24 HORAS • SEM RASTROS • UM USO • ',
+    ru: 'МАКС 24 ЧАСА • БЕЗ СЛЕДОВ • ОДНО ЧТЕНИЕ • '
+  };
+  const hintMap = {
+    en: 'Pick time ↻', tr: 'Süre seç ↻', de: 'Zeit wählen ↻',
+    es: 'Elegir plazo ↻', fr: 'Choisir durée ↻', pt: 'Escolher prazo ↻', ru: 'Выбрать срок ↻'
+  };
+  const parts = {
+    en: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HOUR'], '180': ['3', 'HOURS'], '1440': ['24', 'HOURS'] },
+    tr: { '5': ['5', 'DK'], '15': ['15', 'DK'], '30': ['30', 'DK'], '60': ['1', 'SAAT'], '180': ['3', 'SAAT'], '1440': ['24', 'SAAT'] },
+    de: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'STD'], '180': ['3', 'STD'], '1440': ['24', 'STD'] },
+    es: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HORA'], '180': ['3', 'HORAS'], '1440': ['24', 'HORAS'] },
+    fr: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HEURE'], '180': ['3', 'H'], '1440': ['24', 'H'] },
+    pt: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HORA'], '180': ['3', 'HORAS'], '1440': ['24', 'HORAS'] },
+    ru: { '5': ['5', 'МИН'], '15': ['15', 'МИН'], '30': ['30', 'МИН'], '60': ['1', 'ЧАС'], '180': ['3', 'ЧАСА'], '1440': ['24', 'ЧАСА'] }
+  }[lang] || { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HOUR'], '180': ['3', 'HOURS'], '1440': ['24', 'HOURS'] };
+  const [num, unit] = parts[m] || parts['1440'];
+  return { ring: ringMap[lang] || ringMap.en, num, unit, hint: hintMap[lang] || hintMap.en };
+}
+
+function applyLanguage(code) {
+  const lang = I18N[code] ? code : 'en';
+  currentLang = lang;
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+  document.querySelectorAll('[data-i18n]').forEach((node) => {
+    const k = node.getAttribute('data-i18n');
+    if (dict[k] !== undefined) node.textContent = isApple ? dict[k].replace(/Ctrl\+V/g, '⌘V') : dict[k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach((node) => {
+    const k = node.getAttribute('data-i18n-ph');
+    if (dict[k] !== undefined) node.setAttribute('placeholder', dict[k]);
+  });
+  return lang;
+}
+
+  /* --- crypto.js --- */
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function toB64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromB64Url(str) {
+  const clean = str.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = clean.length % 4;
+  const bin = atob(pad ? clean + '='.repeat(4 - pad) : clean);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function compress(bytes, fmt = 'deflate-raw') {
+  const s = new CompressionStream(fmt);
+  const w = s.writable.getWriter();
+  w.write(bytes);
+  w.close();
+  return new Uint8Array(await new Response(s.readable).arrayBuffer());
+}
+
+async function decompress(bytes, fmt = 'deflate-raw') {
+  const s = new DecompressionStream(fmt);
+  const w = s.writable.getWriter();
+  w.write(bytes);
+  w.close();
+  return new Uint8Array(await new Response(s.readable).arrayBuffer());
+}
+
+async function deriveKey(pass, salt) {
+  const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-256' },
+    km,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+function packBinaryEnvelope(text, mediaList) {
+  const meta = mediaList.map((x) => ({
+    n: x.n,
+    m: x.m,
+    l: x.bytes.byteLength
+  }));
+  const headerBytes = enc.encode(JSON.stringify({ t: text || '', i: meta }));
+  let dataTotal = 0;
+  for (const item of mediaList) dataTotal += item.bytes.byteLength;
+  const out = new Uint8Array(8 + headerBytes.byteLength + dataTotal);
+  out[0] = 0x54; // 'T'
+  out[1] = 0x50; // 'P'
+  out[2] = 0x03; // v3 binary framing (no inner base64 bloat)
+  out[3] = 0x00;
+  new DataView(out.buffer).setUint32(4, headerBytes.byteLength, false);
+  out.set(headerBytes, 8);
+  let offset = 8 + headerBytes.byteLength;
+  for (const item of mediaList) {
+    out.set(item.bytes, offset);
+    offset += item.bytes.byteLength;
+  }
+  return out;
+}
+
+function parseEnvelope(bytes) {
+  // v3 binary envelope: "TP\x03\x00" + uint32BE(headerLen) + JSON + raw binary slices
+  if (bytes.byteLength >= 8 && bytes[0] === 0x54 && bytes[1] === 0x50 && bytes[2] === 0x03) {
+    const headerLen = new DataView(bytes.buffer, bytes.byteOffset + 4, 4).getUint32(0, false);
+    if (8 + headerLen > bytes.byteLength) throw new Error('corrupt_envelope');
+    const obj = JSON.parse(dec.decode(bytes.subarray(8, 8 + headerLen)));
+    const images = [];
+    let offset = 8 + headerLen;
+    if (Array.isArray(obj.i)) {
+      for (const entry of obj.i) {
+        if (!entry || !isAllowedEnvelopeMime(entry.m) || !Number.isInteger(entry.l) || entry.l < 0) continue;
+        if (offset + entry.l > bytes.byteLength) break;
+        const slice = bytes.subarray(offset, offset + entry.l);
+        offset += entry.l;
+        images.push({ n: typeof entry.n === 'string' ? entry.n : '', m: entry.m, blob: new Blob([slice], { type: entry.m }) });
+      }
+    }
+    return { text: typeof obj.t === 'string' ? obj.t : '', images };
+  }
+
+  // Legacy v2 JSON + base64 envelope backward compatibility
+  const obj = JSON.parse(dec.decode(bytes));
+  const imgs = Array.isArray(obj.i)
+    ? obj.i
+      .filter((x) => x && isAllowedEnvelopeMime(x.m) && typeof x.d === 'string' && /^[A-Za-z0-9+/=]+$/.test(x.d))
+      .map((x) => ({ n: typeof x.n === 'string' ? x.n : '', m: x.m, blob: base64ToBlob(x.d, x.m) }))
+    : [];
+  return { text: typeof obj.t === 'string' ? obj.t : '', images: imgs };
+}
+
+async function encodeNote(text, pass, images = []) {
+  if (images && images.length > 0) {
+    const raw = packBinaryEnvelope(text, images);
+    if (!pass) return `~m${toB64Url(raw)}`;
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(pass, salt);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, raw));
+    const merged = new Uint8Array(28 + ct.length);
+    merged.set(salt, 0);
+    merged.set(iv, 16);
+    merged.set(ct, 28);
+    return `~n${toB64Url(merged)}`;
+  }
+  const raw = enc.encode(text);
+  let payload = raw;
+  let useDeflate = false;
+  try {
+    const d = await compress(raw, 'deflate-raw');
+    if (d.length < raw.length) {
+      payload = d;
+      useDeflate = true;
+    }
+  } catch {}
+  if (!pass) return `${useDeflate ? '~d' : '~r'}${toB64Url(payload)}`;
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pass, salt);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, payload));
+  const merged = new Uint8Array(28 + ct.length);
+  merged.set(salt, 0);
+  merged.set(iv, 16);
+  merged.set(ct, 28);
+  return `${useDeflate ? '~e' : '~s'}${toB64Url(merged)}`;
+}
+
+async function encodeWithAutoKey(text, images = []) {
+  const keyBytes = crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  let plain;
+  let prefix;
+  if (images && images.length > 0) {
+    plain = packBinaryEnvelope(text, images);
+    prefix = '~w';
+  } else {
+    const raw = enc.encode(text);
+    plain = raw;
+    prefix = '~z';
+    try {
+      const d = await compress(raw, 'deflate-raw');
+      if (d.length < raw.length) plain = d;
+    } catch {}
+  }
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+  const merged = new Uint8Array(12 + ct.length);
+  merged.set(iv, 0);
+  merged.set(ct, 12);
+  return { payload: `${prefix}${toB64Url(merged)}`, autoKey: toB64Url(keyBytes) };
+}
+
+async function decodeWithAutoKey(parsed, autoKeyB64) {
+  if (!autoKeyB64) throw new Error('key');
+  const keyBytes = fromB64Url(autoKeyB64);
+  const raw = fromB64Url(parsed.data);
+  if (raw.length < 13 || keyBytes.length !== 16) throw new Error('key');
+  const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
+  const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12)));
+  if (parsed.mode === 'w') return parseEnvelope(plain);
+  try {
+    return { text: dec.decode(await decompress(plain, 'deflate-raw')), images: [] };
+  } catch {
+    return { text: dec.decode(plain), images: [] };
+  }
+}
+
+function parseSingleCode(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  const c = s.match(/^~([rdesmnzw])([A-Za-z0-9_-]{2,})$/);
+  if (c) {
+    const mode = c[1];
+    return {
+      format: 'compact',
+      mode,
+      auto: mode === 'z' || mode === 'w',
+      flag: (mode === 'e' || mode === 's' || mode === 'n') ? '1' : '0',
+      data: c[2],
+      full: `~${mode}${c[2]}`
+    };
+  }
+  const leg = s.match(/^TP1:([01]):([A-Za-z0-9_-]{2,})$/);
+  if (leg) {
+    return { format: 'legacy', mode: leg[1] === '1' ? 'ge' : 'g', auto: false, flag: leg[1], data: leg[2], full: `TP1:${leg[1]}:${leg[2]}` };
+  }
+  return null;
+}
+
+function parseShortRef(raw) {
+  if (!raw) return null;
+  const t = String(raw).trim();
+  const urlMatch = t.match(/\/#([a-z0-9]{5,10})(?:\.([A-Za-z0-9_-]{16,48}))?$/i);
+  if (urlMatch) return { id: urlMatch[1].toLowerCase(), key: urlMatch[2] || '' };
+  const bare = t.match(/^#?([a-z0-9]{5,10})(?:\.([A-Za-z0-9_-]{16,48}))?$/i);
+  if (bare) return { id: bare[1].toLowerCase(), key: bare[2] || '' };
+  return null;
+}
+
+async function decodeNote(parsed, pass) {
+  let bytes = fromB64Url(parsed.data);
+  if (parsed.flag === '1') {
+    if (!pass || bytes.length < 29) throw new Error('key');
+    const key = await deriveKey(pass, bytes.slice(0, 16));
+    bytes = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(16, 28) }, key, bytes.slice(28)));
+  }
+  if (parsed.mode === 'm' || parsed.mode === 'n') return parseEnvelope(bytes);
+  if (parsed.mode === 'r' || parsed.mode === 's') return { text: dec.decode(bytes), images: [] };
+  if (parsed.format === 'legacy') return { text: dec.decode(await decompress(bytes, 'gzip')), images: [] };
+  return { text: dec.decode(await decompress(bytes, 'deflate-raw')), images: [] };
+}
+
+  /* --- media.js --- */
+const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
+const MAX_SERVER_PAYLOAD = 22_000_000;
+const ALLOWED_IMG_MIME = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const ALLOWED_VID_MIME = new Set(['video/mp4', 'video/webm', 'video/quicktime']);
+const ALLOWED_MEDIA_MIME = new Set([...ALLOWED_IMG_MIME, ...ALLOWED_VID_MIME]);
+
+function formatBytes(n) {
+  if (n < 1024) return `${n} B`;
+  if (n < 1048576) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / 1048576).toFixed(2)} MB`;
+}
+
+function fileExtLabel(name) {
+  const m = String(name || '').match(/\.([A-Za-z0-9]{1,6})$/);
+  return m ? m[1].toUpperCase() : 'FILE';
+}
+
+function isAllowedEnvelopeMime(mime) {
+  return ALLOWED_MEDIA_MIME.has(mime) || mime === 'application/octet-stream';
+}
+
+function base64ToBlob(b64, mime) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+async function prepareMedia(file) {
+  let blob = file;
+  const rawType = String(file.type || '').toLowerCase();
+  const isImage = ALLOWED_IMG_MIME.has(rawType);
+  const isVideo = ALLOWED_VID_MIME.has(rawType);
+  const isFile = !isImage && !isVideo;
+  // Zero-XSS: non-image/non-video attachments are always stored as application/octet-stream (download-only)
+  let mime = isImage || isVideo ? rawType : 'application/octet-stream';
+  let name = (file.name || (isVideo ? 'clip.mp4' : (isImage ? 'image.png' : 'file.bin')))
+    .replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 60);
+
+  if (isImage && mime !== 'image/gif' && file.size > 650 * 1024) {
+    const objUrl = URL.createObjectURL(file);
+    try {
+      const im = await new Promise((res, rej) => {
+        const i = new Image();
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = objUrl;
+      });
+      const maxSide = 1600;
+      let w = im.naturalWidth;
+      let h = im.naturalHeight;
+      if (w > maxSide || h > maxSide) {
+        const scale = maxSide / Math.max(w, h);
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+      }
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d').drawImage(im, 0, 0, w, h);
+      const webp = await new Promise((res) => c.toBlob(res, 'image/webp', 0.84));
+      if (webp && webp.size < file.size) {
+        blob = webp;
+        mime = 'image/webp';
+        name = name.replace(/\.[^.]+$/, '') + '.webp';
+      }
+    } catch {} finally {
+      URL.revokeObjectURL(objUrl);
+    }
+  }
+
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  const previewUrl = isFile ? '' : URL.createObjectURL(blob);
+  return { n: name, m: mime, bytes, size: bytes.byteLength, isVideo, isFile, ext: fileExtLabel(name), previewUrl };
+}
+
+  /* --- markdown.js --- */
+function escHtml(s) {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function applyEmphasis(s) {
+  return s
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+}
+
+function inlineMd(rawLine) {
+  const safe = escHtml(rawLine.replace(/\u0000/g, ''));
+  const tokens = [];
+  const stash = (html) => {
+    const key = `\u0000${tokens.length}\u0000`;
+    tokens.push(html);
+    return key;
+  };
+
+  let work = safe.replace(/`([^`\n]+)`/g, (_, codeText) => stash(`<code>${codeText}</code>`));
+  work = work.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => (
+    stash(`<a href="${url}" target="_blank" rel="noopener noreferrer">${applyEmphasis(label)}</a>`)
+  ));
+  work = applyEmphasis(work);
+  return work.replace(/\u0000(\d+)\u0000/g, (_, idx) => tokens[Number(idx)] || '');
+}
+
+function renderMd(md) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let code = false;
+  let buf = [];
+  let list = null;
+  const closeList = () => {
+    if (list) {
+      out.push(`</${list}>`);
+      list = null;
+    }
+  };
+
+  for (const line of lines) {
+    if (line.trim().startsWith('```')) {
+      closeList();
+      if (!code) {
+        code = true;
+        buf = [];
+      } else {
+        out.push(`<pre><code>${escHtml(buf.join('\n'))}</code></pre>`);
+        code = false;
+      }
+      continue;
+    }
+    if (code) {
+      buf.push(line);
+      continue;
+    }
+    const t = line.trim();
+    if (!t) {
+      closeList();
+      continue;
+    }
+    if (/^(-{3,}|\*{3,})$/.test(t)) {
+      closeList();
+      out.push('<hr>');
+      continue;
+    }
+    const h = t.match(/^(#{1,3})\s+(.+)$/);
+    if (h) {
+      closeList();
+      out.push(`<h${h[1].length}>${inlineMd(h[2])}</h${h[1].length}>`);
+      continue;
+    }
+    if (t.startsWith('> ')) {
+      closeList();
+      out.push(`<blockquote>${inlineMd(t.slice(2))}</blockquote>`);
+      continue;
+    }
+    const ul = t.match(/^[-*]\s+(.+)$/);
+    if (ul) {
+      if (list !== 'ul') {
+        closeList();
+        out.push('<ul>');
+        list = 'ul';
+      }
+      out.push(`<li>${inlineMd(ul[1])}</li>`);
+      continue;
+    }
+    const ol = t.match(/^\d+\.\s+(.+)$/);
+    if (ol) {
+      if (list !== 'ol') {
+        closeList();
+        out.push('<ol>');
+        list = 'ol';
+      }
+      out.push(`<li>${inlineMd(ol[1])}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p>${inlineMd(line)}</p>`);
+  }
+  if (code) out.push(`<pre><code>${escHtml(buf.join('\n'))}</code></pre>`);
+  closeList();
+  return out.join('\n');
+}
+
+  /* --- qr.js --- */
+// Zero-dependency ISO/IEC 18004 QR Code SVG generator (Byte mode, ECC Level L, Versions 1-6, up to 134 bytes)
+const QR_VERSIONS = [
+  null,
+  { dc: 19, ec: 7, blocks: 1 },
+  { dc: 34, ec: 10, blocks: 1 },
+  { dc: 55, ec: 15, blocks: 1 },
+  { dc: 80, ec: 20, blocks: 1 },
+  { dc: 108, ec: 26, blocks: 1 },
+  { dc: 68, ec: 18, blocks: 2 }
+];
+
+const GF_EXP = new Uint8Array(512);
+const GF_LOG = new Uint8Array(256);
+(() => {
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+})();
+
+function gfMul(a, b) {
+  return (a && b) ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0;
+}
+
+function rsRemainder(data, ecLen) {
+  let gen = new Uint8Array([1]);
+  for (let i = 0; i < ecLen; i++) {
+    const next = new Uint8Array(gen.length + 1);
+    for (let j = 0; j < gen.length; j++) {
+      next[j] ^= gen[j];
+      next[j + 1] ^= gfMul(gen[j], GF_EXP[i]);
+    }
+    gen = next;
+  }
+  const rem = new Uint8Array(ecLen);
+  for (const byte of data) {
+    const factor = byte ^ rem[0];
+    rem.copyWithin(0, 1);
+    rem[ecLen - 1] = 0;
+    for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+  }
+  return rem;
+}
+
+function buildQrCodewords(bytes) {
+  let ver = 1;
+  while (ver <= 6 && bytes.length > QR_VERSIONS[ver].dc * QR_VERSIONS[ver].blocks - 2) ver++;
+  if (ver > 6) return null;
+  const spec = QR_VERSIONS[ver];
+  const totalData = spec.dc * spec.blocks;
+  const bits = [];
+  const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+  pushBits(0b0100, 4);
+  pushBits(bytes.length, 8);
+  for (const b of bytes) pushBits(b, 8);
+  for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
+  while (bits.length % 8 !== 0) bits.push(0);
+
+  const dataCw = new Uint8Array(totalData);
+  const byteLen = bits.length / 8;
+  for (let i = 0; i < byteLen; i++) {
+    let v = 0;
+    for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+    dataCw[i] = v;
+  }
+  for (let i = byteLen, p = 0; i < totalData; i++, p ^= 1) dataCw[i] = p ? 0x11 : 0xec;
+
+  if (spec.blocks === 1) {
+    const ec = rsRemainder(dataCw, spec.ec);
+    const all = new Uint8Array(totalData + spec.ec);
+    all.set(dataCw, 0);
+    all.set(ec, totalData);
+    return { ver, codewords: all };
+  }
+  const b1 = dataCw.subarray(0, spec.dc);
+  const b2 = dataCw.subarray(spec.dc);
+  const e1 = rsRemainder(b1, spec.ec);
+  const e2 = rsRemainder(b2, spec.ec);
+  const all = new Uint8Array((spec.dc + spec.ec) * 2);
+  let k = 0;
+  for (let i = 0; i < spec.dc; i++) { all[k++] = b1[i]; all[k++] = b2[i]; }
+  for (let i = 0; i < spec.ec; i++) { all[k++] = e1[i]; all[k++] = e2[i]; }
+  return { ver, codewords: all };
+}
+
+function renderQrSvg(text, pxSize = 152) {
+  const bytes = new TextEncoder().encode(text);
+  const built = buildQrCodewords(bytes);
+  if (!built) return '';
+  const { ver, codewords } = built;
+  const n = 17 + ver * 4;
+  const grid = Array.from({ length: n }, () => new Uint8Array(n));
+  const used = Array.from({ length: n }, () => new Uint8Array(n));
+  const setMod = (r, c, dark) => {
+    if (r >= 0 && r < n && c >= 0 && c < n) { grid[r][c] = dark ? 1 : 0; used[r][c] = 1; }
+  };
+  const placeFinder = (r0, c0) => {
+    for (let r = -1; r <= 7; r++) {
+      for (let c = -1; c <= 7; c++) {
+        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+        const dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+        setMod(r0 + r, c0 + c, dark);
+      }
+    }
+  };
+  placeFinder(0, 0);
+  placeFinder(0, n - 7);
+  placeFinder(n - 7, 0);
+  for (let i = 8; i < n - 8; i++) { setMod(6, i, i % 2 === 0); setMod(i, 6, i % 2 === 0); }
+  if (ver >= 2) {
+    const ac = n - 7;
+    for (let r = -2; r <= 2; r++) {
+      for (let c = -2; c <= 2; c++) {
+        setMod(ac + r, ac + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
+      }
+    }
+  }
+  setMod(n - 8, 8, true);
+  for (let i = 0; i < 9; i++) {
+    if (!used[8][i]) used[8][i] = 1;
+    if (!used[i][8]) used[i][8] = 1;
+  }
+  for (let i = 0; i < 8; i++) { used[8][n - 1 - i] = 1; used[n - 1 - i][8] = 1; }
+
+  let bitIdx = 0;
+  const totalBits = codewords.length * 8;
+  let upward = true;
+  for (let right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let step = 0; step < n; step++) {
+      const r = upward ? (n - 1 - step) : step;
+      for (let dx = 0; dx < 2; dx++) {
+        const c = right - dx;
+        if (used[r][c]) continue;
+        let bit = 0;
+        if (bitIdx < totalBits) {
+          bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+          bitIdx++;
+        }
+        if ((r + c) % 2 === 0) bit ^= 1; // Mask 0
+        grid[r][c] = bit;
+      }
+    }
+    upward = !upward;
+  }
+
+  // Format bits for ECC Level L (01) + Mask 0 (000) => 0x77c4 (ISO/IEC 18004 Table C.1)
+  const fmt = 0x77c4;
+  const tlCoords = [[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[7,8],[8,8],[8,7],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0]];
+  for (let i = 0; i < 15; i++) {
+    const bit = (fmt >> i) & 1;
+    grid[tlCoords[i][0]][tlCoords[i][1]] = bit;
+    if (i < 8) grid[8][n - 1 - i] = bit;
+    else grid[n - 15 + i][8] = bit;
+  }
+
+  const pad = 4;
+  const dim = n + pad * 2;
+  let pathD = '';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (grid[r][c]) pathD += `M${c + pad} ${r + pad}h1v1h-1z`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" width="${pxSize}" height="${pxSize}" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="${dim}" height="${dim}" rx="1.5" fill="#ffffff"/><path d="${pathD}" fill="#111111"/></svg>`;
+}
+
+  /* --- p2p.js --- */
+const P2P_ICE = [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.cloudflare.com:3478' }
+];
+const P2P_CHUNK = 64 * 1024;
+const P2P_COMPACT_BYTES = 16 * 1024 * 1024;
+const P2P_API = location.pathname.startsWith('/p/') ? '/p/api/p2p' : '/api/p2p';
+let p2pState = {
+  roomId: null, token: '', role: null, pc: null, dc: null, es: null,
+  files: [], link: '', recvUrls: [], diskWriter: null, writeChain: Promise.resolve()
+};
+
+function parseP2PRef(raw) {
+  if (!raw) return null;
+  const m = String(raw).trim().match(/(?:#?p2p:)([a-z0-9]{5,10})$/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
+function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
+  function setStatus(text, mode = '') {
+    el.p2pStatusText.textContent = text;
+    el.p2pDot.className = 'p2p-dot' + (mode ? ` ${mode}` : '');
+  }
+
+  function sendSignal(roomId, role, type, data = null) {
+    return fetch(`${P2P_API}/${encodeURIComponent(roomId)}/signal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role, type, data })
+    });
+  }
+
+  function cleanup(notifyServer = true) {
+    if (notifyServer && p2pState.roomId) {
+      if (p2pState.role === 'sender' && p2pState.token) {
+        fetch(`${P2P_API}/${encodeURIComponent(p2pState.roomId)}`, {
+          method: 'DELETE',
+          headers: { 'X-Room-Token': p2pState.token }
+        }).catch(() => {});
+      } else if (p2pState.role === 'receiver') {
+        sendSignal(p2pState.roomId, 'receiver', 'bye').catch(() => {});
+      }
+    }
+    try { p2pState.es?.close(); } catch {}
+    try { p2pState.dc?.close(); } catch {}
+    try { p2pState.pc?.close(); } catch {}
+    try { p2pState.diskWriter?.abort?.(); } catch {}
+    p2pState.recvUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch {} });
+    p2pState = {
+      roomId: null, token: '', role: null, pc: null, dc: null, es: null,
+      files: [], link: '', recvUrls: [], diskWriter: null, writeChain: Promise.resolve()
+    };
+    el.p2pFill.style.width = '0%';
+    el.p2pSpeed.textContent = '';
+    el.p2pLinkBox.classList.add('hidden');
+    el.p2pCopyBtn.classList.add('hidden');
+    el.p2pQrBtn?.classList.add('hidden');
+    el.p2pQrBox?.classList.add('hidden');
+    el.p2pDiskBtn?.classList.add('hidden');
+    el.p2pSaveBtn.classList.add('hidden');
+    if (el.p2pRecvList) { el.p2pRecvList.innerHTML = ''; el.p2pRecvList.classList.add('hidden'); }
+    el.p2pPanel.classList.remove('show');
+    el.p2pDropZone.classList.remove('hidden');
+  }
+
+  async function streamFiles(dc, fileList) {
+    const count = fileList.length;
+    for (let i = 0; i < count; i++) {
+      const file = fileList[i];
+      if (dc.readyState !== 'open') return;
+      const prefix = count > 1 ? `(${i + 1}/${count}) ` : '';
+      el.p2pFileName.textContent = `${prefix}${file.name}`;
+      el.p2pFileSize.textContent = formatBytes(file.size);
+      dc.send(JSON.stringify({ kind: 'meta', idx: i, count, name: file.name, size: file.size, mime: file.type || 'application/octet-stream' }));
+      const total = file.size;
+      let offset = 0;
+      const started = performance.now();
+      setStatus(`${prefix}${tr('p2pSending')}`, 'live');
+
+      while (offset < total) {
+        if (dc.readyState !== 'open') return;
+        if (dc.bufferedAmount > 2 * 1024 * 1024) {
+          await new Promise((res) => { dc.onbufferedamountlow = () => { dc.onbufferedamountlow = null; res(); }; });
+        }
+        const slice = await file.slice(offset, offset + P2P_CHUNK).arrayBuffer();
+        dc.send(slice);
+        offset += slice.byteLength;
+        const pct = total ? Math.min(100, (offset / total) * 100) : 100;
+        el.p2pFill.style.width = `${pct.toFixed(1)}%`;
+        const secs = Math.max(0.05, (performance.now() - started) / 1000);
+        el.p2pSpeed.textContent = `${pct.toFixed(0)}% · ${(offset / 1048576 / secs).toFixed(1)} MB/s`;
+      }
+      dc.send(JSON.stringify({ kind: 'done', idx: i, count }));
+    }
+    setStatus(tr('p2pDelivered'), 'live');
+    toast(tr('p2pDoneToast'));
+  }
+
+  async function startSender(fileOrList) {
+    if (!hasApi) { toast(tr('p2pOnlineOnly')); return; }
+    const fileList = Array.isArray(fileOrList)
+      ? fileOrList.filter(Boolean)
+      : (fileOrList && typeof fileOrList.length === 'number' && !fileOrList.name ? Array.from(fileOrList) : [fileOrList].filter(Boolean));
+    if (!fileList.length) return;
+    cleanup(true);
+    p2pState.files = fileList;
+    p2pState.role = 'sender';
+    const totalBytes = fileList.reduce((acc, f) => acc + f.size, 0);
+    el.p2pDropZone.classList.add('hidden');
+    el.p2pPanel.classList.add('show');
+    el.p2pFileName.textContent = fileList.length > 1 ? tr('outFiles', { n: fileList.length }) : fileList[0].name;
+    el.p2pFileSize.textContent = formatBytes(totalBytes);
+    setStatus(tr('p2pCreating'));
+
+    try {
+      const res = await fetch(`${P2P_API}/rooms`, { method: 'POST' });
+      if (!res.ok) throw new Error('room');
+      const room = await res.json();
+      p2pState.roomId = room.id;
+      p2pState.token = room.token || '';
+      p2pState.link = room.url;
+      el.p2pLinkBox.textContent = room.url;
+      el.p2pLinkBox.classList.remove('hidden');
+      el.p2pCopyBtn.classList.remove('hidden');
+      el.p2pQrBtn?.classList.remove('hidden');
+      setStatus(tr('p2pWaiting'));
+      copyText(room.url).then((ok) => { if (ok) toast(tr('p2pCopied')); });
+
+      const pc = new RTCPeerConnection({ iceServers: P2P_ICE });
+      p2pState.pc = pc;
+      pc.onicecandidate = (e) => {
+        if (e.candidate && p2pState.roomId) sendSignal(p2pState.roomId, 'sender', 'candidate', e.candidate).catch(() => {});
+      };
+      pc.onconnectionstatechange = () => {
+        if (pc.connectionState === 'connected') setStatus(tr('p2pStreaming'), 'live');
+        if (pc.connectionState === 'failed') setStatus(tr('p2pFirewallErr'), 'err');
+        else if (pc.connectionState === 'disconnected') setStatus(tr('p2pDisconnected'), 'err');
+      };
+
+      const dc = pc.createDataChannel('tilepress', { ordered: true });
+      dc.binaryType = 'arraybuffer';
+      dc.bufferedAmountLowThreshold = 512 * 1024;
+      p2pState.dc = dc;
+      let startedSending = false;
+      const beginSend = () => {
+        if (startedSending || dc.readyState !== 'open') return;
+        startedSending = true;
+        streamFiles(dc, fileList).catch(() => setStatus(tr('p2pTransferErr'), 'err'));
+      };
+      dc.onmessage = (m) => {
+        if (typeof m.data === 'string') {
+          try { if (JSON.parse(m.data).kind === 'rx_ready') beginSend(); } catch {}
+        }
+      };
+      dc.onopen = () => { setStatus(tr('p2pPreparing'), 'live'); setTimeout(beginSend, 600); };
+      dc.onerror = () => setStatus(tr('p2pChannelErr'), 'err');
+
+      const es = new EventSource(`${P2P_API}/${encodeURIComponent(room.id)}/events?role=sender`);
+      p2pState.es = es;
+      es.onmessage = async (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'ready') {
+          setStatus(tr('p2pPeerJoined'));
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await sendSignal(room.id, 'sender', 'offer', offer);
+        } else if (msg.type === 'answer' && msg.data) {
+          await pc.setRemoteDescription(new RTCSessionDescription(msg.data));
+        } else if (msg.type === 'candidate' && msg.data) {
+          await pc.addIceCandidate(new RTCIceCandidate(msg.data)).catch(() => {});
+        } else if (msg.type === 'bye') {
+          setStatus(tr('p2pPeerClosed'));
+        }
+      };
+    } catch {
+      setStatus(tr('p2pStartErr'), 'err');
+    }
+  }
+
+  function appendReceivedItem(name, size, url) {
+    if (!el.p2pRecvList) return;
+    el.p2pRecvList.classList.remove('hidden');
+    const row = document.createElement('div');
+    row.className = 'p2p-recv-item';
+    const label = document.createElement('span');
+    label.className = 'gal-name';
+    label.textContent = `${name} (${formatBytes(size)})`;
+    const link = document.createElement('a');
+    link.className = 'btn btn-sm';
+    link.textContent = tr('dlMedia');
+    link.href = url;
+    link.download = name;
+    row.append(label, link);
+    el.p2pRecvList.appendChild(row);
+  }
+
+  async function startReceiver(roomId) {
+    if (!hasApi) { toast(tr('p2pOnlineOnly')); return; }
+    cleanup(false);
+    p2pState.roomId = roomId;
+    p2pState.role = 'receiver';
+    switchTab('p2p');
+    el.p2pDropZone.classList.add('hidden');
+    el.p2pPanel.classList.add('show');
+    el.p2pFileName.textContent = tr('p2pConnecting');
+    el.p2pFileSize.textContent = '—';
+    setStatus(tr('p2pJoining'));
+
+    let meta = null;
+    let chunks = [];
+    let uncompactedBytes = 0;
+    let received = 0;
+    let started = 0;
+
+    if (typeof window.showSaveFilePicker === 'function' && el.p2pDiskBtn) {
+      el.p2pDiskBtn.classList.remove('hidden');
+      el.p2pDiskBtn.onclick = async () => {
+        try {
+          const handle = await window.showSaveFilePicker({ suggestedName: meta?.name || 'tilepress-download' });
+          const writer = await handle.createWritable();
+          p2pState.diskWriter = writer;
+          el.p2pDiskBtn.classList.add('hidden');
+          const pending = chunks;
+          chunks = [];
+          uncompactedBytes = 0;
+          p2pState.writeChain = (async () => { for (const part of pending) await writer.write(part); })();
+          toast(tr('p2pDiskActive'));
+        } catch {}
+      };
+    }
+
+    const pc = new RTCPeerConnection({ iceServers: P2P_ICE });
+    p2pState.pc = pc;
+    pc.onicecandidate = (e) => {
+      if (e.candidate && p2pState.roomId) sendSignal(p2pState.roomId, 'receiver', 'candidate', e.candidate).catch(() => {});
+    };
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState === 'connected') setStatus(tr('p2pReceiving'), 'live');
+      if (pc.connectionState === 'failed') setStatus(tr('p2pFirewallErr'), 'err');
+    };
+
+    pc.ondatachannel = (ev) => {
+      const dc = ev.channel;
+      dc.binaryType = 'arraybuffer';
+      p2pState.dc = dc;
+      const announceReady = () => {
+        try { if (dc.readyState === 'open') dc.send(JSON.stringify({ kind: 'rx_ready' })); } catch {}
+      };
+      dc.onmessage = (m) => {
+        if (typeof m.data === 'string') {
+          const info = JSON.parse(m.data);
+          if (info.kind === 'meta') {
+            meta = info; chunks = []; uncompactedBytes = 0; received = 0; started = performance.now();
+            const prefix = info.count > 1 ? `(${info.idx + 1}/${info.count}) ` : '';
+            el.p2pFileName.textContent = `${prefix}${meta.name || 'file'}`;
+            el.p2pFileSize.textContent = formatBytes(meta.size || 0);
+            if (info.count > 1) el.p2pDiskBtn?.classList.add('hidden');
+            setStatus(`${prefix}${tr('p2pReceiving')}`, 'live');
+          } else if (info.kind === 'done' && meta) {
+            el.p2pDiskBtn?.classList.add('hidden');
+            if (p2pState.diskWriter) {
+              const writer = p2pState.diskWriter;
+              p2pState.diskWriter = null;
+              p2pState.writeChain.then(() => writer.close()).then(() => {
+                el.p2pFill.style.width = '100%';
+                setStatus(tr('p2pSavedDisk'), 'live');
+                toast(tr('p2pDoneToast'));
+              }).catch(() => setStatus(tr('p2pTransferErr'), 'err'));
+            } else {
+              const blob = new Blob(chunks, { type: 'application/octet-stream' });
+              chunks = [];
+              const url = URL.createObjectURL(blob);
+              p2pState.recvUrls.push(url);
+              const safeName = (meta.name || 'download').replace(/[^A-Za-z0-9._-]/g, '_');
+              if ((meta.count || 1) > 1) {
+                appendReceivedItem(safeName, meta.size || blob.size, url);
+                if (info.idx === info.count - 1) { el.p2pFill.style.width = '100%'; setStatus(tr('p2pReadySave'), 'live'); toast(tr('p2pDoneToast')); }
+              } else {
+                el.p2pSaveBtn.href = url; el.p2pSaveBtn.download = safeName; el.p2pSaveBtn.classList.remove('hidden');
+                el.p2pFill.style.width = '100%'; setStatus(tr('p2pReadySave'), 'live');
+                el.p2pSaveBtn.click();
+              }
+            }
+          }
+          return;
+        }
+        if (p2pState.diskWriter) {
+          const buf = m.data;
+          p2pState.writeChain = p2pState.writeChain.then(() => p2pState.diskWriter?.write(buf));
+        } else {
+          chunks.push(m.data);
+          uncompactedBytes += m.data.byteLength;
+          if (uncompactedBytes >= P2P_COMPACT_BYTES) { chunks = [new Blob(chunks)]; uncompactedBytes = 0; }
+        }
+        received += m.data.byteLength;
+        const pct = Math.min(100, (received / (meta?.size || received || 1)) * 100);
+        el.p2pFill.style.width = `${pct.toFixed(1)}%`;
+        const secs = Math.max(0.05, (performance.now() - started) / 1000);
+        el.p2pSpeed.textContent = `${pct.toFixed(0)}% · ${(received / 1048576 / secs).toFixed(1)} MB/s`;
+      };
+      dc.onopen = announceReady;
+      dc.onerror = () => setStatus(tr('p2pChannelErr'), 'err');
+      if (dc.readyState === 'open') announceReady();
+    };
+
+    const es = new EventSource(`${P2P_API}/${encodeURIComponent(roomId)}/events?role=receiver`);
+    p2pState.es = es;
+    es.onerror = () => { if (pc.connectionState !== 'connected') setStatus(tr('p2pRoomNotFound'), 'err'); };
+    es.onmessage = async (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.type === 'offer' && msg.data) {
+        await pc.setRemoteDescription(new RTCSessionDescription(msg.data));
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await sendSignal(roomId, 'receiver', 'answer', answer);
+      } else if (msg.type === 'candidate' && msg.data) {
+        await pc.addIceCandidate(new RTCIceCandidate(msg.data)).catch(() => {});
+      }
+    };
+    await sendSignal(roomId, 'receiver', 'ready').catch(() => setStatus(tr('p2pRoomNotFound'), 'err'));
+  }
+
+  return { startSender, startReceiver, cleanup, getLink: () => p2pState.link };
+}
+
+  /* --- ui.js --- */
+const HAS_API = location.protocol === 'http:' || location.protocol === 'https:';
+const API_PREFIX = location.pathname.startsWith('/p/') ? '/p/api' : '/api';
+const API_BASE = `${API_PREFIX}/notes`;
+const TTL_STEPS = ['5', '15', '30', '60', '180', '1440'];
+
+const $ = (id) => document.getElementById(id);
+const el = {
+  brandBtn: $('brandBtn'),
+  hero: $('hero'),
+  tabs: document.querySelectorAll('.tab'),
+  paneRead: $('pane-read'),
+  paneWrite: $('pane-write'),
+  paneP2p: $('pane-p2p'),
+  p2pDropZone: $('p2pDropZone'),
+  p2pFileInput: $('p2pFileInput'),
+  p2pPanel: $('p2pPanel'),
+  p2pFileName: $('p2pFileName'),
+  p2pFileSize: $('p2pFileSize'),
+  p2pLinkBox: $('p2pLinkBox'),
+  p2pQrBox: $('p2pQrBox'),
+  p2pFill: $('p2pFill'),
+  p2pDot: $('p2pDot'),
+  p2pStatusText: $('p2pStatusText'),
+  p2pSpeed: $('p2pSpeed'),
+  p2pCopyBtn: $('p2pCopyBtn'),
+  p2pQrBtn: $('p2pQrBtn'),
+  p2pDiskBtn: $('p2pDiskBtn'),
+  p2pSaveBtn: $('p2pSaveBtn'),
+  p2pRecvList: $('p2pRecvList'),
+  p2pStopBtn: $('p2pStopBtn'),
+  mainCard: $('mainCard'),
+  clearBtn: $('clearBtn'),
+  langSelect: $('langSelect'),
+  ttlStamp: $('ttlStamp'),
+  stampRingText: $('stampRingText'),
+  ttlStampNum: $('ttlStampNum'),
+  ttlStampUnit: $('ttlStampUnit'),
+  codeInput: $('codeInput'),
+  keyBox: $('keyBox'),
+  readKey: $('readKey'),
+  readStatus: $('readStatus'),
+  fileBtn: $('fileBtn'),
+  fileInput: $('fileInput'),
+  demoBtn: $('demoBtn'),
+  openBtn: $('openBtn'),
+  writeInput: $('writeInput'),
+  addImgBtn: $('addImgBtn'),
+  imgInput: $('imgInput'),
+  attachInfo: $('attachInfo'),
+  quotaBar: $('quotaBar'),
+  quotaFill: $('quotaFill'),
+  thumbs: $('thumbs'),
+  writeKey: $('writeKey'),
+  ttlSelect: $('ttlSelect'),
+  burnToggle: $('burnToggle'),
+  writeStatus: $('writeStatus'),
+  modeHint: $('modeHint'),
+  offlineBtn: $('offlineBtn'),
+  shortBtn: $('shortBtn'),
+  outBox: $('outBox'),
+  shortUrlBox: $('shortUrlBox'),
+  outInfo: $('outInfo'),
+  qrBtn: $('qrBtn'),
+  qrBox: $('qrBox'),
+  outCode: $('outCode'),
+  proofToggle: $('proofToggle'),
+  proofBox: $('proofBox'),
+  copyMainBtn: $('copyMainBtn'),
+  downloadBtn: $('downloadBtn'),
+  revokeBtn: $('revokeBtn'),
+  readerView: $('readerView'),
+  readerBadge: $('readerBadge'),
+  readerBody: $('readerBody'),
+  readerGallery: $('readerGallery'),
+  sendNewBtn: $('sendNewBtn'),
+  fontBtn: $('fontBtn'),
+  copyTextBtn: $('copyTextBtn'),
+  closeReaderBtn: $('closeReaderBtn'),
+  toast: $('toast')
+};
+
+const state = {
+  activeTab: 'write',
+  lastOutput: '',
+  lastOfflinePayload: '',
+  lastDecoded: '',
+  loadedRemote: null,
+  attachedMedia: [],
+  readerObjectUrls: [],
+  toastTimer: null,
+  lastCreatedId: '',
+  lastDeleteToken: '',
+  outExpiresAtMs: 0,
+  outBaseInfo: '',
+  countdownTimer: null
+};
+
+function stopOutCountdown() {
+  if (state.countdownTimer) { clearInterval(state.countdownTimer); state.countdownTimer = null; }
+  state.outExpiresAtMs = 0;
+  state.outBaseInfo = '';
+}
+
+function renderOutCountdown() {
+  if (!state.outExpiresAtMs || !el.outInfo) return;
+  const remSec = Math.max(0, Math.floor((state.outExpiresAtMs - Date.now()) / 1000));
+  if (remSec <= 0) {
+    el.outInfo.textContent = `${state.outBaseInfo} · ${tr('expiredTag')}`;
+    stopOutCountdown();
+    return;
+  }
+  const h = Math.floor(remSec / 3600);
+  const m = Math.floor((remSec % 3600) / 60);
+  const s = remSec % 60;
+  const clock = h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+  el.outInfo.textContent = `${state.outBaseInfo} · ${tr('expiresIn', { t: clock })}`;
+}
+
+function startOutCountdown(expiresIso, baseInfo) {
+  stopOutCountdown();
+  state.outBaseInfo = baseInfo;
+  state.outExpiresAtMs = expiresIso ? Date.parse(expiresIso) : 0;
+  if (!state.outExpiresAtMs || Number.isNaN(state.outExpiresAtMs)) {
+    el.outInfo.textContent = baseInfo;
+    return;
+  }
+  renderOutCountdown();
+  state.countdownTimer = setInterval(renderOutCountdown, 1000);
+}
+
+function toast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2000);
+}
+
+function setStatus(node, msg, type = 'err') {
+  if (!msg) { node.className = 'status'; node.textContent = ''; return; }
+  node.textContent = msg;
+  node.className = `status show ${type}`;
+}
+
+async function copyText(str) {
+  try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(str); return true; } } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  } catch { return false; }
+}
+
+function switchTab(name) {
+  state.activeTab = name;
+  el.tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+  el.readerView.classList.remove('show');
+  el.paneWrite.classList.toggle('active', name === 'write');
+  el.paneP2p.classList.toggle('active', name === 'p2p');
+  el.paneRead.classList.toggle('active', name === 'read');
+  el.hero.style.display = name === 'write' ? 'flex' : 'none';
+  el.ttlStamp?.classList.toggle('hidden', name !== 'write');
+  document.querySelector('.app')?.classList.toggle('compact-mode', name !== 'write');
+}
+
+function toggleQrBox(boxEl, url) {
+  if (!boxEl || !url) return;
+  if (!boxEl.classList.contains('hidden')) {
+    boxEl.classList.add('hidden');
+    return;
+  }
+  const svg = renderQrSvg(url, 156);
+  if (!svg) return;
+  boxEl.innerHTML = svg;
+  boxEl.classList.remove('hidden');
+}
+
+function revokeReaderUrls() {
+  state.readerObjectUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch {} });
+  state.readerObjectUrls = [];
+}
+
+function totalAttachedBytes() {
+  return state.attachedMedia.reduce((acc, x) => acc + x.size, 0);
+}
+
+function renderThumbs() {
+  el.thumbs.innerHTML = '';
+  state.attachedMedia.forEach((im, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'thumb';
+    if (im.isVideo) {
+      const v = document.createElement('video');
+      v.src = im.previewUrl; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+      wrap.appendChild(v);
+      const tag = document.createElement('span');
+      tag.className = 'thumb-tag'; tag.textContent = 'VIDEO';
+      wrap.appendChild(tag);
+    } else if (im.isFile) {
+      const box = document.createElement('div');
+      box.className = 'thumb-file';
+      const badge = document.createElement('span');
+      badge.className = 'thumb-ext'; badge.textContent = im.ext || fileExtLabel(im.n);
+      const fn = document.createElement('span');
+      fn.className = 'thumb-fname'; fn.textContent = im.n; fn.title = im.n;
+      box.append(badge, fn);
+      wrap.appendChild(box);
+    } else {
+      const img = document.createElement('img');
+      img.src = im.previewUrl; img.alt = im.n;
+      wrap.appendChild(img);
+    }
+    const sz = document.createElement('span');
+    sz.className = 'thumb-sz'; sz.textContent = formatBytes(im.size);
+    const rm = document.createElement('button');
+    rm.type = 'button'; rm.className = 'thumb-rm'; rm.textContent = '×';
+    rm.addEventListener('click', () => {
+      if (im.previewUrl) { try { URL.revokeObjectURL(im.previewUrl); } catch {} }
+      state.attachedMedia.splice(idx, 1);
+      renderThumbs();
+    });
+    wrap.append(sz, rm);
+    el.thumbs.appendChild(wrap);
+  });
+
+  const used = totalAttachedBytes();
+  const free = Math.max(0, MAX_TOTAL_BYTES - used);
+  const pct = Math.min(100, (used / MAX_TOTAL_BYTES) * 100);
+  el.quotaBar.classList.toggle('hidden', state.attachedMedia.length === 0);
+  el.quotaFill.style.width = `${pct.toFixed(1)}%`;
+  el.quotaFill.classList.toggle('warn', pct >= 85);
+  el.attachInfo.textContent = state.attachedMedia.length
+    ? tr('quotaUsed', { n: state.attachedMedia.length, used: formatBytes(used), free: formatBytes(free) })
+    : tr('attachHint');
+}
+
+function clearAttachedMedia() {
+  state.attachedMedia.forEach((x) => { if (x.previewUrl) { try { URL.revokeObjectURL(x.previewUrl); } catch {} } });
+  state.attachedMedia = [];
+  renderThumbs();
+}
+
+function showOversizedPrompt(file, remaining) {
+  setStatus(el.writeStatus, tr('errTooLarge', { free: formatBytes(remaining) }));
+  if (HAS_API && typeof p2p !== 'undefined') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'status-link';
+    btn.textContent = tr('sendViaP2p');
+    btn.addEventListener('click', () => {
+      setStatus(el.writeStatus, '');
+      switchTab('p2p');
+      p2p.startSender(file);
+    });
+    el.writeStatus.appendChild(btn);
+  }
+}
+
+async function addMediaFiles(fileList) {
+  const items = Array.from(fileList || []);
+  if (!items.length) return 0;
+  let added = 0;
+  for (const f of items) {
+    const used = totalAttachedBytes();
+    const isCompressibleImg = ALLOWED_IMG_MIME.has(f.type) && f.type !== 'image/gif';
+    if (!isCompressibleImg && used + f.size > MAX_TOTAL_BYTES) {
+      showOversizedPrompt(f, Math.max(0, MAX_TOTAL_BYTES - used));
+      continue;
+    }
+    const prep = await prepareMedia(f);
+    if (used + prep.size > MAX_TOTAL_BYTES) {
+      if (prep.previewUrl) { try { URL.revokeObjectURL(prep.previewUrl); } catch {} }
+      showOversizedPrompt(f, Math.max(0, MAX_TOTAL_BYTES - used));
+      continue;
+    }
+    state.attachedMedia.push(prep);
+    added++;
+    setStatus(el.writeStatus, '');
+  }
+  renderThumbs();
+  return added;
+}
+
+function showReader(result, badgeText) {
+  revokeReaderUrls();
+  const text = typeof result === 'string' ? result : (result.text || '');
+  const images = typeof result === 'string' ? [] : (result.images || []);
+  state.lastDecoded = text;
+  el.readerBadge.textContent = badgeText || tr('decryptedBadge');
+  el.readerBody.innerHTML = text ? renderMd(text) : '';
+  el.readerBody.style.display = text ? 'block' : 'none';
+  el.copyTextBtn.style.display = text ? 'inline-flex' : 'none';
+
+  el.readerGallery.innerHTML = '';
+  images.forEach((im) => {
+    const item = document.createElement('div');
+    item.className = 'gal-item';
+    const isVid = ALLOWED_VID_MIME.has(im.m);
+    const isImg = ALLOWED_IMG_MIME.has(im.m);
+    const href = URL.createObjectURL(im.blob);
+    state.readerObjectUrls.push(href);
+    const safeName = im.n || (isVid ? 'clip.mp4' : (isImg ? 'image.png' : 'file.bin'));
+    if (isVid) {
+      const v = document.createElement('video');
+      v.src = href; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      item.appendChild(v);
+    } else if (isImg) {
+      const img = document.createElement('img');
+      img.src = href; img.alt = safeName;
+      item.appendChild(img);
+    } else {
+      const card = document.createElement('div');
+      card.className = 'gal-file-card';
+      const badge = document.createElement('span');
+      badge.className = 'gal-file-badge'; badge.textContent = fileExtLabel(safeName);
+      const sz = document.createElement('span');
+      sz.className = 'gal-file-sz'; sz.textContent = formatBytes(im.blob.size);
+      card.append(badge, sz);
+      item.appendChild(card);
+    }
+    const foot = document.createElement('div');
+    foot.className = 'gal-foot';
+    const name = document.createElement('span');
+    name.className = 'gal-name'; name.textContent = safeName;
+    const dl = document.createElement('a');
+    dl.className = 'btn btn-sm'; dl.textContent = tr('dlMedia');
+    dl.href = href; dl.download = safeName.replace(/[^A-Za-z0-9._-]/g, '_');
+    foot.append(name, dl); item.appendChild(foot); el.readerGallery.appendChild(item);
+  });
+
+  el.hero.style.display = 'none';
+  el.paneRead.classList.remove('active');
+  el.paneWrite.classList.remove('active');
+  el.paneP2p.classList.remove('active');
+  el.readerView.classList.add('show');
+  el.ttlStamp?.classList.add('hidden');
+}
+
+function closeReader() {
+  if (!el.readerView.classList.contains('show')) return;
+  revokeReaderUrls();
+  el.readerGallery.innerHTML = '';
+  el.readerView.classList.remove('show');
+  switchTab(state.activeTab);
+}
+
+function syncStamp(animate = false) {
+  if (!el.ttlSelect || !el.ttlStampNum) return;
+  const lang = el.langSelect ? el.langSelect.value : currentLang;
+  const info = getStampData(lang, el.ttlSelect.value);
+  if (el.stampRingText) el.stampRingText.textContent = info.ring;
+  el.ttlStampNum.textContent = info.num;
+  if (el.ttlStampUnit) el.ttlStampUnit.textContent = info.unit;
+  if (el.ttlStamp) {
+    el.ttlStamp.title = info.hint;
+    el.ttlStamp.setAttribute('aria-label', info.hint);
+    if (animate) {
+      el.ttlStamp.classList.remove('pop');
+      void el.ttlStamp.offsetWidth;
+      el.ttlStamp.classList.add('pop');
+    }
+  }
+}
+
+  /* --- app.js --- */
+const DEMO_TEXT = [
+  '# Welcome to TilePress',
+  '',
+  'Every link is encrypted **inside your browser** using AES-GCM before it ever leaves your device.',
+  '',
+  '> The decryption key lives after the `#` symbol — browsers never send URL fragments to servers.',
+  '',
+  '- **Burn after read** keeps messages strictly in RAM and deletes them on first open.',
+  '- Attach screenshots, photos, or short clips up to **15 MB** total, or switch to **Live P2P** for unlimited files.',
+  '- Press `Esc` anytime to close this view instantly.'
+].join('\n');
+
+const p2p = createP2PController({ el, hasApi: HAS_API, toast, copyText, switchTab });
+
+function syncModeUi() {
+  if (!HAS_API) {
+    el.shortBtn.classList.add('hidden');
+    el.offlineBtn.classList.remove('btn-ghost');
+    el.offlineBtn.classList.add('btn-primary');
+    el.offlineBtn.textContent = tr('genOfflineBtn');
+    el.modeHint.textContent = tr('offlineNote');
+  } else {
+    el.modeHint.textContent = tr('localNote');
+  }
+}
+
+function syncKeyVisibility() {
+  const parsed = state.loadedRemote?.parsed || parseSingleCode(el.codeInput.value);
+  el.keyBox.classList.toggle('show', Boolean(parsed && parsed.flag === '1'));
+}
+
+async function fetchNoteMeta(id) {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}/meta`, { method: 'GET' });
+  if (res.status === 404) throw new Error('not_found');
+  if (res.status === 429) throw new Error('rate_limit');
+  if (!res.ok) throw new Error('fetch_err');
+  return res.json();
+}
+
+async function fetchShortNote(id) {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, { method: 'GET' });
+  if (res.status === 404) throw new Error('not_found');
+  if (res.status === 429) throw new Error('rate_limit');
+  if (!res.ok) throw new Error('fetch_err');
+  return res.json();
+}
+
+async function attemptOpen() {
+  if (state.loadedRemote) {
+    if (state.loadedRemote.parsed.flag === '1' && !el.readKey.value) { el.readKey.focus(); return; }
+    try {
+      const result = await decodeNote(state.loadedRemote.parsed, el.readKey.value);
+      const badge = state.loadedRemote.burn ? tr('badgeBurnRam') : tr('decryptedBadge');
+      state.loadedRemote = null; el.readKey.value = ''; setStatus(el.readStatus, '');
+      showReader(result, badge);
+    } catch { setStatus(el.readStatus, tr('errWrongPass')); }
+    return;
+  }
+
+  const direct = parseSingleCode(el.codeInput.value);
+  if (direct) {
+    el.keyBox.classList.toggle('show', direct.flag === '1');
+    if (direct.flag === '1' && !el.readKey.value) { el.readKey.focus(); return; }
+    try {
+      const result = await decodeNote(direct, el.readKey.value);
+      el.readKey.value = ''; setStatus(el.readStatus, '');
+      showReader(result, tr('badgeOffline'));
+    } catch { setStatus(el.readStatus, direct.flag === '1' ? tr('errWrongPass') : tr('errInvalidCode')); }
+    return;
+  }
+
+  const p2pRef = parseP2PRef(el.codeInput.value);
+  if (p2pRef && HAS_API) { await p2p.startReceiver(p2pRef); return; }
+
+  const shortRef = parseShortRef(el.codeInput.value);
+  if (shortRef && HAS_API) {
+    el.openBtn.disabled = true;
+    try {
+      const data = await fetchShortNote(shortRef.id);
+      const parsed = parseSingleCode(data.payload);
+      if (!parsed) throw new Error('invalid');
+      if (parsed.auto) {
+        if (!shortRef.key) { setStatus(el.readStatus, tr('errMissingKey')); return; }
+        const result = await decodeWithAutoKey(parsed, shortRef.key);
+        setStatus(el.readStatus, '');
+        showReader(result, data.burn ? tr('badgeBurnRam') : tr('decryptedBadge'));
+        return;
+      }
+      if (parsed.flag === '1') {
+        state.loadedRemote = { parsed, burn: Boolean(data.burn) };
+        el.keyBox.classList.add('show');
+        setStatus(el.readStatus, data.burn ? tr('burnFetchedPass') : tr('passRequiredMsg'), 'ok');
+        el.readKey.focus();
+        return;
+      }
+      const result = await decodeNote(parsed, '');
+      setStatus(el.readStatus, '');
+      showReader(result, data.burn ? tr('badgeBurnRam') : tr('decryptedBadge'));
+    } catch (err) {
+      const msg = err.message === 'not_found'
+        ? tr('errNotFound')
+        : (err.message === 'rate_limit' ? tr('errRateLimit') : (err.message === 'key' ? tr('errInvalidKey') : tr('errConn')));
+      setStatus(el.readStatus, msg);
+    } finally { el.openBtn.disabled = false; }
+    return;
+  }
+  setStatus(el.readStatus, tr('errInvalidCode'));
+}
+
+function resetAll(switchToWrite = false) {
+  stopOutCountdown();
+  el.codeInput.value = ''; el.readKey.value = '';
+  el.writeInput.value = ''; el.writeKey.value = '';
+  clearAttachedMedia(); revokeReaderUrls();
+  el.outCode.textContent = ''; el.shortUrlBox.textContent = '';
+  el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+  el.revokeBtn?.classList.add('hidden');
+  el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
+  el.readerGallery.innerHTML = '';
+  el.outBox.classList.remove('show'); el.keyBox.classList.remove('show');
+  setStatus(el.readStatus, ''); setStatus(el.writeStatus, '');
+  state.lastOutput = ''; state.lastOfflinePayload = ''; state.lastDecoded = '';
+  state.loadedRemote = null; state.lastCreatedId = ''; state.lastDeleteToken = '';
+  if (switchToWrite) { switchTab('write'); el.writeInput.focus(); }
+  else closeReader();
+}
+
+el.tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+el.brandBtn.addEventListener('click', () => switchTab('write'));
+el.codeInput.addEventListener('input', () => { state.loadedRemote = null; setStatus(el.readStatus, ''); syncKeyVisibility(); });
+el.openBtn.addEventListener('click', attemptOpen);
+el.readKey.addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptOpen(); });
+el.addImgBtn.addEventListener('click', () => el.imgInput.click());
+el.imgInput.addEventListener('change', async (e) => { await addMediaFiles(e.target.files); el.imgInput.value = ''; });
+$('msgMonoBtn')?.addEventListener('click', (e) => {
+  const active = el.writeInput.classList.toggle('is-mono');
+  e.currentTarget.classList.toggle('active', active);
+});
+
+el.writeInput.addEventListener('input', () => {
+  const v = el.writeInput.value.trim();
+  if (v.length > 40 && parseSingleCode(v)) {
+    setStatus(el.writeStatus, tr('hintExistingCode'), 'ok');
+  } else if (el.writeStatus.classList.contains('ok')) setStatus(el.writeStatus, '');
+});
+
+el.proofToggle.addEventListener('click', () => el.proofBox.classList.toggle('hidden'));
+el.qrBtn?.addEventListener('click', () => toggleQrBox(el.qrBox, state.lastOutput));
+el.p2pQrBtn?.addEventListener('click', () => toggleQrBox(el.p2pQrBox, p2p.getLink()));
+
+el.shortBtn.addEventListener('click', async () => {
+  const text = el.writeInput.value;
+  if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
+  el.shortBtn.disabled = true;
+  try {
+    const hasCustomKey = Boolean(el.writeKey.value);
+    let payload = '';
+    let autoKey = '';
+    if (hasCustomKey) payload = await encodeNote(text, el.writeKey.value, state.attachedMedia);
+    else ({ payload, autoKey } = await encodeWithAutoKey(text, state.attachedMedia));
+    if (payload.length > MAX_SERVER_PAYLOAD) { setStatus(el.writeStatus, tr('errPayloadLimit')); return; }
+    state.lastOfflinePayload = payload;
+    const res = await fetch(API_BASE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ payload, ttlMinutes: parseInt(el.ttlSelect.value, 10), burn: el.burnToggle.checked })
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      if (res.status === 429) throw new Error('rate_limit');
+      if (errBody.error === 'ram_full') throw new Error('ram_full');
+      throw new Error('save_err');
+    }
+    const data = await res.json();
+    const finalUrl = autoKey ? `${data.url}.${autoKey}` : data.url;
+    state.lastOutput = finalUrl;
+    state.lastCreatedId = data.id || '';
+    state.lastDeleteToken = data.deleteToken || '';
+    el.shortUrlBox.textContent = finalUrl;
+    el.shortUrlBox.classList.remove('hidden');
+    el.qrBtn?.classList.remove('hidden');
+    el.qrBox?.classList.add('hidden');
+    el.revokeBtn?.classList.toggle('hidden', !state.lastDeleteToken);
+    el.outCode.classList.add('hidden');
+    el.proofToggle.classList.remove('hidden');
+    el.proofBox.classList.add('hidden');
+    el.proofBox.textContent = payload.length > 220 ? `${payload.slice(0, 110)} … ${payload.slice(-56)} (${formatBytes(payload.length)})` : payload;
+    const mediaTag = state.attachedMedia.length ? ` · ${tr('outFiles', { n: state.attachedMedia.length })}` : '';
+    const baseInfo = `${data.burn ? tr('outBurnRam') : el.ttlSelect.selectedOptions[0].textContent}${mediaTag} · ${hasCustomKey ? tr('outPassLocked') : tr('outAutoKey')}`;
+    startOutCountdown(data.expiresAt, baseInfo);
+    el.outBox.classList.add('show');
+    setStatus(el.writeStatus, '');
+    toast((await copyText(finalUrl)) ? tr('toastLinkCopied') : tr('toastLinkReady'));
+  } catch (err) {
+    const m = err.message === 'rate_limit' ? tr('errRateLimit') : (err.message === 'ram_full' ? tr('errRamFull') : tr('errCreateLink'));
+    setStatus(el.writeStatus, m);
+  } finally { el.shortBtn.disabled = false; }
+});
+
+el.offlineBtn.addEventListener('click', async () => {
+  const text = el.writeInput.value;
+  if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
+  el.offlineBtn.disabled = true;
+  try {
+    stopOutCountdown();
+    const code = await encodeNote(text, el.writeKey.value, state.attachedMedia);
+    state.lastOutput = code; state.lastOfflinePayload = code; state.lastCreatedId = ''; state.lastDeleteToken = '';
+    el.shortUrlBox.classList.add('hidden'); el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+    el.revokeBtn?.classList.add('hidden');
+    el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
+    el.outCode.textContent = code.length > 4000 ? `${code.slice(0, 1800)}… (${formatBytes(code.length)})` : code;
+    el.outCode.classList.remove('hidden');
+    el.outInfo.textContent = `${formatBytes(code.length)} · ${tr('outOfflineCode')}`;
+    el.outBox.classList.add('show');
+    setStatus(el.writeStatus, '');
+    toast((await copyText(code)) ? tr('toastCodeCopied') : tr('toastLinkReady'));
+  } catch { setStatus(el.writeStatus, tr('errCreateCode')); }
+  finally { el.offlineBtn.disabled = false; }
+});
+
+el.copyMainBtn.addEventListener('click', async () => { if (state.lastOutput) toast((await copyText(state.lastOutput)) ? tr('toastCopied') : tr('toastCopyErr')); });
+el.downloadBtn.addEventListener('click', () => {
+  const content = state.lastOfflinePayload || state.lastOutput;
+  if (!content) return;
+  const u = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = u; a.download = 'tilepress.txt';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 800);
+});
+el.revokeBtn?.addEventListener('click', async () => {
+  if (!state.lastCreatedId || !state.lastDeleteToken) return;
+  el.revokeBtn.disabled = true;
+  try {
+    const res = await fetch(`${API_BASE}/${encodeURIComponent(state.lastCreatedId)}`, {
+      method: 'DELETE',
+      headers: { 'X-Delete-Token': state.lastDeleteToken }
+    });
+    if (!res.ok && res.status !== 404) throw new Error('revoke');
+    stopOutCountdown();
+    state.lastCreatedId = ''; state.lastDeleteToken = ''; state.lastOutput = '';
+    el.shortUrlBox.textContent = ''; el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+    el.revokeBtn.classList.add('hidden'); el.outBox.classList.remove('show');
+    toast(tr('revokedToast'));
+  } catch {
+    setStatus(el.writeStatus, tr('revokeErr'));
+  } finally { el.revokeBtn.disabled = false; }
+});
+
+el.fileBtn.addEventListener('click', () => el.fileInput.click());
+async function readFileObj(file) {
+  if (!file) return;
+  try {
+    el.codeInput.value = (await file.text()).trim();
+    state.loadedRemote = null; switchTab('read'); syncKeyVisibility();
+    const p = parseSingleCode(el.codeInput.value);
+    if (p && p.flag === '0' && !p.auto) await attemptOpen();
+  } catch { setStatus(el.readStatus, tr('errReadFile')); }
+}
+el.fileInput.addEventListener('change', async (e) => { await readFileObj(e.target.files[0]); el.fileInput.value = ''; });
+el.demoBtn.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
+el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerBody.classList.toggle('serif') ? 'Aa Sans' : 'Aa Serif'; });
+el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
+el.closeReaderBtn.addEventListener('click', closeReader);
+el.sendNewBtn.addEventListener('click', () => resetAll(true));
+el.clearBtn.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
+el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
+el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });
+el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });
+el.p2pCopyBtn.addEventListener('click', async () => { const l = p2p.getLink(); if (l) toast((await copyText(l)) ? tr('toastCopied') : tr('toastCopyErr')); });
+el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); toast(tr('p2pStoppedToast')); });
+
+document.querySelectorAll('.eye').forEach((b) => {
+  b.addEventListener('click', () => { const inp = $(b.dataset.toggle); if (inp) inp.type = inp.type === 'password' ? 'text' : 'password'; });
+});
+
+document.addEventListener('paste', async (e) => {
+  const items = Array.from(e.clipboardData?.items || []);
+  const mediaFiles = items.filter((it) => it.kind === 'file' && ALLOWED_MEDIA_MIME.has(it.type)).map((it) => it.getAsFile()).filter(Boolean);
+  if (mediaFiles.length && state.activeTab === 'write') { e.preventDefault(); const n = await addMediaFiles(mediaFiles); if (n) toast(tr('toastAttached', { n })); return; }
+  const tag = (e.target?.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+  if (mediaFiles.length) { e.preventDefault(); switchTab('write'); const n = await addMediaFiles(mediaFiles); if (n) toast(tr('toastAttached', { n })); return; }
+  const txt = (e.clipboardData?.getData('text/plain') || '').trim();
+  if (parseSingleCode(txt) || (HAS_API && (parseShortRef(txt) || parseP2PRef(txt)))) { e.preventDefault(); el.codeInput.value = txt; state.loadedRemote = null; switchTab('read'); await attemptOpen(); }
+});
+
+['dragenter', 'dragover'].forEach((ev) => window.addEventListener(ev, (e) => { e.preventDefault(); el.mainCard.classList.add('drop-active'); }));
+['dragleave', 'drop'].forEach((ev) => window.addEventListener(ev, (e) => { e.preventDefault(); el.mainCard.classList.remove('drop-active'); }));
+window.addEventListener('drop', async (e) => {
+  const files = Array.from(e.dataTransfer?.files || []);
+  if (state.activeTab === 'p2p' && files.length) { await p2p.startSender(files); return; }
+  if (state.activeTab === 'write' && files.length) { const n = await addMediaFiles(files); if (n) toast(tr('toastAttached', { n })); return; }
+  const media = files.filter((f) => ALLOWED_MEDIA_MIME.has(f.type));
+  if (media.length) { switchTab('write'); const n = await addMediaFiles(media); if (n) toast(tr('toastAttached', { n })); return; }
+  if (files[0]) { await readFileObj(files[0]); return; }
+  const txt = (e.dataTransfer?.getData('text/plain') || '').trim();
+  const p2pId = parseP2PRef(txt);
+  if (p2pId) { await p2p.startReceiver(p2pId); return; }
+  if (txt) { el.codeInput.value = txt; state.loadedRemote = null; switchTab('read'); await attemptOpen(); }
+});
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReader(); });
+
+el.ttlStamp?.addEventListener('click', () => {
+  const idx = TTL_STEPS.indexOf(String(el.ttlSelect.value));
+  el.ttlSelect.value = TTL_STEPS[(idx + 1) % TTL_STEPS.length];
+  syncStamp(true);
+});
+$('stampCallout')?.addEventListener('click', () => el.ttlStamp?.click());
+
+if (el.langSelect) {
+  const initialLang = applyLanguage(detectLanguage());
+  el.langSelect.value = initialLang;
+  el.langSelect.addEventListener('change', () => {
+    applyLanguage(el.langSelect.value);
+    syncModeUi();
+    renderThumbs();
+    syncStamp(true);
+  });
+}
+syncModeUi();
+renderThumbs();
+el.ttlSelect.addEventListener('change', () => syncStamp(true));
+syncStamp(false);
+
+(async () => {
+  const h = location.hash;
+  if (!h || h.length < 2) return;
+  let d = h.slice(1);
+  try { d = decodeURIComponent(d); } catch {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  const p2pId = parseP2PRef(d);
+  if (p2pId) { await p2p.startReceiver(p2pId); return; }
+  el.codeInput.value = d;
+  state.loadedRemote = null;
+  switchTab('read');
+  const shortRef = parseShortRef(d);
+  if (shortRef && HAS_API) {
+    try {
+      const meta = await fetchNoteMeta(shortRef.id);
+      if (meta.burn) {
+        if (meta.locked && !shortRef.key) el.keyBox.classList.add('show');
+        setStatus(el.readStatus, tr('burnGuardMsg'), 'ok');
+        (meta.locked && !shortRef.key ? el.readKey : el.openBtn).focus();
+        return;
+      }
+    } catch (err) {
+      setStatus(el.readStatus, err.message === 'not_found' ? tr('errNotFound') : tr('errConn'));
+      return;
+    }
+  }
+  await attemptOpen();
+})();
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:;">
+  <title>About TilePress — Zero-Knowledge Notes &amp; Live P2P Transfer</title>
+  <meta name="description" content="Learn how TilePress protects your notes, screenshots, and files with browser-side AES-GCM encryption, URL-fragment keys, RAM-only burn-after-read, and direct WebRTC P2P transfer.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tilepress.app/about">
+  <meta property="og:title" content="About TilePress — Send it once. Leave no trace.">
+  <meta property="og:description" content="Independent zero-knowledge note and P2P file sharing tool built by N. Vermeer. No accounts, no cookies, no tracking.">
+  <meta property="og:url" content="https://tilepress.app/about">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://tilepress.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tilepress.app/og.png">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='11' y='11' width='19' height='19' rx='4' fill='%23ffffff'/%3E%3Crect x='34' y='11' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='11' y='34' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='34' y='34' width='19' height='19' rx='4' fill='%23c84b31'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TilePress",
+        "url": "https://tilepress.app/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web Browser",
+        "description": "Zero-knowledge encrypted notes, media drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfers.",
+        "author": {
+          "@type": "Person",
+          "name": "N. Vermeer"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does TilePress store my decryption key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When creating a link, the random AES-GCM decryption key is placed after the # URL fragment. Browsers never send fragments to servers over HTTP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does burn-after-read work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Burn-after-read drops are stored strictly in volatile server RAM rather than PostgreSQL or disk backups, and are atomically deleted on the very first read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a file size limit for Live P2P?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Live P2P streams files directly between devices using WebRTC DataChannel with DTLS encryption, so files never touch disk storage on the server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --line: #e2e0d8;
+      --line-strong: #c9c6bc;
+      --ink: #111111;
+      --ink-2: #5e5c56;
+      --ink-3: #8a877f;
+      --vermilion: #c84b31;
+      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.65; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .topbar-wrap { width: 100%; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .nav { width: 100%; max-width: 720px; margin: 0 auto; padding: 15px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+    .brand-name { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+
+    main { width: 100%; max-width: 720px; margin: 0 auto; padding: 44px 24px 64px; flex: 1; display: flex; flex-direction: column; gap: 36px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); }
+    h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4.6vw, 2.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.12; margin-top: 10px; }
+    .lead { font-size: 1.05rem; color: var(--ink-2); margin-top: 14px; max-width: 60ch; }
+
+    article { display: flex; flex-direction: column; gap: 32px; }
+    section.block { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+    h2 { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; letter-spacing: -0.015em; }
+    p { font-size: 0.98rem; color: var(--ink-2); max-width: 64ch; }
+    p strong { color: var(--ink); font-weight: 600; }
+    code { font-family: var(--font-mono); font-size: 0.85em; background: #efeeea; padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; color: var(--ink); }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+
+    .spec-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+    .spec-table th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); font-weight: 500; width: 34%; }
+    .spec-table td { color: var(--ink-2); }
+
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 15px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .faq-item h3 { font-size: 0.96rem; font-weight: 650; color: var(--ink); }
+    .faq-item p { font-size: 0.9rem; margin: 0; }
+
+    .cta-box { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .cta-box strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+    .cta-box span { font-size: 0.88rem; color: var(--ink-2); }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 550; white-space: nowrap; }
+    .btn-primary:hover { background: #2a2a2a; }
+
+    .footer-wrap { width: 100%; border-top: 1px solid var(--line); background: var(--bg); }
+    .footer { width: 100%; max-width: 720px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--ink-3); }
+    .footer a { color: var(--ink-2); text-decoration: none; }
+    .footer a:hover { color: var(--ink); }
+
+    @media (max-width: 520px) {
+      .nav, main, .footer { padding-left: 16px; padding-right: 16px; }
+      .spec-table th { width: 40%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="nav">
+      <a href="/" class="brand">
+        <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" style="display:block;flex-shrink:0;">
+          <rect x="1" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="13.25" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="25.5" y="1" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
+          <rect x="1" y="13.25" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
+          <rect x="13.25" y="13.25" width="9.5" height="9.5" rx="2" fill="#c84b31"/>
+          <rect x="25.5" y="13.25" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="1" y="25.5" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="13.25" y="25.5" width="9.5" height="9.5" rx="2" fill="#a8a59e"/>
+          <rect x="25.5" y="25.5" width="9.5" height="9.5" rx="2" fill="#e9e7e0" stroke="#c9c6bc" stroke-width="1"/>
+        </svg>
+        <span class="brand-name">TilePress</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">App</a>
+        <a href="/about" class="active">About</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <header>
+      <span class="kicker"><span class="dot"></span>ABOUT · ARCHITECTURE · PRIVACY</span>
+      <h1>Quiet software for private sharing.</h1>
+      <p class="lead">TilePress is a minimalist, zero-knowledge tool for sending encrypted notes, screenshots, short clips, and direct peer-to-peer files — without accounts, cookies, or tracking scripts.</p>
+    </header>
+
+    <article>
+      <section class="block">
+        <h2>Why TilePress exists</h2>
+        <p>Most day-to-day sharing happens in chat apps that archive everything forever: API keys, private notes, screenshots, temporary documents, and large files. TilePress was built as a calmer alternative — open the page, drop what you need to send, and let it disappear when it is no longer needed.</p>
+        <p>Every cryptographic operation runs directly inside your browser using native Web Crypto APIs (<code>AES-GCM</code> and <code>PBKDF2 SHA-256</code>). There are no third-party analytics, no advertising scripts, and no external fonts.</p>
+      </section>
+
+      <section class="block">
+        <h2>How it works</h2>
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Drop (up to 15 MB)</th>
+              <td>Messages, images, and short clips are compressed and encrypted in your browser before upload. A random 128-bit key is placed in the URL <code>#fragment</code>, which browsers never send over HTTP.</td>
+            </tr>
+            <tr>
+              <th>Burn after read</th>
+              <td>Stored strictly in volatile server RAM — never written to PostgreSQL, WAL, or disk backups — and atomically removed on the very first read.</td>
+            </tr>
+            <tr>
+              <th>Live P2P (Unlimited)</th>
+              <td>Any file type and size streams directly between sender and receiver over WebRTC DataChannel with DTLS encryption. The server only relays ephemeral signaling messages in memory.</td>
+            </tr>
+            <tr>
+              <th>Offline mode</th>
+              <td>Generates compact, self-contained <code>~…</code> codes or downloadable <code>.txt</code> files that can be decrypted completely offline.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="cli-mcp" class="block">
+        <h2>CLI &amp; MCP (Developers)</h2>
+        <p>Send and read zero-knowledge TilePress drops directly from your terminal or AI agent (Claude Desktop, Cursor, Antigravity) using <a href="https://www.npmjs.com/package/@aipp/tilepress-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;"><strong>@aipp/tilepress-mcp</strong></a>. Zero external dependencies; encryption and decryption run strictly on your device.</p>
+        <pre><code># Send a secret or file (RAM-only burn-after-read)
+npx -y -p @aipp/tilepress-mcp tilepress send --text "temporary secret" --burn --ttl 15
+npx -y -p @aipp/tilepress-mcp tilepress send report.pdf --ttl 60
+
+# Read &amp; decrypt locally
+npx -y -p @aipp/tilepress-mcp tilepress read "https://tilepress.app/#abc123.key" --out ./downloads</code></pre>
+        <pre><code>{
+  "mcpServers": {
+    "tilepress": {
+      "command": "npx",
+      "args": ["-y", "@aipp/tilepress-mcp"]
+    }
+  }
+}</code></pre>
+      </section>
+
+      <section id="pricing" class="block">
+        <h2>Pricing &amp; White-Label</h2>
+        <p>The core web app, Live P2P, and <code>@aipp/tilepress-mcp</code> stay free for everyone. Optional plans are available for teams that need their own domain, larger drops, or a fully white-labeled deployment — no checkout popups or tracking scripts.</p>
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Free — $0</th>
+              <td>15 MB Drop (5 min – 24h), RAM-only burn-after-read, unlimited Live P2P, QR codes, CLI &amp; local MCP on <code>tilepress.app</code>.</td>
+            </tr>
+            <tr>
+              <th>Custom Domain — $9/mo<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">($79/year)</span></th>
+              <td>Host under your own subdomain (e.g. <code>drop.yourcompany.com</code>), your own logo &amp; title, up to 250 MB Drops, up to 30-day retention, and TURN-backed P2P relay.</td>
+            </tr>
+            <tr>
+              <th>White-Label / Self-Hosted — $199<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">(one-time license)</span></th>
+              <td>Deploy TilePress under your own brand on your own infrastructure via Docker Compose. Includes branding customization and setup guidance.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.88rem;">Interested in Custom Domain or White-Label? Email <a href="mailto:info@tilepress.app" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">info@tilepress.app</a> with your domain name.</p>
+      </section>
+
+      <section class="block">
+        <h2>About the maker</h2>
+        <p>TilePress is independently designed and maintained by <strong>N. Vermeer</strong> — a pseudonym for a software engineer focused on small, fast, auditable web utilities that respect user privacy by architecture rather than promises.</p>
+        <p>The frontend ships as a clean, inspectable single-file HTML bundle with a strict Content Security Policy so anyone can open <em>View Source</em> and verify what leaves their browser.</p>
+      </section>
+
+      <section class="block">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <h3>Does TilePress store my decryption key?</h3>
+          <p>No. Keys generated automatically live only after the <code>#</code> symbol in your link. HTTP requests never include the fragment, so even a full database backup cannot decrypt your content.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I add my own passphrase?</h3>
+          <p>Yes. Entering an optional passphrase locks the drop with <code>PBKDF2 (SHA-256, 210,000 iterations)</code> and <code>AES-256-GCM</code>, so the link cannot be opened without sharing the passphrase separately.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do you use cookies or analytics?</h3>
+          <p>No. TilePress sets zero cookies, uses zero analytics, and writes nothing to <code>localStorage</code>. Language detection runs strictly in memory from your browser locale.</p>
+        </div>
+      </section>
+
+      <div class="cta-box">
+        <div>
+          <strong>Ready to send something privately?</strong>
+          <span>No sign-up required. Encrypted locally in seconds.</span>
+        </div>
+        <a href="/" class="btn-primary">Open TilePress →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="footer-wrap">
+    <footer class="footer">
+      <span>TILEPRESS // BY N. VERMEER</span>
+      <div><a href="/">← Back to App</a></div>
+    </footer>
+  </div>
+</body>
+</html>

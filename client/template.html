@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self';">
+  <title>TilePress — Send it once. Leave no trace.</title>
+  <meta name="description" content="Zero-knowledge encrypted notes, screenshots, and short clips. Keys live inside your URL fragment and never touch the server.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tilepress.app/">
+  <meta property="og:title" content="TilePress — Send it once. Leave no trace.">
+  <meta property="og:description" content="Encrypted notes, media drops up to 15 MB, and unlimited Live P2P transfer. Zero accounts, zero cookies, RAM-only burn-after-read.">
+  <meta property="og:url" content="https://tilepress.app/">
+  <meta property="og:image" content="https://tilepress.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TilePress — Send it once. Leave no trace.">
+  <meta name="twitter:description" content="Zero-knowledge encrypted notes, media, and unlimited WebRTC P2P file transfer.">
+  <meta name="twitter:image" content="https://tilepress.app/og.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TilePress","url":"https://tilepress.app/","applicationCategory":"SecurityApplication","operatingSystem":"Web Browser","description":"Zero-knowledge encrypted notes, media drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfer.","author":{"@type":"Person","name":"N. Vermeer"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TilePress">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='11' y='11' width='19' height='19' rx='4' fill='%23ffffff'/%3E%3Crect x='34' y='11' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='11' y='34' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='34' y='34' width='19' height='19' rx='4' fill='%23c84b31'/%3E%3C/svg%3E">
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="nav">
+      <div id="brandBtn" class="brand">
+        <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" style="display:block;flex-shrink:0;">
+          <rect x="1" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="13.25" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="25.5" y="1" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
+          <rect x="1" y="13.25" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
+          <rect x="13.25" y="13.25" width="9.5" height="9.5" rx="2" fill="#c84b31"/>
+          <rect x="25.5" y="13.25" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="1" y="25.5" width="9.5" height="9.5" rx="2" fill="#111111"/>
+          <rect x="13.25" y="25.5" width="9.5" height="9.5" rx="2" fill="#a8a59e"/>
+          <rect x="25.5" y="25.5" width="9.5" height="9.5" rx="2" fill="#e9e7e0" stroke="#c9c6bc" stroke-width="1"/>
+        </svg>
+        <span class="brand-name">TilePress</span>
+      </div>
+      <div class="nav-right">
+        <nav class="tabs" aria-label="Mode">
+          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Drop</button>
+          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live P2P</button>
+          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open</button>
+        </nav>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" id="clearBtn" class="nav-clear" data-i18n="clear">Clear</button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="pt">PT</option>
+          <option value="ru">RU</option>
+          <option value="tr">TR</option>
+        </select>
+      </div>
+    </header>
+  </div>
+
+  <main class="app">
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge"><span class="pulse-dot"></span><span data-i18n="kicker">ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL</span></span>
+        <div class="hero-title-row">
+          <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
+        </div>
+        <div class="stamp-callout-row">
+          <span class="stamp-callout" id="stampCallout">
+            <span data-i18n="pickTimeCallout">Pick time</span>
+            <svg viewBox="0 0 68 18" width="60" height="16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 11 C 20 14, 44 12, 64 6"/>
+              <path d="M58 4 L 64.5 5.8 L 60.5 11.5"/>
+            </svg>
+          </span>
+        </div>
+        <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
+      </div>
+      <button type="button" id="ttlStamp" class="hero-stamp" aria-label="Change expiration time" title="Click to change expiration">
+        <svg viewBox="0 0 140 140" width="116" height="116">
+          <defs>
+            <path id="stampRingPath" d="M 70,70 m -49,0 a 49,49 0 1,1 98,0 a 49,49 0 1,1 -98,0"/>
+          </defs>
+          <circle cx="70" cy="70" r="64" fill="#f7f6f2" stroke="#c84b31" stroke-width="2.6"/>
+          <circle cx="70" cy="70" r="59" fill="none" stroke="#c84b31" stroke-width="0.9"/>
+          <circle cx="70" cy="70" r="39" fill="none" stroke="#c84b31" stroke-width="1"/>
+          <text fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="1.2">
+            <textPath id="stampRingText" href="#stampRingPath" startOffset="0%">MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ •</textPath>
+          </text>
+          <text id="ttlStampNum" x="70" y="70" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, Cambria, serif" font-size="36" font-weight="600">1</text>
+          <text id="ttlStampUnit" x="70" y="88" text-anchor="middle" fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">HOUR</text>
+        </svg>
+      </button>
+    </section>
+
+    <section id="mainCard" class="card">
+      <div id="pane-write" class="pane active">
+        <div class="composer-pad">
+          <div class="lbl-row">
+            <label class="lbl-mono" for="writeInput" data-i18n="msgLabel">MESSAGE</label>
+            <div class="lbl-tools">
+              <span class="lbl-hint" data-i18n="msgHint">Markdown · paste screenshots with Ctrl+V</span>
+              <button type="button" id="msgMonoBtn" class="mono-pill" title="Toggle monospace font">Mono</button>
+            </div>
+          </div>
+          <textarea id="writeInput" class="msg-area" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
+
+          <div class="attach-bar">
+            <button type="button" id="addImgBtn" class="attach-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              <span data-i18n="attach">Attach file</span>
+            </button>
+            <input type="file" id="imgInput" class="hidden" multiple>
+            <span id="attachInfo" class="attach-info" data-i18n="attachHint">Images, video &amp; files · 15 MB max</span>
+          </div>
+          <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
+          <div id="thumbs" class="thumbs"></div>
+        </div>
+
+        <div class="opts-strip">
+          <div class="opt-cell">
+            <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSPHRASE</label>
+            <div class="pass-inline">
+              <input type="password" id="writeKey" data-i18n-ph="passPh" placeholder="Optional extra lock" autocomplete="off">
+              <button type="button" class="eye" data-toggle="writeKey" aria-label="Toggle visibility">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="opt-cell">
+            <label class="lbl-mono" for="ttlSelect" data-i18n="expLabel">EXPIRES</label>
+            <select id="ttlSelect" aria-label="Expiration">
+              <option value="5" data-i18n="ttl5">5 min</option>
+              <option value="15" data-i18n="ttl15">15 min</option>
+              <option value="30" data-i18n="ttl30">30 min</option>
+              <option value="60" selected data-i18n="ttl60">1 hour</option>
+              <option value="180" data-i18n="ttl180">3 hours</option>
+              <option value="1440" data-i18n="ttl1440">24 hours</option>
+            </select>
+          </div>
+
+          <div class="opt-cell">
+            <span class="lbl-mono" data-i18n="policyLabel">POLICY</span>
+            <label class="policy-row" title="Stored in RAM only, deleted on first view">
+              <span class="policy-label" data-i18n="burnLabel">Burn after read</span>
+              <span class="switch">
+                <input type="checkbox" id="burnToggle" checked>
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="action-strip">
+          <span class="local-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
+          </span>
+          <div class="btn-group">
+            <button type="button" id="offlineBtn" class="btn btn-ghost" data-i18n="offlineBtn">Offline code</button>
+            <button type="button" id="shortBtn" class="btn btn-primary" data-i18n="createBtn">Create secure link →</button>
+          </div>
+        </div>
+
+        <div id="writeStatus" class="status" role="status"></div>
+
+        <div id="outBox" class="output">
+          <div id="shortUrlBox" class="short-box hidden"></div>
+          <div class="row">
+            <span id="outInfo" class="foot"></span>
+            <div class="btn-group">
+              <button type="button" id="copyMainBtn" class="btn btn-sm" data-i18n="copyLink">Copy link</button>
+              <button type="button" id="qrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
+              <button type="button" id="downloadBtn" class="btn btn-ghost btn-sm" data-i18n="dlTxt">Download .txt</button>
+              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Destroy</button>
+            </div>
+          </div>
+          <div id="qrBox" class="qr-box hidden"></div>
+          <div id="outCode" class="out-code hidden"></div>
+          <button type="button" id="proofToggle" class="proof-toggle hidden" data-i18n="proofToggle">See what the server saw</button>
+          <div id="proofBox" class="out-code hidden"></div>
+        </div>
+      </div>
+
+      <div id="pane-p2p" class="pane">
+        <div class="p2p-wrap">
+          <div id="p2pDropZone" class="p2p-zone" role="button" tabindex="0" aria-label="Choose a file to send directly peer-to-peer">
+            <div class="p2p-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <strong data-i18n="p2pTitle">Drop any file for direct P2P transfer</strong>
+            <span data-i18n="p2pSub">No file size limit. Streamed device-to-device with WebRTC DTLS encryption — never stored online. Keep this tab open until transfer finishes.</span>
+            <input type="file" id="p2pFileInput" class="hidden" multiple>
+          </div>
+
+          <div id="p2pPanel" class="p2p-panel">
+            <div class="p2p-file-row">
+              <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
+              <span id="p2pFileSize" class="p2p-meta">—</span>
+            </div>
+            <div id="p2pLinkBox" class="short-box hidden"></div>
+            <div id="p2pQrBox" class="qr-box hidden"></div>
+            <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
+            <div class="row">
+              <span class="p2p-state"><span id="p2pDot" class="p2p-dot"></span><span id="p2pStatusText" data-i18n="p2pIdle">Idle</span></span>
+              <span id="p2pSpeed" class="p2p-meta"></span>
+            </div>
+            <div id="p2pRecvList" class="p2p-recv-list hidden"></div>
+            <div class="row">
+              <div class="btn-group">
+                <button type="button" id="p2pCopyBtn" class="btn btn-sm hidden" data-i18n="copyLink">Copy link</button>
+                <button type="button" id="p2pQrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
+                <button type="button" id="p2pDiskBtn" class="btn btn-ghost btn-sm hidden" data-i18n="p2pDiskBtn">Stream to disk</button>
+                <a id="p2pSaveBtn" class="btn btn-primary btn-sm hidden" download data-i18n="p2pSave">Save file</a>
+              </div>
+              <button type="button" id="p2pStopBtn" class="btn btn-ghost btn-sm" data-i18n="p2pStop">Stop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-read" class="pane">
+        <div class="composer-pad">
+          <div class="lbl-row">
+            <label class="lbl-mono" for="codeInput" data-i18n="openLabel">LINK, ID, OR OFFLINE CODE</label>
+            <span class="lbl-hint" data-i18n="openHint">Ctrl+V or drop file</span>
+          </div>
+          <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="Paste https://tilepress.app/#… or an offline ~… code"></textarea>
+          <div id="keyBox" class="key-box">
+            <label class="lbl-mono" for="readKey" data-i18n="readPassLabel">PASSPHRASE REQUIRED</label>
+            <div class="pass-inline">
+              <input type="password" id="readKey" data-i18n-ph="readPassPh" placeholder="Enter passphrase" autocomplete="off">
+              <button type="button" class="eye" data-toggle="readKey" aria-label="Toggle visibility">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="readStatus" class="status" role="status"></div>
+        <div class="action-strip">
+          <div class="btn-group">
+            <button type="button" id="fileBtn" class="btn btn-ghost btn-sm" data-i18n="chooseFile">Choose file</button>
+            <button type="button" id="demoBtn" class="btn btn-demo btn-sm" data-i18n="tryDemo">Try demo</button>
+            <input type="file" id="fileInput" class="hidden" accept=".txt,.tp,text/plain">
+          </div>
+          <button type="button" id="openBtn" class="btn btn-primary" data-i18n="openBtn">Decrypt &amp; open</button>
+        </div>
+      </div>
+
+      <div id="readerView" class="reader">
+        <div class="reader-bar">
+          <span id="readerBadge" class="reader-pill" data-i18n="decryptedBadge">Decrypted locally</span>
+          <div class="btn-group">
+            <button type="button" id="fontBtn" class="btn btn-ghost btn-sm">Aa Serif</button>
+            <button type="button" id="copyTextBtn" class="btn btn-sm" data-i18n="copyText">Copy text</button>
+            <button type="button" id="closeReaderBtn" class="btn btn-primary btn-sm" data-i18n="close">Close</button>
+          </div>
+        </div>
+        <article id="readerBody" class="reader-body"></article>
+        <div id="readerGallery" class="gallery"></div>
+        <div class="reader-cta">
+          <span data-i18n="ctaNote">Decrypted entirely in your browser.</span>
+          <button type="button" id="sendNewBtn" class="btn btn-sm" data-i18n="sendBack">Send a note back →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Privacy guarantees">
+      <div class="trust-item">
+        <strong data-i18n="t1Title">01 / Keys stay in #hash</strong>
+        <span data-i18n="t1Desc">Fragments never cross HTTP. Even a database dump reveals nothing.</span>
+      </div>
+      <div class="trust-item">
+        <strong data-i18n="t2Title">02 / RAM-only burn notes</strong>
+        <span data-i18n="t2Desc">Burn-after-read messages skip disk and vanish on first open.</span>
+      </div>
+      <div class="trust-item">
+        <strong data-i18n="t3Title">03 / No accounts or cookies</strong>
+        <span data-i18n="t3Desc">Zero tracking, zero localStorage. Open, send, done.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-wrap">
+    <footer class="footer">
+      <span data-i18n="footerLeft">TILEPRESS // ZERO-KNOWLEDGE ENCRYPTED TRANSFER</span>
+      <div class="footer-links">
+        <span>AES-GCM</span>
+        <span>WebRTC DTLS</span>
+        <a href="/about#cli-mcp" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">CLI &amp; MCP</a>
+        <a href="/about#pricing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pricing</a>
+        <a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">About</a>
+        <a href="/terms" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script>
+/*__JS__*/
+  </script>
+</body>
+</html>

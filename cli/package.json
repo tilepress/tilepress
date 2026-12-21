@@ -1,0 +1,33 @@
+{
+  "name": "@aipp/tilepress-mcp",
+  "version": "1.0.1",
+  "description": "Local zero-knowledge CLI and stdio MCP server for TilePress - keys stay in the #hash URL fragment and never touch the server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "aipp",
+  "homepage": "https://tilepress.app",
+  "keywords": [
+    "tilepress",
+    "mcp",
+    "model-context-protocol",
+    "zero-knowledge",
+    "encryption",
+    "aes-gcm",
+    "burn-after-read",
+    "secret-sharing",
+    "cli",
+    "stdio"
+  ],
+  "bin": {
+    "tilepress": "bin/tilepress.js",
+    "tilepress-mcp": "bin/tilepress-mcp.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

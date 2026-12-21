@@ -1,0 +1,14 @@
+{
+  "name": "tilepress-server",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "zod": "^3.23.8"
+  }
+}
