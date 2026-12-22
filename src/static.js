@@ -37,7 +37,10 @@ const STATIC_FILES = new Map([
   ['/fonts/pjs-latin-ext.woff2', { file: 'fonts/pjs-latin-ext.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
   ['/fonts/inter-latin.woff2', { file: 'fonts/inter-latin.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
   ['/fonts/inter-latin-ext.woff2', { file: 'fonts/inter-latin-ext.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
-  ['/fonts/inter-cyrillic.woff2', { file: 'fonts/inter-cyrillic.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }]
+  ['/fonts/inter-cyrillic.woff2', { file: 'fonts/inter-cyrillic.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/mono-latin.woff2', { file: 'fonts/mono-latin.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/mono-latin-ext.woff2', { file: 'fonts/mono-latin-ext.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/mono-cyrillic.woff2', { file: 'fonts/mono-cyrillic.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }]
 ]);
 
 const INLINE_TEXT = new Map([
