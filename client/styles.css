@@ -390,3 +390,34 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
   .footer { padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
   textarea, input[type="password"], input[type="text"], select { font-size: 16px !important; }
 }
+
+/* ---- Friendly simplified Send / Receive (v1.3) ---- */
+.hero { gap: 6px; }
+.hero p { max-width: 46ch; font-size: 1.05rem; }
+textarea.msg-area { min-height: 112px; }
+.composer-pad { gap: 12px; }
+.drop-cta { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--ink); cursor: pointer; text-align: left; font-family: var(--font-sans); transition: border-color 0.16s ease, background 0.16s ease; }
+.drop-cta:hover { border-color: var(--vermilion); background: #fffdfb; }
+.drop-cta svg { width: 34px; height: 34px; flex-shrink: 0; color: var(--vermilion); }
+.drop-cta-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.drop-cta-text strong { font-size: 1rem; font-weight: 600; }
+.drop-cta .attach-info { font-family: var(--font-sans); font-size: 0.82rem; color: var(--ink-2); }
+.more-opts { border-top: 1px solid var(--line); }
+.more-opts > summary, .more-info > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; color: var(--ink-2); user-select: none; }
+.more-opts > summary { padding: 13px 22px; }
+.more-opts > summary::-webkit-details-marker, .more-info > summary::-webkit-details-marker { display: none; }
+.more-opts > summary::before, .more-info > summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 0.8rem; line-height: 1; }
+.more-opts[open] > summary::before, .more-info[open] > summary::before { content: "–"; }
+.more-opts > summary:hover, .more-info > summary:hover { color: var(--ink); }
+.more-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 22px 16px; border-top: 1px solid var(--line); }
+.more-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-2); }
+.more-row input[type="checkbox"] { accent-color: var(--vermilion); width: 15px; height: 15px; flex-shrink: 0; }
+.btn-lg { height: 46px; padding: 0 28px; font-size: 0.98rem; border-radius: 9px; }
+.more-info { border-top: 1px solid var(--line); padding-top: 14px; }
+.more-info > section { margin-top: 20px; }
+textarea.code { min-height: 84px; }
+@media (max-width: 520px) {
+  .more-opts > summary { padding: 12px 16px; }
+  .more-extra { padding: 12px 16px 14px; }
+  .action-strip .btn-lg { width: 100%; }
+}

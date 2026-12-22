@@ -54,7 +54,6 @@
       <div class="nav-right">
         <nav class="tabs" aria-label="Mode">
           <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
-          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live transfer</button>
           <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open link</button>
         </nav>
         <select id="langSelect" class="lang-select" aria-label="Language">
@@ -73,56 +72,34 @@
   <main class="app">
     <section id="hero" class="hero">
       <div class="hero-copy">
-        <span class="hero-badge"><span class="pulse-dot"></span><span data-i18n="kicker">ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL</span></span>
         <div class="hero-title-row">
           <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
         </div>
         <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
       </div>
-      <button type="button" id="ttlStamp" class="hero-stamp" aria-label="Change expiration time" title="Click to change expiration">
-        <svg viewBox="0 0 140 140" width="116" height="116">
-          <defs>
-            <path id="stampRingPath" d="M 70,70 m -49,0 a 49,49 0 1,1 98,0 a 49,49 0 1,1 -98,0"/>
-          </defs>
-          <circle cx="70" cy="70" r="64" fill="#f7f6f2" stroke="#c84b31" stroke-width="2.6"/>
-          <circle cx="70" cy="70" r="59" fill="none" stroke="#c84b31" stroke-width="0.9"/>
-          <circle cx="70" cy="70" r="39" fill="none" stroke="#c84b31" stroke-width="1"/>
-          <text fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="1.2">
-            <textPath id="stampRingText" href="#stampRingPath" startOffset="0%">MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ •</textPath>
-          </text>
-          <text id="ttlStampNum" x="70" y="70" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, Cambria, serif" font-size="36" font-weight="600">1</text>
-          <text id="ttlStampUnit" x="70" y="88" text-anchor="middle" fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">HOUR</text>
-        </svg>
-      </button>
     </section>
 
     <section id="mainCard" class="card">
       <div id="pane-write" class="pane active">
         <div id="writeForm" class="write-form">
         <div class="composer-pad">
-          <div class="lbl-row">
-            <label class="lbl-mono" for="writeInput" data-i18n="msgLabel">MESSAGE</label>
-            <div class="lbl-tools">
-              <span class="lbl-hint" data-i18n="msgHint">Markdown · paste screenshots with Ctrl+V</span>
-              <button type="button" id="msgMonoBtn" class="mono-pill" title="Toggle monospace font">Mono</button>
-              <button type="button" id="clearBtn" class="nav-clear inline-clear" data-i18n="clear">Clear</button>
-            </div>
-          </div>
-          <textarea id="writeInput" class="msg-area" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
+                    <textarea id="writeInput" class="msg-area" aria-label="Note" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
 
-          <div class="attach-bar">
-            <button type="button" id="addImgBtn" class="attach-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-              <span data-i18n="attach">Attach file</span>
-            </button>
-            <input type="file" id="imgInput" class="hidden" multiple>
-            <span id="attachInfo" class="attach-info" data-i18n="attachHint">Images, video &amp; files · 15 MB max</span>
-          </div>
+          <button type="button" id="addImgBtn" class="drop-cta">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 15v18M15 24h18"/></svg>
+            <span class="drop-cta-text">
+              <strong data-i18n="attach">Drop a file here, or click to choose</strong>
+              <span id="attachInfo" class="attach-info" data-i18n="attachHint">Up to 15 MB here</span>
+            </span>
+          </button>
+          <input type="file" id="imgInput" class="hidden" multiple>
           <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
           <div id="thumbs" class="thumbs"></div>
         </div>
 
-        <div class="opts-strip">
+        <details class="more-opts">
+          <summary data-i18n="moreOpts">More options</summary>
+          <div class="opts-strip">
           <div class="opt-cell">
             <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSPHRASE</label>
             <div class="pass-inline">
@@ -156,19 +133,24 @@
             </label>
           </div>
         </div>
+          <div class="more-extra">
+            <label class="more-row">
+              <input type="checkbox" id="directToggle">
+              <span data-i18n="directLabel">Send directly instead — nothing is uploaded (keep this tab open)</span>
+            </label>
+            <div class="more-row">
+              <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
+              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
+            </div>
+          </div>
+        </details>
 
         <div class="action-strip">
           <span class="local-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
           </span>
-          <div class="btn-group action-btns">
-            <div class="offline-wrap">
-              <button type="button" id="offlineBtn" class="offline-link" data-i18n="offlineBtn">Offline code</button>
-              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
-            </div>
-            <button type="button" id="shortBtn" class="btn btn-primary" data-i18n="createBtn">Create secure link →</button>
-          </div>
+          <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create link →</button>
         </div>
 
         <div id="writeStatus" class="status" role="status"></div>
@@ -212,13 +194,7 @@
             <input type="file" id="p2pFileInput" class="hidden" multiple>
           </div>
 
-          <div id="p2pJoinRow" class="p2p-join-row">
-            <label class="p2p-join-lbl" for="p2pCodeInput" data-i18n="p2pJoinLbl">Have a code?</label>
-            <input type="text" id="p2pCodeInput" class="p2p-code-input" maxlength="10" autocomplete="off" spellcheck="false" data-i18n-ph="p2pCodePh" placeholder="e.g. K8X2M1">
-            <button type="button" id="p2pJoinBtn" class="btn btn-sm" data-i18n="p2pJoinBtn">Connect</button>
-          </div>
-
-          <div id="p2pPanel" class="p2p-panel">
+                    <div id="p2pPanel" class="p2p-panel">
             <div class="p2p-file-row">
               <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
               <span id="p2pFileSize" class="p2p-meta">—</span>
@@ -257,7 +233,6 @@
         <div class="composer-pad">
           <div class="lbl-row">
             <label class="lbl-mono" for="codeInput" data-i18n="openLabel">LINK, ID, OR OFFLINE CODE</label>
-            <span class="lbl-hint" data-i18n="openHint">Ctrl+V or drop file</span>
           </div>
           <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="Paste https://tilepress.app/#… or an offline ~… code"></textarea>
           <div id="keyBox" class="key-box">
@@ -274,7 +249,6 @@
         <div class="action-strip">
           <div class="btn-group">
             <button type="button" id="fileBtn" class="btn btn-ghost btn-sm" data-i18n="chooseFile">Choose file</button>
-            <button type="button" id="demoBtn" class="btn btn-demo btn-sm" data-i18n="tryDemo">Try demo</button>
             <input type="file" id="fileInput" class="hidden" accept=".txt,.tp,text/plain">
           </div>
           <button type="button" id="openBtn" class="btn btn-primary" data-i18n="openBtn">Decrypt &amp; open</button>
@@ -313,6 +287,8 @@
         <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
       </div>
     </section>
+    <details class="more-info">
+      <summary data-i18n="moreInfo">Why TilePress? How does it work?</summary>
     <section class="diagram-strip" aria-label="How TilePress compares">
       <h2 class="use-title" data-i18n="diagTitle">How TilePress works</h2>
       <div class="diagram-card">
@@ -381,9 +357,7 @@
       </div>
     </section>
 
-    <div class="how-link-row">
-      <a href="/about" class="how-link" data-i18n="howItWorks">How does it work? →</a>
-    </div>
+    </details>
   </main>
 
   <div class="footer-wrap">

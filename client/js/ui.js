@@ -283,24 +283,34 @@ async function addMediaFiles(fileList) {
   const items = Array.from(fileList || []);
   if (!items.length) return 0;
   let added = 0;
+  const oversized = [];
   for (const f of items) {
     const used = totalAttachedBytes();
     const isCompressibleImg = ALLOWED_IMG_MIME.has(f.type) && f.type !== 'image/gif';
     if (!isCompressibleImg && used + f.size > MAX_TOTAL_BYTES) {
-      showOversizedPrompt(f, Math.max(0, MAX_TOTAL_BYTES - used));
+      oversized.push(f);
       continue;
     }
     const prep = await prepareMedia(f);
     if (used + prep.size > MAX_TOTAL_BYTES) {
       if (prep.previewUrl) { try { URL.revokeObjectURL(prep.previewUrl); } catch {} }
-      showOversizedPrompt(f, Math.max(0, MAX_TOTAL_BYTES - used));
+      oversized.push(f);
       continue;
     }
+    prep.srcFile = f;
     state.attachedMedia.push(prep);
     added++;
     setStatus(el.writeStatus, '');
   }
   renderThumbs();
+  if (oversized.length) {
+    if (HAS_API && typeof p2p !== 'undefined') {
+      switchTab('p2p');
+      p2p.startSender(oversized);
+    } else {
+      showOversizedPrompt(oversized[0], 0);
+    }
+  }
   return added;
 }
 

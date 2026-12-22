@@ -15,8 +15,8 @@ const p2p = createP2PController({ el, hasApi: HAS_API, toast, copyText, switchTa
 function syncModeUi() {
   if (!HAS_API) {
     el.shortBtn.classList.add('hidden');
-    el.offlineBtn.classList.remove('btn-ghost');
-    el.offlineBtn.classList.add('btn-primary');
+    el.shortBtn.parentNode.insertBefore(el.offlineBtn, el.shortBtn);
+    el.offlineBtn.className = 'btn btn-primary btn-lg';
     el.offlineBtn.textContent = tr('genOfflineBtn');
     el.modeHint.textContent = tr('offlineNote');
   } else {
@@ -71,6 +71,16 @@ async function attemptOpen() {
 
   const p2pRef = parseP2PRef(el.codeInput.value);
   if (p2pRef && HAS_API) { await p2p.startReceiver(p2pRef); return; }
+
+  const bare = el.codeInput.value.trim().replace(/[\s-]/g, '');
+  if (HAS_API && /^[a-z0-9]{5,10}$/i.test(bare) && !/[#/]/.test(el.codeInput.value)) {
+    try {
+      await fetchNoteMeta(bare.toLowerCase());
+      el.codeInput.value = bare.toLowerCase();
+    } catch (err) {
+      if (err.message === 'not_found') { await p2p.startReceiver(bare.toLowerCase()); return; }
+    }
+  }
 
   const shortRef = parseShortRef(el.codeInput.value);
   if (shortRef && HAS_API) {
@@ -152,6 +162,12 @@ el.p2pQrBtn?.addEventListener('click', () => toggleQrBox(el.p2pQrBox, p2p.getLin
 el.shortBtn.addEventListener('click', async () => {
   const text = el.writeInput.value;
   if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
+  const directFiles = state.attachedMedia.map((m) => m.srcFile).filter(Boolean);
+  if ($('directToggle')?.checked && HAS_API && directFiles.length) {
+    switchTab('p2p');
+    p2p.startSender(directFiles);
+    return;
+  }
   el.shortBtn.disabled = true;
   try {
     const hasCustomKey = Boolean(el.writeKey.value);
@@ -277,13 +293,13 @@ async function readFileObj(file) {
   } catch { setStatus(el.readStatus, tr('errReadFile')); }
 }
 el.fileInput.addEventListener('change', async (e) => { await readFileObj(e.target.files[0]); el.fileInput.value = ''; });
-el.demoBtn.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
+el.demoBtn?.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
 el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerBody.classList.toggle('serif') ? 'Aa Sans' : 'Aa Serif'; });
 el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.closeReaderBtn.addEventListener('click', closeReader);
 el.sendNewBtn.addEventListener('click', () => resetAll(true));
 el.newDropBtn?.addEventListener('click', () => resetAll(true));
-el.clearBtn.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
+el.clearBtn?.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
 el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
 el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });
 el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });

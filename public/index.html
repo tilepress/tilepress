@@ -423,6 +423,37 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
   .footer { padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
   textarea, input[type="password"], input[type="text"], select { font-size: 16px !important; }
 }
+
+/* ---- Friendly simplified Send / Receive (v1.3) ---- */
+.hero { gap: 6px; }
+.hero p { max-width: 46ch; font-size: 1.05rem; }
+textarea.msg-area { min-height: 112px; }
+.composer-pad { gap: 12px; }
+.drop-cta { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--ink); cursor: pointer; text-align: left; font-family: var(--font-sans); transition: border-color 0.16s ease, background 0.16s ease; }
+.drop-cta:hover { border-color: var(--vermilion); background: #fffdfb; }
+.drop-cta svg { width: 34px; height: 34px; flex-shrink: 0; color: var(--vermilion); }
+.drop-cta-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.drop-cta-text strong { font-size: 1rem; font-weight: 600; }
+.drop-cta .attach-info { font-family: var(--font-sans); font-size: 0.82rem; color: var(--ink-2); }
+.more-opts { border-top: 1px solid var(--line); }
+.more-opts > summary, .more-info > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; color: var(--ink-2); user-select: none; }
+.more-opts > summary { padding: 13px 22px; }
+.more-opts > summary::-webkit-details-marker, .more-info > summary::-webkit-details-marker { display: none; }
+.more-opts > summary::before, .more-info > summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 0.8rem; line-height: 1; }
+.more-opts[open] > summary::before, .more-info[open] > summary::before { content: "–"; }
+.more-opts > summary:hover, .more-info > summary:hover { color: var(--ink); }
+.more-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 22px 16px; border-top: 1px solid var(--line); }
+.more-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-2); }
+.more-row input[type="checkbox"] { accent-color: var(--vermilion); width: 15px; height: 15px; flex-shrink: 0; }
+.btn-lg { height: 46px; padding: 0 28px; font-size: 0.98rem; border-radius: 9px; }
+.more-info { border-top: 1px solid var(--line); padding-top: 14px; }
+.more-info > section { margin-top: 20px; }
+textarea.code { min-height: 84px; }
+@media (max-width: 520px) {
+  .more-opts > summary { padding: 12px 16px; }
+  .more-extra { padding: 12px 16px 14px; }
+  .action-strip .btn-lg { width: 100%; }
+}
   </style>
 </head>
 <body>
@@ -445,7 +476,6 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
       <div class="nav-right">
         <nav class="tabs" aria-label="Mode">
           <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
-          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live transfer</button>
           <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open link</button>
         </nav>
         <select id="langSelect" class="lang-select" aria-label="Language">
@@ -464,56 +494,34 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
   <main class="app">
     <section id="hero" class="hero">
       <div class="hero-copy">
-        <span class="hero-badge"><span class="pulse-dot"></span><span data-i18n="kicker">ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL</span></span>
         <div class="hero-title-row">
           <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
         </div>
         <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
       </div>
-      <button type="button" id="ttlStamp" class="hero-stamp" aria-label="Change expiration time" title="Click to change expiration">
-        <svg viewBox="0 0 140 140" width="116" height="116">
-          <defs>
-            <path id="stampRingPath" d="M 70,70 m -49,0 a 49,49 0 1,1 98,0 a 49,49 0 1,1 -98,0"/>
-          </defs>
-          <circle cx="70" cy="70" r="64" fill="#f7f6f2" stroke="#c84b31" stroke-width="2.6"/>
-          <circle cx="70" cy="70" r="59" fill="none" stroke="#c84b31" stroke-width="0.9"/>
-          <circle cx="70" cy="70" r="39" fill="none" stroke="#c84b31" stroke-width="1"/>
-          <text fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="1.2">
-            <textPath id="stampRingText" href="#stampRingPath" startOffset="0%">MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ •</textPath>
-          </text>
-          <text id="ttlStampNum" x="70" y="70" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, Cambria, serif" font-size="36" font-weight="600">1</text>
-          <text id="ttlStampUnit" x="70" y="88" text-anchor="middle" fill="#c84b31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">HOUR</text>
-        </svg>
-      </button>
     </section>
 
     <section id="mainCard" class="card">
       <div id="pane-write" class="pane active">
         <div id="writeForm" class="write-form">
         <div class="composer-pad">
-          <div class="lbl-row">
-            <label class="lbl-mono" for="writeInput" data-i18n="msgLabel">MESSAGE</label>
-            <div class="lbl-tools">
-              <span class="lbl-hint" data-i18n="msgHint">Markdown · paste screenshots with Ctrl+V</span>
-              <button type="button" id="msgMonoBtn" class="mono-pill" title="Toggle monospace font">Mono</button>
-              <button type="button" id="clearBtn" class="nav-clear inline-clear" data-i18n="clear">Clear</button>
-            </div>
-          </div>
-          <textarea id="writeInput" class="msg-area" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
+                    <textarea id="writeInput" class="msg-area" aria-label="Note" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
 
-          <div class="attach-bar">
-            <button type="button" id="addImgBtn" class="attach-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-              <span data-i18n="attach">Attach file</span>
-            </button>
-            <input type="file" id="imgInput" class="hidden" multiple>
-            <span id="attachInfo" class="attach-info" data-i18n="attachHint">Images, video &amp; files · 15 MB max</span>
-          </div>
+          <button type="button" id="addImgBtn" class="drop-cta">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 15v18M15 24h18"/></svg>
+            <span class="drop-cta-text">
+              <strong data-i18n="attach">Drop a file here, or click to choose</strong>
+              <span id="attachInfo" class="attach-info" data-i18n="attachHint">Up to 15 MB here</span>
+            </span>
+          </button>
+          <input type="file" id="imgInput" class="hidden" multiple>
           <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
           <div id="thumbs" class="thumbs"></div>
         </div>
 
-        <div class="opts-strip">
+        <details class="more-opts">
+          <summary data-i18n="moreOpts">More options</summary>
+          <div class="opts-strip">
           <div class="opt-cell">
             <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSPHRASE</label>
             <div class="pass-inline">
@@ -547,19 +555,24 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
             </label>
           </div>
         </div>
+          <div class="more-extra">
+            <label class="more-row">
+              <input type="checkbox" id="directToggle">
+              <span data-i18n="directLabel">Send directly instead — nothing is uploaded (keep this tab open)</span>
+            </label>
+            <div class="more-row">
+              <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
+              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
+            </div>
+          </div>
+        </details>
 
         <div class="action-strip">
           <span class="local-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
           </span>
-          <div class="btn-group action-btns">
-            <div class="offline-wrap">
-              <button type="button" id="offlineBtn" class="offline-link" data-i18n="offlineBtn">Offline code</button>
-              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
-            </div>
-            <button type="button" id="shortBtn" class="btn btn-primary" data-i18n="createBtn">Create secure link →</button>
-          </div>
+          <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create link →</button>
         </div>
 
         <div id="writeStatus" class="status" role="status"></div>
@@ -603,13 +616,7 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
             <input type="file" id="p2pFileInput" class="hidden" multiple>
           </div>
 
-          <div id="p2pJoinRow" class="p2p-join-row">
-            <label class="p2p-join-lbl" for="p2pCodeInput" data-i18n="p2pJoinLbl">Have a code?</label>
-            <input type="text" id="p2pCodeInput" class="p2p-code-input" maxlength="10" autocomplete="off" spellcheck="false" data-i18n-ph="p2pCodePh" placeholder="e.g. K8X2M1">
-            <button type="button" id="p2pJoinBtn" class="btn btn-sm" data-i18n="p2pJoinBtn">Connect</button>
-          </div>
-
-          <div id="p2pPanel" class="p2p-panel">
+                    <div id="p2pPanel" class="p2p-panel">
             <div class="p2p-file-row">
               <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
               <span id="p2pFileSize" class="p2p-meta">—</span>
@@ -648,7 +655,6 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         <div class="composer-pad">
           <div class="lbl-row">
             <label class="lbl-mono" for="codeInput" data-i18n="openLabel">LINK, ID, OR OFFLINE CODE</label>
-            <span class="lbl-hint" data-i18n="openHint">Ctrl+V or drop file</span>
           </div>
           <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="Paste https://tilepress.app/#… or an offline ~… code"></textarea>
           <div id="keyBox" class="key-box">
@@ -665,7 +671,6 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         <div class="action-strip">
           <div class="btn-group">
             <button type="button" id="fileBtn" class="btn btn-ghost btn-sm" data-i18n="chooseFile">Choose file</button>
-            <button type="button" id="demoBtn" class="btn btn-demo btn-sm" data-i18n="tryDemo">Try demo</button>
             <input type="file" id="fileInput" class="hidden" accept=".txt,.tp,text/plain">
           </div>
           <button type="button" id="openBtn" class="btn btn-primary" data-i18n="openBtn">Decrypt &amp; open</button>
@@ -704,6 +709,8 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
       </div>
     </section>
+    <details class="more-info">
+      <summary data-i18n="moreInfo">Why TilePress? How does it work?</summary>
     <section class="diagram-strip" aria-label="How TilePress compares">
       <h2 class="use-title" data-i18n="diagTitle">How TilePress works</h2>
       <div class="diagram-card">
@@ -772,9 +779,7 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
       </div>
     </section>
 
-    <div class="how-link-row">
-      <a href="/about" class="how-link" data-i18n="howItWorks">How does it work? →</a>
-    </div>
+    </details>
   </main>
 
   <div class="footer-wrap">
@@ -1358,6 +1363,107 @@ function applyLanguage(code) {
   });
   return lang;
 }
+
+  /* --- i18n-friendly.js --- */
+// Friendly, plain-language copy (v1.3). Loaded after i18n-extra.js; overrides earlier strings.
+Object.assign(I18N.en, {
+  tabDrop: 'Send', tabOpen: 'Receive',
+  heroSub: 'Send a note or any file. Only the person with your link can open it \u2014 then it disappears.',
+  msgPh: 'Type a note, paste a secret\u2026',
+  attach: 'Drop a file here, or click to choose',
+  attachHint: 'Up to 15 MB here \u00b7 bigger files are sent live automatically',
+  createBtn: 'Create link \u2192',
+  moreOpts: 'More options',
+  directLabel: 'Send directly instead \u2014 nothing is uploaded (keep this tab open)',
+  openLabel: 'PASTE YOUR LINK OR CODE',
+  openPh: 'Link, 6-letter code, or offline ~\u2026 code',
+  openBtn: 'Open',
+  moreInfo: 'Why TilePress? How does it work?'
+});
+Object.assign(I18N.tr, {
+  tabDrop: 'G\u00f6nder', tabOpen: 'Al',
+  heroSub: 'Bir not ya da dosya g\u00f6nder. Sadece linke sahip ki\u015fi a\u00e7abilir, sonra kendili\u011finden silinir.',
+  msgPh: 'Bir not yaz ya da gizli bilgiyi yap\u0131\u015ft\u0131r\u2026',
+  attach: 'Dosyay\u0131 buraya b\u0131rak ya da t\u0131kla, se\u00e7',
+  attachHint: '15 MB\u2019a kadar burada \u00b7 b\u00fcy\u00fck dosyalar otomatik canl\u0131 g\u00f6nderilir',
+  createBtn: 'Link olu\u015ftur \u2192',
+  moreOpts: 'Daha fazla se\u00e7enek',
+  directLabel: 'Bunun yerine do\u011frudan g\u00f6nder \u2014 hi\u00e7bir \u015fey y\u00fcklenmez (sekme a\u00e7\u0131k kals\u0131n)',
+  openLabel: 'L\u0130NK\u0130 VEYA KODU YAPI\u015eTIR',
+  openPh: 'Link, 6 haneli kod veya \u00e7evrimd\u0131\u015f\u0131 ~\u2026 kodu',
+  openBtn: 'A\u00e7',
+  moreInfo: 'Neden TilePress? Nas\u0131l \u00e7al\u0131\u015f\u0131r?'
+});
+Object.assign(I18N.de, {
+  tabDrop: 'Senden', tabOpen: 'Empfangen',
+  heroSub: 'Sende eine Notiz oder Datei. Nur wer deinen Link hat, kann sie \u00f6ffnen \u2013 danach ist sie weg.',
+  msgPh: 'Notiz schreiben oder Geheimes einf\u00fcgen\u2026',
+  attach: 'Datei hierher ziehen oder klicken',
+  attachHint: 'Bis 15 MB hier \u00b7 gr\u00f6\u00dfere Dateien werden automatisch live gesendet',
+  createBtn: 'Link erstellen \u2192',
+  moreOpts: 'Weitere Optionen',
+  directLabel: 'Stattdessen direkt senden \u2013 nichts wird hochgeladen (Tab offen lassen)',
+  openLabel: 'LINK ODER CODE EINF\u00dcGEN',
+  openPh: 'Link, 6-stelliger Code oder Offline-Code ~\u2026',
+  openBtn: '\u00d6ffnen',
+  moreInfo: 'Warum TilePress? Wie funktioniert es?'
+});
+Object.assign(I18N.es, {
+  tabDrop: 'Enviar', tabOpen: 'Recibir',
+  heroSub: 'Env\u00eda una nota o cualquier archivo. Solo quien tenga tu enlace podr\u00e1 abrirlo; despu\u00e9s desaparece.',
+  msgPh: 'Escribe una nota o pega un secreto\u2026',
+  attach: 'Suelta un archivo aqu\u00ed o haz clic',
+  attachHint: 'Hasta 15 MB aqu\u00ed \u00b7 los archivos grandes se env\u00edan en vivo autom\u00e1ticamente',
+  createBtn: 'Crear enlace \u2192',
+  moreOpts: 'M\u00e1s opciones',
+  directLabel: 'Enviar directo \u2014 no se sube nada (mant\u00e9n la pesta\u00f1a abierta)',
+  openLabel: 'PEGA EL ENLACE O C\u00d3DIGO',
+  openPh: 'Enlace, c\u00f3digo de 6 caracteres o c\u00f3digo offline ~\u2026',
+  openBtn: 'Abrir',
+  moreInfo: '\u00bfPor qu\u00e9 TilePress? \u00bfC\u00f3mo funciona?'
+});
+Object.assign(I18N.fr, {
+  tabDrop: 'Envoyer', tabOpen: 'Recevoir',
+  heroSub: 'Envoyez une note ou un fichier. Seule la personne avec votre lien peut l\u2019ouvrir, puis il dispara\u00eet.',
+  msgPh: '\u00c9crivez une note ou collez un secret\u2026',
+  attach: 'D\u00e9posez un fichier ici ou cliquez',
+  attachHint: 'Jusqu\u2019\u00e0 15 Mo ici \u00b7 les gros fichiers partent en direct automatiquement',
+  createBtn: 'Cr\u00e9er le lien \u2192',
+  moreOpts: 'Plus d\u2019options',
+  directLabel: 'Envoyer en direct \u2014 rien n\u2019est mis en ligne (gardez l\u2019onglet ouvert)',
+  openLabel: 'COLLEZ LE LIEN OU LE CODE',
+  openPh: 'Lien, code \u00e0 6 caract\u00e8res ou code hors ligne ~\u2026',
+  openBtn: 'Ouvrir',
+  moreInfo: 'Pourquoi TilePress ? Comment \u00e7a marche ?'
+});
+Object.assign(I18N.pt, {
+  tabDrop: 'Enviar', tabOpen: 'Receber',
+  heroSub: 'Envie uma nota ou qualquer arquivo. S\u00f3 quem tem o seu link consegue abrir \u2014 depois some.',
+  msgPh: 'Escreva uma nota ou cole um segredo\u2026',
+  attach: 'Solte um arquivo aqui ou clique',
+  attachHint: 'At\u00e9 15 MB aqui \u00b7 arquivos maiores seguem ao vivo automaticamente',
+  createBtn: 'Criar link \u2192',
+  moreOpts: 'Mais op\u00e7\u00f5es',
+  directLabel: 'Enviar direto \u2014 nada \u00e9 enviado ao servidor (mantenha a aba aberta)',
+  openLabel: 'COLE O LINK OU C\u00d3DIGO',
+  openPh: 'Link, c\u00f3digo de 6 caracteres ou c\u00f3digo offline ~\u2026',
+  openBtn: 'Abrir',
+  moreInfo: 'Por que TilePress? Como funciona?'
+});
+Object.assign(I18N.ru, {
+  tabDrop: '\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c', tabOpen: '\u041f\u043e\u043b\u0443\u0447\u0438\u0442\u044c',
+  heroSub: '\u041e\u0442\u043f\u0440\u0430\u0432\u044c\u0442\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0443 \u0438\u043b\u0438 \u043b\u044e\u0431\u043e\u0439 \u0444\u0430\u0439\u043b. \u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0435\u0433\u043e \u0441\u043c\u043e\u0436\u0435\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0442\u043e\u0442, \u0443 \u043a\u043e\u0433\u043e \u0435\u0441\u0442\u044c \u0432\u0430\u0448\u0430 \u0441\u0441\u044b\u043b\u043a\u0430, \u2014 \u043f\u043e\u0442\u043e\u043c \u043e\u043d \u0438\u0441\u0447\u0435\u0437\u043d\u0435\u0442.',
+  msgPh: '\u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0443 \u0438\u043b\u0438 \u0432\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u0441\u0435\u043a\u0440\u0435\u0442\u2026',
+  attach: '\u041f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0444\u0430\u0439\u043b \u0441\u044e\u0434\u0430 \u0438\u043b\u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435',
+  attachHint: '\u0414\u043e 15 \u041c\u0411 \u0437\u0434\u0435\u0441\u044c \u00b7 \u0431\u043e\u043b\u044c\u0448\u0438\u0435 \u0444\u0430\u0439\u043b\u044b \u0443\u0439\u0434\u0443\u0442 \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438',
+  createBtn: '\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u2192',
+  moreOpts: '\u0415\u0449\u0451 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438',
+  directLabel: '\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u2014 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044f (\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u0432\u043a\u043b\u0430\u0434\u043a\u0443 \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u0439)',
+  openLabel: '\u0412\u0421\u0422\u0410\u0412\u042c\u0422\u0415 \u0421\u0421\u042b\u041b\u041a\u0423 \u0418\u041b\u0418 \u041a\u041e\u0414',
+  openPh: '\u0421\u0441\u044b\u043b\u043a\u0430, 6-\u0437\u043d\u0430\u0447\u043d\u044b\u0439 \u043a\u043e\u0434 \u0438\u043b\u0438 \u043e\u0444\u043b\u0430\u0439\u043d-\u043a\u043e\u0434 ~\u2026',
+  openBtn: '\u041e\u0442\u043a\u0440\u044b\u0442\u044c',
+  moreInfo: '\u0417\u0430\u0447\u0435\u043c TilePress? \u041a\u0430\u043a \u044d\u0442\u043e \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442?'
+});
 
   /* --- crypto.js --- */
 const enc = new TextEncoder();
@@ -2607,24 +2713,34 @@ async function addMediaFiles(fileList) {
   const items = Array.from(fileList || []);
   if (!items.length) return 0;
   let added = 0;
+  const oversized = [];
   for (const f of items) {
     const used = totalAttachedBytes();
     const isCompressibleImg = ALLOWED_IMG_MIME.has(f.type) && f.type !== 'image/gif';
     if (!isCompressibleImg && used + f.size > MAX_TOTAL_BYTES) {
-      showOversizedPrompt(f, Math.max(0, MAX_TOTAL_BYTES - used));
+      oversized.push(f);
       continue;
     }
     const prep = await prepareMedia(f);
     if (used + prep.size > MAX_TOTAL_BYTES) {
       if (prep.previewUrl) { try { URL.revokeObjectURL(prep.previewUrl); } catch {} }
-      showOversizedPrompt(f, Math.max(0, MAX_TOTAL_BYTES - used));
+      oversized.push(f);
       continue;
     }
+    prep.srcFile = f;
     state.attachedMedia.push(prep);
     added++;
     setStatus(el.writeStatus, '');
   }
   renderThumbs();
+  if (oversized.length) {
+    if (HAS_API && typeof p2p !== 'undefined') {
+      switchTab('p2p');
+      p2p.startSender(oversized);
+    } else {
+      showOversizedPrompt(oversized[0], 0);
+    }
+  }
   return added;
 }
 
@@ -2727,8 +2843,8 @@ const p2p = createP2PController({ el, hasApi: HAS_API, toast, copyText, switchTa
 function syncModeUi() {
   if (!HAS_API) {
     el.shortBtn.classList.add('hidden');
-    el.offlineBtn.classList.remove('btn-ghost');
-    el.offlineBtn.classList.add('btn-primary');
+    el.shortBtn.parentNode.insertBefore(el.offlineBtn, el.shortBtn);
+    el.offlineBtn.className = 'btn btn-primary btn-lg';
     el.offlineBtn.textContent = tr('genOfflineBtn');
     el.modeHint.textContent = tr('offlineNote');
   } else {
@@ -2783,6 +2899,16 @@ async function attemptOpen() {
 
   const p2pRef = parseP2PRef(el.codeInput.value);
   if (p2pRef && HAS_API) { await p2p.startReceiver(p2pRef); return; }
+
+  const bare = el.codeInput.value.trim().replace(/[\s-]/g, '');
+  if (HAS_API && /^[a-z0-9]{5,10}$/i.test(bare) && !/[#/]/.test(el.codeInput.value)) {
+    try {
+      await fetchNoteMeta(bare.toLowerCase());
+      el.codeInput.value = bare.toLowerCase();
+    } catch (err) {
+      if (err.message === 'not_found') { await p2p.startReceiver(bare.toLowerCase()); return; }
+    }
+  }
 
   const shortRef = parseShortRef(el.codeInput.value);
   if (shortRef && HAS_API) {
@@ -2864,6 +2990,12 @@ el.p2pQrBtn?.addEventListener('click', () => toggleQrBox(el.p2pQrBox, p2p.getLin
 el.shortBtn.addEventListener('click', async () => {
   const text = el.writeInput.value;
   if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
+  const directFiles = state.attachedMedia.map((m) => m.srcFile).filter(Boolean);
+  if ($('directToggle')?.checked && HAS_API && directFiles.length) {
+    switchTab('p2p');
+    p2p.startSender(directFiles);
+    return;
+  }
   el.shortBtn.disabled = true;
   try {
     const hasCustomKey = Boolean(el.writeKey.value);
@@ -2989,13 +3121,13 @@ async function readFileObj(file) {
   } catch { setStatus(el.readStatus, tr('errReadFile')); }
 }
 el.fileInput.addEventListener('change', async (e) => { await readFileObj(e.target.files[0]); el.fileInput.value = ''; });
-el.demoBtn.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
+el.demoBtn?.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
 el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerBody.classList.toggle('serif') ? 'Aa Sans' : 'Aa Serif'; });
 el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.closeReaderBtn.addEventListener('click', closeReader);
 el.sendNewBtn.addEventListener('click', () => resetAll(true));
 el.newDropBtn?.addEventListener('click', () => resetAll(true));
-el.clearBtn.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
+el.clearBtn?.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
 el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
 el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });
 el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });

@@ -10,6 +10,7 @@ const outPath = path.join(root, 'public', 'index.html');
 const JS_ORDER = [
   'i18n.js',
   'i18n-extra.js',
+  'i18n-friendly.js',
   'crypto.js',
   'media.js',
   'markdown.js',
