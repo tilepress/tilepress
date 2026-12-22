@@ -1,16 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="TilePress logo">
-  <defs>
-    <linearGradient id="tpBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#051c26"/>
-      <stop offset="100%" stop-color="#0d3d4a"/>
-    </linearGradient>
-    <linearGradient id="tpRing" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4fdbc8" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.28"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#tpBg)" stroke="url(#tpRing)" stroke-width="4"/>
-  <path d="M44 34h28l18 18v42a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6Z" fill="none" stroke="#4fdbc8" stroke-width="6.5" stroke-linejoin="round"/>
-  <path d="M70 34v19h19" fill="none" stroke="#4fdbc8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="64" cy="72" r="9.5" fill="#ff745c"/>
+  <rect x="8" y="8" width="34" height="34" rx="10" fill="#4fd1c5"/>
+  <rect x="47" y="8" width="34" height="34" rx="10" fill="#4fd1c5"/>
+  <rect x="86" y="8" width="34" height="34" rx="10" fill="#4fd1c5"/>
+  <rect x="47" y="47" width="34" height="34" rx="10" fill="#4fd1c5"/>
+  <rect x="47" y="86" width="34" height="34" rx="10" fill="#4fd1c5"/>
+  <rect x="87.5" y="87.5" width="33" height="33" rx="10" fill="#ff745c" transform="rotate(14 104 104)"/>
 </svg>

@@ -64,9 +64,9 @@ od = ImageDraw.Draw(glass)
 # Subtle outer glass frame
 od.rounded_rectangle([30, 30, W - 30, H - 30], radius=28, fill=(255, 255, 255, 10), outline=(255, 255, 255, 32), width=2)
 
-# Brand mark backdrop
+# Brand mark (new T-tile mark)
 bx, by = 76, 68
-od.rounded_rectangle([bx, by, bx + 48, by + 48], radius=14, fill=(20, 184, 166, 36), outline=(79, 219, 200, 115), width=2)
+od.rounded_rectangle([bx, by, bx + 48, by + 48], radius=14, fill=(20, 184, 166, 22), outline=(79, 219, 200, 90), width=1)
 
 # Right side decorative frosted glass mini-card
 cx0, cy0, cx1, cy1 = 804, 160, 1122, 468
@@ -86,9 +86,11 @@ img = Image.alpha_composite(img, glass)
 # Crisp opaque foreground layer
 draw = ImageDraw.Draw(img)
 
-# Brand logo icon details
-draw.rounded_rectangle([bx + 14, by + 11, bx + 34, by + 37], radius=4, outline=TEAL, width=3)
-draw.ellipse([bx + 20, by + 23, bx + 28, by + 31], fill=CORAL)
+# Brand logo icon details (T-tile mark)
+tx0, ty0, tw, tg, tr = bx + 9, by + 9, 9, 10.5, 3
+for (gx, gy) in [(0, 0), (1, 0), (2, 0), (1, 1), (1, 2)]:
+    draw.rounded_rectangle([tx0 + gx * tg, ty0 + gy * tg, tx0 + gx * tg + tw, ty0 + gy * tg + tw], radius=tr, fill=TEAL)
+draw.rounded_rectangle([tx0 + 2 * tg + 1, ty0 + 2 * tg + 1, tx0 + 2 * tg + tw + 1, ty0 + 2 * tg + tw + 1], radius=tr, fill=CORAL)
 draw.text((bx + 62, by + 6), "TilePress", font=sans_semi, fill=INK)
 draw.text((W - 216, by + 14), "tilepress.app", font=mono_sm, fill=TEAL)
 
