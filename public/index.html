@@ -4,796 +4,779 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self';">
-  <title>TilePress — Send it once. Leave no trace.</title>
-  <meta name="description" content="Zero-knowledge encrypted notes, screenshots, and short clips. Keys live inside your URL fragment and never touch the server.">
+  <title>TilePress — Share straight from your device. Leave no trace.</title>
+  <meta name="description" content="Warm, simple, private file and note sharing. Send files of any size or one-time notes — encrypted in your browser with zero accounts or cookies.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tilepress.app/">
-  <meta property="og:title" content="TilePress — Send it once. Leave no trace.">
-  <meta property="og:description" content="Encrypted notes, media drops up to 15 MB, and unlimited Live P2P transfer. Zero accounts, zero cookies, RAM-only burn-after-read.">
+  <meta property="og:title" content="TilePress — Share privately, without leaving a trace.">
+  <meta property="og:description" content="Encrypted notes, file drops up to 15 MB, and unlimited direct P2P transfer. No accounts, no ads, no cookies.">
   <meta property="og:url" content="https://tilepress.app/">
   <meta property="og:image" content="https://tilepress.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TilePress — Send it once. Leave no trace.">
-  <meta name="twitter:description" content="Zero-knowledge encrypted notes, media, and unlimited WebRTC P2P file transfer.">
+  <meta name="twitter:title" content="TilePress — Share privately, without leaving a trace.">
+  <meta name="twitter:description" content="Zero-knowledge encrypted notes, files, and unlimited WebRTC P2P transfer.">
   <meta name="twitter:image" content="https://tilepress.app/og.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"TilePress","url":"https://tilepress.app/","applicationCategory":"SecurityApplication","operatingSystem":"Web Browser","description":"Zero-knowledge encrypted notes, media drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfer.","author":{"@type":"Person","name":"N. Vermeer"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TilePress","url":"https://tilepress.app/","applicationCategory":"SecurityApplication","operatingSystem":"Web Browser","description":"Friendly zero-knowledge encrypted notes, file drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfer.","author":{"@type":"Person","name":"N. Vermeer"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#c55e3c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="TilePress">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='11' y='11' width='19' height='19' rx='4' fill='%23ffffff'/%3E%3Crect x='34' y='11' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='11' y='34' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='34' y='34' width='19' height='19' rx='4' fill='%23c84b31'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c55e3c'/%3E%3Crect x='10' y='14' width='44' height='36' rx='9' fill='%23fffaf5'/%3E%3Cpath d='M13 18l19 14 19-14' fill='none' stroke='%23c55e3c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='33' r='5.5' fill='%23e07a4f'/%3E%3C/svg%3E">
   <style>
 :root {
-  --bg: #f7f6f2;
+  --cream: #fbf7f2;
   --surface: #ffffff;
-  --surface-2: #faf9f5;
-  --surface-3: #efeeea;
-  --line: #e2e0d8;
-  --line-strong: #c9c6bc;
-  --ink: #111111;
-  --ink-2: #4a4842;
-  --ink-3: #5f5d57;
-  --vermilion: #c84b31;
-  --vermilion-soft: rgba(200, 75, 49, 0.1);
-  --ok: #1b6b4d;
-  --ok-soft: rgba(27, 107, 77, 0.08);
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --surface-2: #faf4ed;
+  --surface-3: #f2e8dd;
+  --line: #eadfd3;
+  --line-strong: #d9c8b8;
+  --ink: #2a201b;
+  --ink-2: #5e4f46;
+  --ink-3: #85746a;
+  --terracotta: #c55e3c;
+  --terracotta-dark: #ae4b2b;
+  --terracotta-soft: rgba(197, 94, 60, 0.11);
+  --ok: #1f7a56;
+  --ok-soft: rgba(31, 122, 86, 0.1);
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --radius: 10px;
-  --radius-sm: 8px;
+  --radius-card: 28px;
+  --radius: 18px;
+  --radius-sm: 12px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { min-height: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.5; }
+html, body { min-height: 100%; overflow-x: clip; scroll-behavior: smooth; background: var(--cream); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.55; }
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.hidden { display: none !important; }
 
-/* Full-bleed Swiss Top Bar */
-.topbar-wrap { width: 100%; border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); }
-.nav { width: 100%; max-width: 720px; margin: 0 auto; padding: 15px max(24px, env(safe-area-inset-right)) 15px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); user-select: none; cursor: pointer; }
-.brand-name { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+/* ---- Warm Terracotta Stage ---- */
+.warm-stage {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 229, 204, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 85% 75%, rgba(145, 45, 18, 0.22) 0%, transparent 52%),
+    linear-gradient(155deg, #cc6946 0%, #bf5837 52%, #b04c2c 100%);
+  color: #ffffff;
+  padding-top: env(safe-area-inset-top);
+}
 
-.nav-right { display: flex; align-items: center; gap: 20px; }
-.tabs { display: inline-flex; align-items: center; gap: 22px; }
+.topbar-wrap { width: 100%; }
+.nav {
+  width: 100%; max-width: 1060px; margin: 0 auto;
+  padding: 20px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left));
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; color: #ffffff; user-select: none; cursor: pointer; }
+.brand-mark { display: flex; filter: drop-shadow(0 4px 10px rgba(72, 20, 6, 0.18)); transition: transform 0.2s var(--ease); }
+.brand:hover .brand-mark { transform: rotate(-4deg) scale(1.04); }
+.brand-text { display: flex; flex-direction: column; gap: 1px; }
+.brand-name { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.brand-tag { font-size: 0.76rem; color: rgba(255, 246, 238, 0.84); font-weight: 500; }
+
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.tabs {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(65, 20, 8, 0.2); padding: 4px; border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
 .tab {
-  position: relative; border: 0; background: transparent; color: var(--ink-2);
-  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500;
-  padding: 6px 0; cursor: pointer; transition: color 0.16s var(--ease);
+  border: 0; background: transparent; color: rgba(255, 248, 242, 0.9);
+  font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600;
+  padding: 7px 18px; border-radius: 999px; cursor: pointer;
+  transition: all 0.18s var(--ease);
 }
-.tab:hover { color: var(--ink); }
-.tab.active { color: var(--ink); font-weight: 600; }
-.tab.active::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ink);
-}
-.nav-sep { width: 1px; height: 14px; background: var(--line-strong); }
-.nav-clear {
-  border: 0; background: transparent; color: var(--ink-2);
-  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; cursor: pointer;
-  padding: 6px 0; transition: color 0.16s var(--ease);
-}
-.nav-clear:hover { color: var(--vermilion); }
+.tab:hover { color: #ffffff; }
+.tab.active { background: #ffffff; color: #b54c2c; box-shadow: 0 3px 10px rgba(60, 18, 6, 0.16); }
+
 .lang-select {
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
-  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
-  border-radius: 6px; padding: 3px 6px; outline: none; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(65, 20, 8, 0.18); color: #ffffff;
+  font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700;
+  border-radius: 999px; padding: 7px 12px; outline: none; cursor: pointer;
 }
-.lang-select:hover, .lang-select:focus { border-color: var(--ink); color: var(--ink); }
+.lang-select option { color: var(--ink); background: #ffffff; }
 
-/* Centered Editorial Column */
-.app { width: 100%; max-width: 720px; margin: 0 auto; padding: 34px max(24px, env(safe-area-inset-right)) 52px max(24px, env(safe-area-inset-left)); flex: 1; display: flex; flex-direction: column; gap: 28px; }
-.app.compact-mode { justify-content: center; padding-top: 24px; padding-bottom: 48px; }
-
-/* Hero + Large Rubber Stamp Seal */
-.hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; min-width: 0; }
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2);
+/* ---- 2-Column Split Hero ---- */
+.hero-stage-grid {
+  width: 100%; max-width: 1060px; margin: 0 auto;
+  padding: 26px max(24px, env(safe-area-inset-right)) 44px max(24px, env(safe-area-inset-left));
+  display: grid; grid-template-columns: minmax(340px, 456px) 1fr;
+  align-items: center; gap: 54px;
 }
-.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); flex-shrink: 0; }
+.hero-stage-grid.reading-mode { grid-template-columns: minmax(0, 740px); justify-content: center; }
+.hero-stage-grid.reading-mode .hero { display: none; }
+
+.hero { display: flex; flex-direction: column; justify-content: center; }
+.hero-copy { display: flex; flex-direction: column; gap: 18px; }
 .hero h1 {
-  font-family: var(--font-serif); font-size: clamp(2.1rem, 4.8vw, 2.95rem);
-  font-weight: 400; letter-spacing: -0.025em; line-height: 1.08; color: var(--ink);
-  text-wrap: balance;
+  font-size: clamp(2rem, 3.8vw, 2.85rem); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.13; color: #ffffff; text-wrap: balance;
 }
-.hero p { max-width: 52ch; font-size: 1rem; line-height: 1.56; color: var(--ink-2); }
-.hero-title-row { display: block; width: 100%; }
-.stamp-callout-row {
-  display: flex; justify-content: flex-end; width: 100%;
-  margin-top: -4px; margin-bottom: -10px; padding-right: 122px;
+.hero p { font-size: 1.07rem; line-height: 1.62; color: rgba(255, 247, 240, 0.92); max-width: 48ch; }
+.hero-perks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; padding-top: 6px; }
+.perk {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.95rem; font-weight: 600; color: #fffaf5;
 }
-.stamp-callout {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font-serif); font-style: italic; font-size: 0.92rem;
-  color: var(--vermilion); opacity: 0.88; cursor: pointer; user-select: none;
-  transition: opacity 0.16s ease, transform 0.2s var(--ease);
-}
-.stamp-callout:hover { opacity: 1; transform: translateX(3px); }
-
-.hero-stamp {
-  position: absolute; bottom: -2px; right: 0;
-  border: 0; background: transparent; padding: 0; flex-shrink: 0;
-  width: 106px; height: 106px; cursor: pointer;
-  transform: rotate(-10deg);
-  transition: transform 0.24s var(--ease), filter 0.2s ease;
-  filter: drop-shadow(0 3px 10px rgba(17, 17, 17, 0.07));
-}
-.hero-stamp svg { width: 106px; height: 106px; }
-.hero-stamp:hover { transform: rotate(0deg) scale(1.04); }
-.hero-stamp:active { transform: rotate(0deg) scale(0.95); }
-.hero-stamp.pop { animation: stampPop 0.28s var(--ease); }
-@keyframes stampPop {
-  0% { transform: rotate(-10deg) scale(1.08); }
-  45% { transform: rotate(-10deg) scale(0.93); }
-  100% { transform: rotate(-10deg) scale(1); }
+.perk-ico {
+  width: 30px; height: 30px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16); display: inline-flex;
+  align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;
 }
 
-@media (max-width: 620px) {
-  .hero p { padding-right: 88px; }
-  .hero-stamp { right: 0; bottom: 0; width: 76px; height: 76px; }
-  .hero-stamp svg { width: 76px; height: 76px; }
-  .stamp-callout-row { display: none; }
+.stage-cue-row { display: flex; justify-content: center; padding-bottom: 6px; }
+.scroll-cue {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff; display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; transition: transform 0.2s var(--ease), background 0.2s ease;
 }
+.scroll-cue:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(2px); }
+.stage-wave { display: block; width: 100%; height: 48px; margin-bottom: -1px; }
 
-/* Crisp Pure-White Composer Card */
+/* ---- Plush Floating White Action Card ---- */
 .card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  overflow: hidden; transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+  background: var(--surface); color: var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: 0 26px 65px rgba(68, 20, 6, 0.24), 0 4px 16px rgba(68, 20, 6, 0.08);
+  overflow: hidden; transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-.card:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.12); }
-.drop-active { border: 1.5px dashed var(--vermilion) !important; background: #fffdfb !important; box-shadow: 0 0 0 3px var(--vermilion-soft) !important; }
-.pane { display: none; flex-direction: column; animation: enter 0.2s var(--ease); }
+.drop-active { outline: 3px dashed #fff4ec; transform: scale(1.01); }
+.pane { display: none; flex-direction: column; animation: enter 0.22s var(--ease); }
 .pane.active { display: flex; }
-@keyframes enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-.composer-pad { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 14px; }
-.lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lbl-mono { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
-.lbl-hint { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
-.lbl-tools { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-.inline-clear { font-size: 0.8rem; padding: 2px 4px; color: var(--ink-2); }
-.mono-pill {
-  border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2);
-  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
-  padding: 2px 7px; border-radius: 5px; cursor: pointer; transition: all 0.14s ease;
+.write-form { display: flex; flex-direction: column; }
+.composer-pad { padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 14px; }
+
+.drop-cta {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: 12px; width: 100%; padding: 28px 18px;
+  border: 2px dashed #e5cfc0; border-radius: 20px;
+  background: #fdf8f3; color: var(--ink); cursor: pointer; font-family: var(--font-sans);
+  transition: all 0.18s var(--ease);
 }
-.mono-pill:hover { border-color: var(--ink); color: var(--ink); }
-.mono-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-
-textarea.msg-area {
-  width: 100%; min-height: 158px; border: 0; background: transparent; color: var(--ink);
-  font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; resize: vertical; outline: none;
+.drop-cta:hover { border-color: var(--terracotta); background: #fff5ee; transform: translateY(-1px); }
+.drop-plus {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #fbe8de; color: var(--terracotta);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.2s var(--ease), background 0.2s ease;
 }
-textarea.msg-area.is-mono { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.6; }
-textarea.msg-area::placeholder { color: #73706a; }
+.drop-cta:hover .drop-plus { transform: scale(1.08) rotate(90deg); background: var(--terracotta); color: #ffffff; }
+.drop-cta-text { display: flex; flex-direction: column; gap: 3px; }
+.drop-cta-text strong { font-size: 1.04rem; font-weight: 700; color: var(--ink); }
+.attach-info { font-size: 0.83rem; color: var(--ink-2); }
 
-textarea.code {
-  width: 100%; min-height: 126px; background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: var(--radius-sm); color: var(--ink); font-family: var(--font-mono);
-  font-size: 0.82rem; padding: 13px 14px; resize: vertical; outline: none;
-}
-textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { border-color: var(--ink); }
+.quota-bar { width: 100%; height: 5px; background: var(--surface-3); overflow: hidden; border-radius: 999px; }
+.quota-fill { height: 100%; width: 0%; background: var(--terracotta); transition: width 0.22s var(--ease); }
 
-.attach-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
-.attach-btn {
-  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px;
-  border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface);
-  color: var(--ink); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500;
-  cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
-}
-.attach-btn:hover { border-color: var(--ink); background: var(--surface-2); }
-.attach-btn svg { width: 14px; height: 14px; }
-.attach-info { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-2); }
-
-.quota-bar { width: 100%; height: 3px; background: var(--surface-3); overflow: hidden; border-radius: 999px; }
-.quota-fill { height: 100%; width: 0%; background: var(--ink); transition: width 0.22s var(--ease); }
-.quota-fill.warn { background: var(--vermilion); }
-
-.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
 .thumbs:empty { display: none; }
-.thumb { position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+.thumb { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
 .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb-tag { position: absolute; left: 4px; top: 4px; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; color: #fff; background: var(--ink); padding: 1px 4px; border-radius: 3px; }
-.thumb-file { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px 20px; text-align: center; background: var(--surface-2); }
-.thumb-ext { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.05em; color: var(--vermilion); background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.25); padding: 2px 6px; border-radius: 4px; }
-.thumb-fname { width: 100%; font-family: var(--font-mono); font-size: 0.58rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.thumb-sz { position: absolute; left: 4px; bottom: 4px; font-family: var(--font-mono); font-size: 0.58rem; color: #fff; background: rgba(17,17,17,0.72); padding: 1px 4px; border-radius: 3px; }
-.thumb-rm { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 4px; border: 0; background: rgba(17,17,17,0.78); color: #fff; font-size: 0.85rem; line-height: 1; cursor: pointer; }
-.thumb-rm:hover { background: var(--vermilion); }
+.thumb-tag { position: absolute; left: 5px; top: 5px; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 700; color: #fff; background: var(--ink); padding: 1px 5px; border-radius: 4px; }
+.thumb-file { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px 20px; text-align: center; }
+.thumb-ext { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: var(--terracotta); background: var(--terracotta-soft); padding: 2px 6px; border-radius: 5px; }
+.thumb-fname { width: 100%; font-size: 0.62rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thumb-sz { position: absolute; left: 5px; bottom: 5px; font-family: var(--font-mono); font-size: 0.58rem; color: #fff; background: rgba(42,32,27,0.75); padding: 1px 5px; border-radius: 4px; }
+.thumb-rm { position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(42,32,27,0.78); color: #fff; font-size: 0.88rem; line-height: 1; cursor: pointer; }
+.thumb-rm:hover { background: var(--terracotta); }
 
-/* Hairline 3-Column Swiss Control Strip */
-.opts-strip { display: grid; grid-template-columns: 1.25fr 1fr 1fr; border-top: 1px solid var(--line); }
-@media (max-width: 620px) { .opts-strip { grid-template-columns: 1fr; } }
-.opt-cell { padding: 14px 20px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--line); }
-.opt-cell:last-child { border-right: 0; }
-@media (max-width: 620px) { .opt-cell { border-right: 0; border-bottom: 1px solid var(--line); } .opt-cell:last-child { border-bottom: 0; } }
+.note-box { background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 11px 14px; transition: border-color 0.16s ease, background 0.16s ease; }
+.note-box:focus-within { border-color: var(--terracotta); background: #ffffff; }
+textarea.msg-area {
+  width: 100%; min-height: 68px; max-height: 220px; border: 0; background: transparent; color: var(--ink);
+  font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.55; resize: vertical; outline: none;
+}
+textarea.msg-area::placeholder { color: var(--ink-3); }
 
-.pass-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pass-inline input { width: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 0.9rem; outline: none; padding: 2px 0; }
-.pass-inline input::placeholder { color: var(--ink-3); }
-.eye { border: 0; background: transparent; color: var(--ink-3); cursor: pointer; padding: 2px; display: flex; }
-.eye:hover { color: var(--ink); }
-
-.opt-cell select { width: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 0.92rem; font-weight: 500; outline: none; cursor: pointer; padding: 2px 0; }
-
-.policy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; user-select: none; }
-.policy-label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
-.switch { position: relative; width: 38px; height: 22px; flex-shrink: 0; }
+/* ---- Soft Collapsible Options ---- */
+.more-opts { margin: 0 24px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.more-opts > summary {
+  list-style: none; cursor: pointer; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.83rem; font-weight: 600; color: var(--ink-2); user-select: none;
+}
+.more-opts > summary::-webkit-details-marker { display: none; }
+.more-opts > summary::after { content: "▾"; font-size: 0.85rem; color: var(--ink-3); transition: transform 0.18s ease; }
+.more-opts[open] > summary::after { transform: rotate(180deg); }
+.opts-pill-hint { display: inline-flex; align-items: center; gap: 7px; }
+.opts-strip { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: #ffffff; }
+.opt-cell { padding: 11px 14px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line); }
+.opt-cell:first-child { grid-column: 1 / -1; }
+.opt-cell:nth-child(2) { border-right: 1px solid var(--line); border-bottom: 0; }
+.opt-cell:last-child { border-bottom: 0; }
+.lbl-mono { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+.pass-inline { display: flex; align-items: center; gap: 8px; }
+.pass-inline input { width: 100%; border: 0; background: transparent; color: var(--ink); font-size: 0.9rem; outline: none; }
+.eye { border: 0; background: transparent; color: var(--ink-3); cursor: pointer; display: flex; padding: 3px; }
+.opt-cell select { width: 100%; border: 0; background: transparent; color: var(--ink); font-size: 0.9rem; font-weight: 600; outline: none; cursor: pointer; }
+.policy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+.policy-label { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.switch { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
-.slider { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: background 0.18s var(--ease); }
-.slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform 0.18s var(--ease); }
-.switch input:checked + .slider { background: var(--vermilion); }
+.slider { position: absolute; inset: 0; border-radius: 999px; background: var(--line-strong); transition: 0.18s; }
+.slider::before { content: ""; position: absolute; width: 14px; height: 14px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.18s; }
+.switch input:checked + .slider { background: var(--terracotta); }
 .switch input:checked + .slider::before { transform: translateX(16px); }
+.more-extra { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.more-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.81rem; color: var(--ink-2); }
+.more-row input[type="checkbox"] { accent-color: var(--terracotta); width: 15px; height: 15px; }
+.offline-sub { font-size: 0.74rem; color: var(--ink-3); }
 
-/* Bottom Action Row */
-.action-strip { padding: 14px 22px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); }
-.local-note { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--ink-2); }
-.local-note svg { width: 14px; height: 14px; color: var(--ink-2); }
-.action-btns { align-items: center; gap: 16px; }
-.offline-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.offline-link { border: 0; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
-.offline-link:hover:not(:disabled) { color: var(--ink); }
-.offline-sub { font-size: 0.7rem; color: var(--ink-3); line-height: 1.2; }
-.how-link-row { display: flex; justify-content: flex-start; margin-top: -12px; }
-.how-link { font-size: 0.84rem; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
-.how-link:hover { color: var(--ink); }
+/* ---- Primary CTA & Buttons ---- */
+.action-strip { padding: 16px 24px 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.local-note { display: inline-flex; align-items: center; gap: 6px; font-size: 0.79rem; color: var(--ink-3); }
+.local-note svg { width: 13px; height: 13px; color: var(--terracotta); }
 
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.15s var(--ease); white-space: nowrap; text-decoration: none; }
-.btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface-2); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { background: var(--ink); color: #ffffff; border-color: var(--ink); font-weight: 550; }
-.btn-primary:hover:not(:disabled) { background: #2a2a2a; border-color: #2a2a2a; }
-.btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink-2); }
-.btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); background: var(--surface-2); }
-.btn-demo { background: var(--vermilion-soft); border-color: rgba(200,75,49,0.34); color: #9c331e; font-weight: 600; }
-.btn-demo:hover:not(:disabled) { background: rgba(200,75,49,0.16); border-color: var(--vermilion); color: #7c2413; }
-.btn-danger { background: transparent; border-color: rgba(200,75,49,0.34); color: #9c331e; }
-.btn-danger:hover:not(:disabled) { background: var(--vermilion); border-color: var(--vermilion); color: #ffffff; }
-.btn-sm { height: 32px; padding: 0 12px; font-size: 0.8rem; border-radius: 7px; }
-
-.status { margin: 0 22px 14px; font-size: 0.82rem; padding: 9px 12px; border-radius: 7px; display: none; }
-.status.show { display: block; }
-.status.err { background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.28); color: #8c2a17; }
-.status.ok { background: var(--ok-soft); border: 1px solid rgba(27,107,77,0.25); color: var(--ok); }
-.status-link { display: inline-block; margin-left: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-
-/* Output Link Box — Airy Single-Focus Card */
-.write-form { display: flex; flex-direction: column; }
-.write-form.hidden { display: none; }
-.output { display: none; flex-direction: column; gap: 20px; padding: 30px 28px 26px; background: var(--surface); }
-.output.show { display: flex; animation: enter 0.22s var(--ease); }
-.out-head { display: flex; flex-direction: column; gap: 4px; }
-.out-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
-.out-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
-.out-grid { display: flex; align-items: flex-start; gap: 24px; }
-.out-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.out-primary-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.out-primary-row .btn { min-width: 140px; }
-.out-quiet-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
-.quiet-link { border: 0; background: transparent; padding: 0; color: var(--ink-2); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.quiet-link:hover:not(:disabled) { color: var(--ink); }
-.quiet-link.danger { color: #9c331e; }
-.quiet-link.danger:hover:not(:disabled), .quiet-link.confirming { color: var(--vermilion); font-weight: 700; }
-.short-box { background: var(--surface-2); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; color: var(--ink); text-align: left; word-break: break-all; user-select: all; }
-.burn-warn { font-size: 0.83rem; font-weight: 500; color: #8c2a17; background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.22); border-radius: 7px; padding: 9px 12px; }
-.qr-box { display: flex; justify-content: center; align-items: center; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); flex-shrink: 0; }
-.qr-box.hidden { display: none; }
-.qr-box svg { display: block; border-radius: 6px; }
-@media (max-width: 600px) {
-  .output { padding: 22px 18px; }
-  .out-grid { flex-direction: column; align-items: stretch; gap: 18px; }
-  .qr-box { align-self: center; }
-  .out-primary-row .btn { flex: 1; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 18px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 650;
+  cursor: pointer; transition: all 0.16s var(--ease); white-space: nowrap; text-decoration: none;
 }
-.out-code { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
-.proof-toggle { background: transparent; border: 0; color: var(--ink-2); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
-.proof-toggle:hover { color: var(--ink); }
+.btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface-2); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background: linear-gradient(180deg, #d6633e 0%, #bd4d2b 100%);
+  color: #ffffff; border-color: transparent;
+  box-shadow: 0 8px 20px rgba(189, 77, 43, 0.28);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #df6b45 0%, #c6522f 100%);
+  border-color: transparent; transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(189, 77, 43, 0.36);
+}
+.btn-lg { width: 100%; height: 50px; font-size: 1rem; font-weight: 700; }
+.btn-ghost { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+.btn-sm { height: 34px; padding: 0 14px; font-size: 0.82rem; }
 
-.key-box { display: none; flex-direction: column; gap: 8px; padding: 13px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line-strong); }
+.status { margin: 0 24px 18px; font-size: 0.84rem; padding: 10px 14px; border-radius: 12px; display: none; }
+.status.show { display: block; }
+.status.err { background: var(--terracotta-soft); border: 1px solid rgba(197,94,60,0.28); color: #8c2f14; }
+.status.ok { background: var(--ok-soft); border: 1px solid rgba(31,122,86,0.25); color: var(--ok); }
+.status-link { margin-left: 8px; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* ---- Friendly Link Ready State (Inside Card) ---- */
+.output { display: none; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 28px 24px 24px; }
+.output.show { display: flex; animation: enter 0.22s var(--ease); }
+.out-head { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ready-pill { font-size: 0.74rem; font-weight: 700; color: var(--terracotta); background: var(--terracotta-soft); padding: 4px 11px; border-radius: 999px; }
+.out-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.out-meta { font-size: 0.81rem; color: var(--ink-2); }
+.out-grid { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.out-main { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.qr-box { display: inline-flex; justify-content: center; align-items: center; padding: 12px; background: #ffffff; border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 6px 18px rgba(42,32,27,0.06); }
+.qr-box svg { display: block; border-radius: 6px; }
+.short-box { width: 100%; background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 11px 13px; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--ink); text-align: center; word-break: break-all; user-select: all; }
+.burn-warn { font-size: 0.82rem; font-weight: 600; color: #8c2f14; background: #fdf0ea; border: 1px solid rgba(197,94,60,0.22); border-radius: 12px; padding: 9px 12px; }
+.out-primary-row { display: flex; gap: 8px; width: 100%; }
+.out-primary-row .btn { flex: 1; height: 44px; }
+.out-quiet-links { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding-top: 2px; }
+.quiet-link { border: 0; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-size: 0.81rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.quiet-link:hover { color: var(--ink); }
+.quiet-link.danger { color: #a13518; }
+.quiet-link.confirming { color: var(--terracotta); font-weight: 800; }
+.out-code { width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-family: var(--font-mono); font-size: 0.73rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; text-align: left; }
+
+/* ---- Receive & Live P2P & Reader ---- */
+.receive-head { display: flex; flex-direction: column; gap: 3px; }
+.receive-head strong { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+.receive-head span { font-size: 0.86rem; color: var(--ink-2); }
+textarea.code {
+  width: 100%; min-height: 92px; background: var(--surface-2); border: 1.5px solid var(--line);
+  border-radius: 16px; color: var(--ink); font-family: var(--font-mono);
+  font-size: 0.88rem; padding: 13px 14px; resize: vertical; outline: none;
+}
+textarea.code:focus { border-color: var(--terracotta); background: #ffffff; }
+.key-box { display: none; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1.5px solid var(--line-strong); }
 .key-box.show { display: flex; }
-.key-box input { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; font-size: 0.9rem; outline: none; }
 
-/* Live P2P */
-.p2p-wrap { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-.p2p-zone { border: 1px dashed var(--ink-3); border-radius: var(--radius-sm); background: var(--surface-2); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease; }
-.p2p-zone:hover { border-color: var(--ink); background: var(--surface); }
-.p2p-icon { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; }
-.p2p-zone strong { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--ink); }
-.p2p-zone span { font-size: 0.85rem; color: var(--ink-2); max-width: 44ch; }
-.p2p-panel { display: none; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.p2p-wrap { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.p2p-zone { border: 2px dashed #e5cfc0; border-radius: 20px; background: #fdf8f3; padding: 32px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; }
+.p2p-zone strong { font-size: 1.08rem; font-weight: 750; }
+.p2p-zone span { font-size: 0.84rem; color: var(--ink-2); }
+.p2p-panel { display: none; flex-direction: column; gap: 12px; }
 .p2p-panel.show { display: flex; }
 .p2p-file-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.p2p-fname { font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.p2p-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); white-space: nowrap; }
-.p2p-state { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-2); }
-.p2p-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
-.p2p-dot.live { background: var(--vermilion); }
-.p2p-dot.err { background: #a82020; }
-.p2p-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.p2p-fill { height: 100%; width: 0%; background: var(--vermilion); transition: width 0.12s linear; }
+.p2p-fname { font-weight: 700; font-size: 0.94rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p2p-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; }
+.p2p-code-banner { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: #fdf3ec; border: 1px solid rgba(197,94,60,0.25); }
+.p2p-code-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-2); }
+.p2p-code-big { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 800; letter-spacing: 0.16em; color: var(--terracotta); }
+.p2p-Panel .qr-box, #p2pQrBox { align-self: center; }
+.p2p-bar { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.p2p-fill { height: 100%; width: 0%; background: var(--terracotta); transition: width 0.12s linear; }
+.p2p-state { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+.p2p-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.p2p-dot.live { background: var(--terracotta); }
+.p2p-dot.err { background: #b42318; }
+.p2p-fallback-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-2); cursor: pointer; }
+.p2p-fallback-row input { accent-color: var(--terracotta); }
 .p2p-recv-list { display: flex; flex-direction: column; gap: 6px; }
-.p2p-recv-list.hidden { display: none; }
-.p2p-recv-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.p2p-fallback-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--ink-2); cursor: pointer; user-select: none; }
-.p2p-fallback-row.hidden { display: none; }
-.p2p-fallback-row input { width: 15px; height: 15px; accent-color: var(--vermilion); cursor: pointer; flex-shrink: 0; }
-.p2p-join-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding-top: 2px; }
-.p2p-join-row.hidden { display: none; }
-.p2p-join-lbl { font-size: 0.85rem; color: var(--ink-2); font-weight: 500; }
-.p2p-code-input { width: 124px; text-align: center; text-transform: uppercase; letter-spacing: 0.14em; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 7px; padding: 6px 10px; outline: none; }
-.p2p-code-input:focus { border-color: var(--ink); background: var(--surface); }
-.p2p-code-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line-strong); }
-.p2p-code-banner.hidden { display: none; }
-.p2p-code-caption { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-2); }
-.p2p-code-big { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.18em; color: var(--vermilion); user-select: all; }
+.p2p-recv-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
 
-/* Reader */
-.reader { display: none; flex-direction: column; gap: 18px; padding: 22px; }
+.reader { display: none; flex-direction: column; gap: 18px; padding: 26px; }
 .reader.show { display: flex; }
 .reader-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.reader-pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--vermilion); background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.24); padding: 4px 10px; border-radius: 999px; }
-.reader-body { max-width: 62ch; margin: 4px auto 0; width: 100%; font-size: 1.03rem; line-height: 1.82; color: var(--ink); word-wrap: break-word; }
-.reader-body.serif { font-family: var(--font-serif); font-size: 1.12rem; }
-.reader-body h1, .reader-body h2, .reader-body h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.015em; line-height: 1.24; margin: 1.3em 0 0.45em; }
-.reader-body h1:first-child, .reader-body h2:first-child, .reader-body h3:first-child { margin-top: 0; }
-.reader-body h1 { font-size: 1.7rem; }
-.reader-body h2 { font-size: 1.35rem; }
-.reader-body h3 { font-size: 1.14rem; }
-.reader-body p { margin-bottom: 0.95em; }
+.reader-pill { font-size: 0.76rem; font-weight: 700; color: var(--terracotta); background: var(--terracotta-soft); padding: 5px 12px; border-radius: 999px; }
+.reader-body { max-width: 64ch; margin: 0 auto; width: 100%; font-size: 1.02rem; line-height: 1.78; color: var(--ink); word-wrap: break-word; }
+.reader-body.serif { font-family: var(--font-serif); font-size: 1.1rem; }
+.reader-body h1, .reader-body h2, .reader-body h3 { font-weight: 750; line-height: 1.25; margin: 1.2em 0 0.45em; }
+.reader-body p { margin-bottom: 0.9em; }
 .reader-body ul, .reader-body ol { margin: 0.5em 0 1em 1.4em; }
-.reader-body li { margin-bottom: 0.35em; }
-.reader-body blockquote { border-left: 2px solid var(--ink); padding: 4px 14px; color: var(--ink-2); margin: 1em 0; font-style: italic; }
-.reader-body code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surface-3); padding: 2px 5px; border-radius: 4px; }
-.reader-body pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 13px 15px; overflow-x: auto; margin: 1em 0; }
+.reader-body blockquote { border-left: 3px solid var(--terracotta); padding: 4px 14px; color: var(--ink-2); margin: 1em 0; }
+.reader-body code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-3); padding: 2px 6px; border-radius: 5px; }
+.reader-body pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; overflow-x: auto; margin: 1em 0; }
 .reader-body pre code { background: transparent; padding: 0; }
-.reader-body hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
-.reader-body a { color: var(--ink); text-underline-offset: 3px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .gallery:empty { display: none; }
-.gal-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
-.gal-item img, .gal-item video { width: 100%; max-height: 460px; object-fit: contain; background: #141414; display: block; }
-.gal-file-card { padding: 26px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: var(--surface-2); }
-.gal-file-badge { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--vermilion); background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.28); padding: 6px 12px; border-radius: 6px; }
-.gal-file-sz { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
-.gal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); background: var(--surface); }
-.gal-name { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.reader-cta { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-2); }
+.gal-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.gal-item img, .gal-item video { width: 100%; max-height: 440px; object-fit: contain; background: #1c1613; display: block; }
+.gal-file-card { padding: 26px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gal-file-badge { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--terracotta); background: var(--terracotta-soft); padding: 6px 12px; border-radius: 8px; }
+.gal-file-sz { font-size: 0.75rem; color: var(--ink-3); }
+.gal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--line); background: #ffffff; }
+.gal-name { font-size: 0.78rem; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-cta { padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-2); }
 
-/* Swiss 3-Column Trust Ledger */
-.trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
-@media (max-width: 620px) { .trust-strip { grid-template-columns: 1fr; gap: 18px; } }
-.trust-item { border-top: 1px solid var(--line-strong); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-.trust-item strong { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
-.trust-item span { font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
+/* ---- Below-the-Wave Warm Story Section ---- */
+.below-fold {
+  width: 100%; max-width: 1060px; margin: 0 auto;
+  padding: 36px max(24px, env(safe-area-inset-right)) 56px max(24px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 42px; flex: 1;
+}
+.story-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.story-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 22px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 8px 24px rgba(68, 28, 10, 0.04);
+}
+.story-emoji {
+  width: 42px; height: 42px; border-radius: 13px; background: #fdf0e8;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 2px;
+}
+.story-card strong { font-size: 1.02rem; font-weight: 750; color: var(--ink); }
+.story-card span { font-size: 0.9rem; color: var(--ink-2); line-height: 1.55; }
 
-/* Clean inline Swiss comparison diagram */
-.diagram-strip { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; }
-.diagram-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 14px 10px; }
+.diagram-strip { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.section-heading { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-align: center; }
+.diagram-card { width: 100%; max-width: 780px; background: #ffffff; border: 1px solid var(--line); border-radius: 24px; padding: 20px 18px 12px; box-shadow: 0 8px 24px rgba(68, 28, 10, 0.04); }
 .diagram-card svg { display: block; width: 100%; height: auto; }
 
-/* Plain-language "When to use" ledger */
-.use-strip { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
-.use-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
-.use-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
-@media (max-width: 620px) { .use-grid { grid-template-columns: 1fr; gap: 12px; } }
-.use-item { display: flex; flex-direction: column; gap: 3px; }
-.use-item strong { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
-.use-item span { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
+.footer-wrap { width: 100%; border-top: 1px solid var(--line); background: #f6efe7; padding-bottom: env(safe-area-inset-bottom); }
+.footer {
+  width: 100%; max-width: 1060px; margin: 0 auto;
+  padding: 20px max(24px, env(safe-area-inset-right)) 20px max(24px, env(safe-area-inset-left));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 0.84rem; color: var(--ink-2);
+}
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+.footer-links a:hover { color: var(--terracotta); }
 
-/* Bottom Editorial Footer */
-.footer-wrap { width: 100%; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); }
-.footer { width: 100%; max-width: 720px; margin: 0 auto; padding: 18px max(24px, env(safe-area-inset-right)) 18px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--ink-2); }
-.footer-links { display: flex; gap: 20px; }
-.foot { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-2); }
-.hidden { display: none; }
-
-.toast { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(12px); background: var(--ink); color: #fff; font-size: 0.8rem; font-weight: 500; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.2s var(--ease); z-index: 100; }
+.toast { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(12px); background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 600; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.2s var(--ease); z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (pointer: coarse) {
-  .thumb-rm { width: 30px; height: 30px; font-size: 1rem; border-radius: 6px; }
-  .mono-pill { padding: 5px 10px; font-size: 0.72rem; }
+  .thumb-rm { width: 28px; height: 28px; font-size: 1rem; }
   .eye { padding: 6px; }
 }
 
-@media (max-width: 520px) {
-  .nav { padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); gap: 10px; }
-  .nav-right { gap: 12px; width: 100%; justify-content: space-between; }
-  .tabs { gap: 14px; }
-  .tab, .nav-clear { font-size: 0.84rem; }
-  .app { padding: 24px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); gap: 22px; }
-  .composer-pad { padding: 16px; }
-  .action-strip { padding: 12px 16px; }
-  .action-strip .btn-group { width: 100%; justify-content: space-between; }
-  .offline-wrap { align-items: flex-start; }
-  .opt-cell { padding: 12px 16px; }
-  .footer { padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
-  textarea, input[type="password"], input[type="text"], select { font-size: 16px !important; }
+@media (max-width: 880px) {
+  .hero-stage-grid { grid-template-columns: 1fr; max-width: 540px; gap: 30px; padding-top: 14px; }
+  .hero { text-align: center; align-items: center; }
+  .hero-perks { text-align: left; }
+  .story-cards { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
 }
 
-/* ---- Friendly simplified Send / Receive (v1.3) ---- */
-.hero { gap: 6px; }
-.hero p { max-width: 46ch; font-size: 1.05rem; }
-textarea.msg-area { min-height: 112px; }
-.composer-pad { gap: 12px; }
-.drop-cta { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--ink); cursor: pointer; text-align: left; font-family: var(--font-sans); transition: border-color 0.16s ease, background 0.16s ease; }
-.drop-cta:hover { border-color: var(--vermilion); background: #fffdfb; }
-.drop-cta svg { width: 34px; height: 34px; flex-shrink: 0; color: var(--vermilion); }
-.drop-cta-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.drop-cta-text strong { font-size: 1rem; font-weight: 600; }
-.drop-cta .attach-info { font-family: var(--font-sans); font-size: 0.82rem; color: var(--ink-2); }
-.more-opts { border-top: 1px solid var(--line); }
-.more-opts > summary, .more-info > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; color: var(--ink-2); user-select: none; }
-.more-opts > summary { padding: 13px 22px; }
-.more-opts > summary::-webkit-details-marker, .more-info > summary::-webkit-details-marker { display: none; }
-.more-opts > summary::before, .more-info > summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 0.8rem; line-height: 1; }
-.more-opts[open] > summary::before, .more-info[open] > summary::before { content: "–"; }
-.more-opts > summary:hover, .more-info > summary:hover { color: var(--ink); }
-.more-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 22px 16px; border-top: 1px solid var(--line); }
-.more-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-2); }
-.more-row input[type="checkbox"] { accent-color: var(--vermilion); width: 15px; height: 15px; flex-shrink: 0; }
-.btn-lg { height: 46px; padding: 0 28px; font-size: 0.98rem; border-radius: 9px; }
-.more-info { border-top: 1px solid var(--line); padding-top: 14px; }
-.more-info > section { margin-top: 20px; }
-textarea.code { min-height: 84px; }
 @media (max-width: 520px) {
-  .more-opts > summary { padding: 12px 16px; }
-  .more-extra { padding: 12px 16px 14px; }
-  .action-strip .btn-lg { width: 100%; }
+  .nav { padding: 14px 16px 8px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-name { font-size: 1.14rem; }
+  .brand-tag { display: none; }
+  .nav-right { gap: 8px; }
+  .tab { padding: 6px 12px; font-size: 0.81rem; }
+  .lang-select { padding: 6px 9px; font-size: 0.74rem; }
+  .hero-stage-grid { padding: 12px 16px 32px; }
+  .composer-pad { padding: 18px 16px 12px; }
+  .more-opts { margin: 0 16px; }
+  .action-strip { padding: 14px 16px 18px; }
+  .hero-perks { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .perk { font-size: 0.84rem; }
+  textarea, input[type="password"], input[type="text"], select { font-size: 16px !important; }
 }
   </style>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <header class="nav">
-      <div id="brandBtn" class="brand">
-        <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" style="display:block;flex-shrink:0;">
-          <rect x="1" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="13.25" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="25.5" y="1" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
-          <rect x="1" y="13.25" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
-          <rect x="13.25" y="13.25" width="9.5" height="9.5" rx="2" fill="#c84b31"/>
-          <rect x="25.5" y="13.25" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="1" y="25.5" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="13.25" y="25.5" width="9.5" height="9.5" rx="2" fill="#a8a59e"/>
-          <rect x="25.5" y="25.5" width="9.5" height="9.5" rx="2" fill="#e9e7e0" stroke="#c9c6bc" stroke-width="1"/>
-        </svg>
-        <span class="brand-name">TilePress</span>
-      </div>
-      <div class="nav-right">
-        <nav class="tabs" aria-label="Mode">
-          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
-          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open link</button>
-        </nav>
-        <select id="langSelect" class="lang-select" aria-label="Language">
-          <option value="en">EN</option>
-          <option value="de">DE</option>
-          <option value="es">ES</option>
-          <option value="fr">FR</option>
-          <option value="pt">PT</option>
-          <option value="ru">RU</option>
-          <option value="tr">TR</option>
-        </select>
-      </div>
-    </header>
-  </div>
-
-  <main class="app">
-    <section id="hero" class="hero">
-      <div class="hero-copy">
-        <div class="hero-title-row">
-          <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
-        </div>
-        <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
-      </div>
-    </section>
-
-    <section id="mainCard" class="card">
-      <div id="pane-write" class="pane active">
-        <div id="writeForm" class="write-form">
-        <div class="composer-pad">
-                    <textarea id="writeInput" class="msg-area" aria-label="Note" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
-
-          <button type="button" id="addImgBtn" class="drop-cta">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 15v18M15 24h18"/></svg>
-            <span class="drop-cta-text">
-              <strong data-i18n="attach">Drop a file here, or click to choose</strong>
-              <span id="attachInfo" class="attach-info" data-i18n="attachHint">Up to 15 MB here</span>
-            </span>
-          </button>
-          <input type="file" id="imgInput" class="hidden" multiple>
-          <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
-          <div id="thumbs" class="thumbs"></div>
-        </div>
-
-        <details class="more-opts">
-          <summary data-i18n="moreOpts">More options</summary>
-          <div class="opts-strip">
-          <div class="opt-cell">
-            <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSPHRASE</label>
-            <div class="pass-inline">
-              <input type="password" id="writeKey" data-i18n-ph="passPh" placeholder="Optional extra lock" autocomplete="off">
-              <button type="button" class="eye" data-toggle="writeKey" aria-label="Toggle visibility">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="opt-cell">
-            <label class="lbl-mono" for="ttlSelect" data-i18n="expLabel">EXPIRES</label>
-            <select id="ttlSelect" aria-label="Expiration">
-              <option value="5" data-i18n="ttl5">5 min</option>
-              <option value="15" data-i18n="ttl15">15 min</option>
-              <option value="30" data-i18n="ttl30">30 min</option>
-              <option value="60" selected data-i18n="ttl60">1 hour</option>
-              <option value="180" data-i18n="ttl180">3 hours</option>
-              <option value="1440" data-i18n="ttl1440">24 hours</option>
-            </select>
-          </div>
-
-          <div class="opt-cell">
-            <span class="lbl-mono" data-i18n="policyLabel">POLICY</span>
-            <label class="policy-row" title="Stored in RAM only, deleted on first view">
-              <span class="policy-label" data-i18n="burnLabel">Burn after read</span>
-              <span class="switch">
-                <input type="checkbox" id="burnToggle" checked>
-                <span class="slider"></span>
-              </span>
-            </label>
-          </div>
-        </div>
-          <div class="more-extra">
-            <label class="more-row">
-              <input type="checkbox" id="directToggle">
-              <span data-i18n="directLabel">Send directly instead — nothing is uploaded (keep this tab open)</span>
-            </label>
-            <div class="more-row">
-              <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
-              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
-            </div>
-          </div>
-        </details>
-
-        <div class="action-strip">
-          <span class="local-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
+  <div class="warm-stage">
+    <div class="topbar-wrap">
+      <header class="nav">
+        <div id="brandBtn" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36">
+              <rect width="40" height="40" rx="12" fill="#fff7f0"/>
+              <rect x="7" y="10" width="26" height="20" rx="5" fill="#ffffff" stroke="#c55e3c" stroke-width="2"/>
+              <path d="M9 12.5 L20 21 L31 12.5" fill="none" stroke="#c55e3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="20" cy="21" r="3.4" fill="#e26d47"/>
+            </svg>
           </span>
-          <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create link →</button>
+          <span class="brand-text">
+            <span class="brand-name">TilePress</span>
+            <span class="brand-tag" data-i18n="brandTag">Private sharing, made warm &amp; simple</span>
+          </span>
         </div>
 
-        <div id="writeStatus" class="status" role="status"></div>
+        <div class="nav-right">
+          <nav class="tabs" aria-label="Mode">
+            <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
+            <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Receive</button>
+          </nav>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="pt">PT</option>
+            <option value="ru">RU</option>
+            <option value="tr">TR</option>
+          </select>
         </div>
+      </header>
+    </div>
 
-        <div id="outBox" class="output">
-          <div class="out-head">
-            <h2 id="outTitle" class="out-title" data-i18n="outReadyTitle">Your link is ready</h2>
-            <span id="outInfo" class="out-meta"></span>
-          </div>
-          <div id="outGrid" class="out-grid">
-            <div id="qrBox" class="qr-box hidden"></div>
-            <div class="out-main">
-              <div id="shortUrlBox" class="short-box hidden"></div>
-              <div id="outCode" class="out-code hidden"></div>
-              <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
-              <div class="out-primary-row">
-                <button type="button" id="copyMainBtn" class="btn btn-primary" data-i18n="copyLink">Copy link</button>
-                <button type="button" id="newDropBtn" class="btn btn-ghost" data-i18n="newSendBtn">Send another</button>
-              </div>
-              <div class="out-quiet-links">
-                <button type="button" id="revokeBtn" class="quiet-link danger hidden" data-i18n="revokeBtn">Delete link</button>
-                <button type="button" id="qrBtn" class="quiet-link hidden" data-i18n="qrBtn">QR</button>
-                <button type="button" id="downloadBtn" class="quiet-link" data-i18n="dlTxt">Download .txt</button>
-                <button type="button" id="proofToggle" class="quiet-link hidden" data-i18n="proofToggle">See what the server saw</button>
-              </div>
-            </div>
-          </div>
-          <div id="proofBox" class="out-code hidden"></div>
-        </div>
-      </div>
-
-      <div id="pane-p2p" class="pane">
-        <div class="p2p-wrap">
-          <div id="p2pDropZone" class="p2p-zone" role="button" tabindex="0" aria-label="Choose a file to send directly peer-to-peer">
-            <div class="p2p-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            </div>
-            <strong data-i18n="p2pTitle">Drop any file for direct P2P transfer</strong>
-            <span data-i18n="p2pSub">No file size limit. Streamed device-to-device with WebRTC DTLS encryption — never stored online. Keep this tab open until transfer finishes.</span>
-            <input type="file" id="p2pFileInput" class="hidden" multiple>
-          </div>
-
-                    <div id="p2pPanel" class="p2p-panel">
-            <div class="p2p-file-row">
-              <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
-              <span id="p2pFileSize" class="p2p-meta">—</span>
-            </div>
-            <div id="p2pCodeBanner" class="p2p-code-banner hidden">
-              <span class="p2p-code-caption" data-i18n="p2pCodeCaption">SHARE CODE</span>
-              <strong id="p2pCodeText" class="p2p-code-big"></strong>
-            </div>
-            <div id="p2pLinkBox" class="short-box hidden"></div>
-            <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
-            <label id="p2pFallbackRow" class="p2p-fallback-row hidden">
-              <input type="checkbox" id="p2pFallbackToggle" checked>
-              <span data-i18n="p2pFallbackLabel">Use encrypted one-time link if direct transfer fails (≤ 15 MB)</span>
-            </label>
-            <div id="p2pQrBox" class="qr-box hidden"></div>
-            <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
-            <div class="row">
-              <span class="p2p-state"><span id="p2pDot" class="p2p-dot"></span><span id="p2pStatusText" data-i18n="p2pIdle">Idle</span></span>
-              <span id="p2pSpeed" class="p2p-meta"></span>
-            </div>
-            <div id="p2pRecvList" class="p2p-recv-list hidden"></div>
-            <div class="row">
-              <div class="btn-group">
-                <button type="button" id="p2pCopyBtn" class="btn btn-sm hidden" data-i18n="copyLink">Copy link</button>
-                <button type="button" id="p2pQrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
-                <button type="button" id="p2pDiskBtn" class="btn btn-ghost btn-sm hidden" data-i18n="p2pDiskBtn">Stream to disk</button>
-                <a id="p2pSaveBtn" class="btn btn-primary btn-sm hidden" download data-i18n="p2pSave">Save file</a>
-              </div>
-              <button type="button" id="p2pStopBtn" class="btn btn-ghost btn-sm" data-i18n="p2pStop">Stop</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="pane-read" class="pane">
-        <div class="composer-pad">
-          <div class="lbl-row">
-            <label class="lbl-mono" for="codeInput" data-i18n="openLabel">LINK, ID, OR OFFLINE CODE</label>
-          </div>
-          <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="Paste https://tilepress.app/#… or an offline ~… code"></textarea>
-          <div id="keyBox" class="key-box">
-            <label class="lbl-mono" for="readKey" data-i18n="readPassLabel">PASSPHRASE REQUIRED</label>
-            <div class="pass-inline">
-              <input type="password" id="readKey" data-i18n-ph="readPassPh" placeholder="Enter passphrase" autocomplete="off">
-              <button type="button" class="eye" data-toggle="readKey" aria-label="Toggle visibility">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <div class="hero-stage-grid">
+      <!-- Left: Plush Floating White Action Card -->
+      <section id="mainCard" class="card">
+        <div id="pane-write" class="pane active">
+          <div id="writeForm" class="write-form">
+            <div class="composer-pad">
+              <button type="button" id="addImgBtn" class="drop-cta">
+                <span class="drop-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <span class="drop-cta-text">
+                  <strong data-i18n="attach">Click to choose or drop files here</strong>
+                  <span id="attachInfo" class="attach-info" data-i18n="attachHint">Photos, PDFs, videos · any size</span>
+                </span>
               </button>
+              <input type="file" id="imgInput" class="hidden" multiple>
+              <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
+              <div id="thumbs" class="thumbs"></div>
+
+              <div class="note-box">
+                <textarea id="writeInput" class="msg-area" aria-label="Note" data-i18n-ph="msgPh" placeholder="Or write a quick note, password, or message here…"></textarea>
+              </div>
+            </div>
+
+            <details class="more-opts">
+              <summary>
+                <span class="opts-pill-hint">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  <span data-i18n="moreOpts">Options (1h · deletes after reading)</span>
+                </span>
+              </summary>
+              <div class="opts-strip">
+                <div class="opt-cell">
+                  <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSWORD</label>
+                  <div class="pass-inline">
+                    <input type="password" id="writeKey" data-i18n-ph="passPh" placeholder="Password (optional)" autocomplete="off">
+                    <button type="button" class="eye" data-toggle="writeKey" aria-label="Toggle visibility">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="opt-cell">
+                  <label class="lbl-mono" for="ttlSelect" data-i18n="expLabel">EXPIRES</label>
+                  <select id="ttlSelect" aria-label="Expiration">
+                    <option value="5" data-i18n="ttl5">5 min</option>
+                    <option value="15" data-i18n="ttl15">15 min</option>
+                    <option value="30" data-i18n="ttl30">30 min</option>
+                    <option value="60" selected data-i18n="ttl60">1 hour</option>
+                    <option value="180" data-i18n="ttl180">3 hours</option>
+                    <option value="1440" data-i18n="ttl1440">24 hours</option>
+                  </select>
+                </div>
+
+                <div class="opt-cell">
+                  <span class="lbl-mono" data-i18n="policyLabel">AFTER READING</span>
+                  <label class="policy-row">
+                    <span class="policy-label" data-i18n="burnLabel">Delete after first read</span>
+                    <span class="switch">
+                      <input type="checkbox" id="burnToggle" checked>
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <div class="more-extra">
+                <label class="more-row">
+                  <input type="checkbox" id="directToggle">
+                  <span data-i18n="directLabel">Stream live without uploading (keep tab open)</span>
+                </label>
+                <div class="more-row">
+                  <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
+                  <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="action-strip">
+              <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create share link →</button>
+              <span class="local-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span id="modeHint" data-i18n="localNote">Encrypted on your device before sending</span>
+              </span>
+            </div>
+
+            <div id="writeStatus" class="status" role="status"></div>
+          </div>
+
+          <div id="outBox" class="output">
+            <div class="out-head">
+              <span class="ready-pill">✨ TilePress</span>
+              <h2 id="outTitle" class="out-title" data-i18n="outReadyTitle">Your link is ready!</h2>
+              <span id="outInfo" class="out-meta"></span>
+            </div>
+            <div id="outGrid" class="out-grid">
+              <div id="qrBox" class="qr-box hidden"></div>
+              <div class="out-main">
+                <div id="shortUrlBox" class="short-box hidden"></div>
+                <div id="outCode" class="out-code hidden"></div>
+                <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to your friend.</p>
+                <div class="out-primary-row">
+                  <button type="button" id="copyMainBtn" class="btn btn-primary" data-i18n="copyLink">Copy link</button>
+                  <button type="button" id="newDropBtn" class="btn btn-ghost" data-i18n="newSendBtn">Send another</button>
+                </div>
+                <div class="out-quiet-links">
+                  <button type="button" id="revokeBtn" class="quiet-link danger hidden" data-i18n="revokeBtn">Delete link</button>
+                  <button type="button" id="qrBtn" class="quiet-link hidden" data-i18n="qrBtn">QR</button>
+                  <button type="button" id="downloadBtn" class="quiet-link" data-i18n="dlTxt">Download .txt</button>
+                  <button type="button" id="proofToggle" class="quiet-link hidden" data-i18n="proofToggle">Technical proof</button>
+                </div>
+              </div>
+            </div>
+            <div id="proofBox" class="out-code hidden"></div>
+          </div>
+        </div>
+
+        <div id="pane-p2p" class="pane">
+          <div class="p2p-wrap">
+            <div id="p2pDropZone" class="p2p-zone" role="button" tabindex="0" aria-label="Choose a file to send directly peer-to-peer">
+              <span class="drop-plus" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <strong data-i18n="p2pTitle">Drop any file for direct live transfer</strong>
+              <span data-i18n="p2pSub">No file size limit. Streams device-to-device — keep this tab open until it finishes.</span>
+              <input type="file" id="p2pFileInput" class="hidden" multiple>
+            </div>
+
+            <div id="p2pPanel" class="p2p-panel">
+              <div class="p2p-file-row">
+                <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
+                <span id="p2pFileSize" class="p2p-meta">—</span>
+              </div>
+              <div id="p2pCodeBanner" class="p2p-code-banner hidden">
+                <span class="p2p-code-caption" data-i18n="p2pCodeCaption">SHARE CODE</span>
+                <strong id="p2pCodeText" class="p2p-code-big"></strong>
+              </div>
+              <div id="p2pQrBox" class="qr-box hidden"></div>
+              <div id="p2pLinkBox" class="short-box hidden"></div>
+              <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
+              <label id="p2pFallbackRow" class="p2p-fallback-row hidden">
+                <input type="checkbox" id="p2pFallbackToggle" checked>
+                <span data-i18n="p2pFallbackLabel">Use encrypted one-time link if direct transfer fails (≤ 15 MB)</span>
+              </label>
+              <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
+              <div class="row">
+                <span class="p2p-state"><span id="p2pDot" class="p2p-dot"></span><span id="p2pStatusText" data-i18n="p2pIdle">Idle</span></span>
+                <span id="p2pSpeed" class="p2p-meta"></span>
+              </div>
+              <div id="p2pRecvList" class="p2p-recv-list hidden"></div>
+              <div class="row">
+                <div class="btn-group">
+                  <button type="button" id="p2pCopyBtn" class="btn btn-primary btn-sm hidden" data-i18n="copyLink">Copy link</button>
+                  <button type="button" id="p2pQrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
+                  <button type="button" id="p2pDiskBtn" class="btn btn-ghost btn-sm hidden" data-i18n="p2pDiskBtn">Stream to disk</button>
+                  <a id="p2pSaveBtn" class="btn btn-primary btn-sm hidden" download data-i18n="p2pSave">Save file</a>
+                </div>
+                <button type="button" id="p2pStopBtn" class="btn btn-ghost btn-sm" data-i18n="p2pStop">Stop</button>
+              </div>
             </div>
           </div>
         </div>
-        <div id="readStatus" class="status" role="status"></div>
-        <div class="action-strip">
-          <div class="btn-group">
-            <button type="button" id="fileBtn" class="btn btn-ghost btn-sm" data-i18n="chooseFile">Choose file</button>
+
+        <div id="pane-read" class="pane">
+          <div class="composer-pad">
+            <div class="receive-head">
+              <strong data-i18n="receiveTitle">Got a link or 6-letter code?</strong>
+              <span data-i18n="receiveSub">Paste it below to open your note or start receiving a file.</span>
+            </div>
+            <label class="sr-only" for="codeInput" data-i18n="openLabel">PASTE YOUR LINK OR CODE</label>
+            <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="e.g. K8X2M1 or https://tilepress.app/#…"></textarea>
+            <div id="keyBox" class="key-box">
+              <label class="lbl-mono" for="readKey" data-i18n="readPassLabel">PASSWORD REQUIRED</label>
+              <div class="pass-inline">
+                <input type="password" id="readKey" data-i18n-ph="readPassPh" placeholder="Enter password" autocomplete="off">
+                <button type="button" class="eye" data-toggle="readKey" aria-label="Toggle visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="readStatus" class="status" role="status"></div>
+          <div class="action-strip">
+            <button type="button" id="openBtn" class="btn btn-primary btn-lg" data-i18n="openBtn">Open now →</button>
+            <button type="button" id="fileBtn" class="quiet-link" data-i18n="chooseFile">Or open a .txt code file</button>
             <input type="file" id="fileInput" class="hidden" accept=".txt,.tp,text/plain">
           </div>
-          <button type="button" id="openBtn" class="btn btn-primary" data-i18n="openBtn">Decrypt &amp; open</button>
         </div>
-      </div>
 
-      <div id="readerView" class="reader">
-        <div class="reader-bar">
-          <span id="readerBadge" class="reader-pill" data-i18n="decryptedBadge">Decrypted locally</span>
-          <div class="btn-group">
-            <button type="button" id="fontBtn" class="btn btn-ghost btn-sm">Aa Serif</button>
-            <button type="button" id="copyTextBtn" class="btn btn-sm" data-i18n="copyText">Copy text</button>
-            <button type="button" id="closeReaderBtn" class="btn btn-primary btn-sm" data-i18n="close">Close</button>
+        <div id="readerView" class="reader">
+          <div class="reader-bar">
+            <span id="readerBadge" class="reader-pill" data-i18n="decryptedBadge">Opened on your device</span>
+            <div class="btn-group">
+              <button type="button" id="fontBtn" class="btn btn-ghost btn-sm">Aa Serif</button>
+              <button type="button" id="copyTextBtn" class="btn btn-sm" data-i18n="copyText">Copy text</button>
+              <button type="button" id="closeReaderBtn" class="btn btn-primary btn-sm" data-i18n="close">Close</button>
+            </div>
+          </div>
+          <article id="readerBody" class="reader-body"></article>
+          <div id="readerGallery" class="gallery"></div>
+          <div class="reader-cta">
+            <span data-i18n="ctaNote">Decrypted right inside your browser.</span>
+            <button type="button" id="sendNewBtn" class="btn btn-sm" data-i18n="sendBack">Send something back →</button>
           </div>
         </div>
-        <article id="readerBody" class="reader-body"></article>
-        <div id="readerGallery" class="gallery"></div>
-        <div class="reader-cta">
-          <span data-i18n="ctaNote">Decrypted entirely in your browser.</span>
-          <button type="button" id="sendNewBtn" class="btn btn-sm" data-i18n="sendBack">Send a note back →</button>
+      </section>
+
+      <!-- Right: Warm Human Pitch & 4 Friendly Promises -->
+      <section id="hero" class="hero">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Share straight from your device, without leaving a trace.</h1>
+          <p data-i18n="heroSub">Send photos, PDFs, big files, or a secret note without creating an account. Only the person with your link can open it — then it disappears for good.</p>
+          <div class="hero-perks">
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">∞</span>
+              <span data-i18n="perk1">No file size limit</span>
+            </div>
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">✨</span>
+              <span data-i18n="perk2">Vanishes after reading</span>
+            </div>
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">🔒</span>
+              <span data-i18n="perk3">End-to-end encrypted</span>
+            </div>
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">🌿</span>
+              <span data-i18n="perk4">No sign-up, zero ads</span>
+            </div>
+          </div>
         </div>
+      </section>
+    </div>
+
+    <div class="stage-cue-row">
+      <a href="#storySection" class="scroll-cue" aria-label="Learn how TilePress works">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <svg class="stage-wave" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 Q720,84 1440,12 L1440,68 L0,68 Z" fill="#fbf7f2"/>
+    </svg>
+  </div>
+
+  <main id="storySection" class="below-fold">
+    <section class="story-cards" aria-label="Why people love TilePress">
+      <div class="story-card">
+        <span class="story-emoji" aria-hidden="true">💌</span>
+        <strong data-i18n="t1Title">Key stays only in your link</strong>
+        <span data-i18n="t1Desc">Locked in your browser before anything is sent. Not even our server can read what you share.</span>
+      </div>
+      <div class="story-card">
+        <span class="story-emoji" aria-hidden="true">🔥</span>
+        <strong data-i18n="t2Title">Gone right after reading</strong>
+        <span data-i18n="t2Desc">One-time shares live briefly in memory and vanish the moment your friend opens them.</span>
+      </div>
+      <div class="story-card">
+        <span class="story-emoji" aria-hidden="true">📱</span>
+        <strong data-i18n="t3Title">Phone ↔ PC in a snap</strong>
+        <span data-i18n="t3Desc">Scan the QR code or type a short 6-letter code — no logging in on someone else’s computer.</span>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Privacy guarantees">
-      <div class="trust-item">
-        <strong data-i18n="t1Title">01 / Keys stay in #hash</strong>
-        <span data-i18n="t1Desc">Fragments never cross HTTP. Even a database dump reveals nothing.</span>
-      </div>
-      <div class="trust-item">
-        <strong data-i18n="t2Title">02 / RAM-only burn notes</strong>
-        <span data-i18n="t2Desc">Burn-after-read messages skip disk and vanish on first open.</span>
-      </div>
-      <div class="trust-item">
-        <strong data-i18n="t3Title">03 / No accounts or cookies</strong>
-        <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
-      </div>
-    </section>
-    <details class="more-info">
-      <summary data-i18n="moreInfo">Why TilePress? How does it work?</summary>
     <section class="diagram-strip" aria-label="How TilePress compares">
-      <h2 class="use-title" data-i18n="diagTitle">How TilePress works</h2>
+      <h2 class="section-heading" data-i18n="diagTitle">How TilePress keeps your data yours</h2>
       <div class="diagram-card">
-        <svg viewBox="0 0 660 218" width="100%" role="img" aria-labelledby="diagSvgTitle">
+        <svg viewBox="0 0 660 220" width="100%" role="img" aria-labelledby="diagSvgTitle">
           <title id="diagSvgTitle">Traditional cloud upload vs TilePress encrypted link and direct transfer</title>
           <defs>
             <marker id="arrGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M1 1 L7 4 L1 7" fill="none" stroke="#8a877f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1 L7 4 L1 7" fill="none" stroke="#a2958b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
             <marker id="arrRed" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-              <path d="M1 1 L7.5 4.5 L1 8" fill="none" stroke="#c84b31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1 L7.5 4.5 L1 8" fill="none" stroke="#c55e3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
           </defs>
 
-          <!-- Top path: traditional cloud / chat servers -->
-          <path d="M 142 124 Q 330 20 518 124" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrGray)"/>
-          <rect x="242" y="14" width="176" height="58" rx="8" fill="#faf9f5" stroke="#c9c6bc" stroke-width="1"/>
-          <text x="330" y="34" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="650" data-i18n="diagCloudTitle">Other tools</text>
-          <text x="330" y="50" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub1">Stored on their servers</text>
-          <text x="330" y="63" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub2">Stays in history &amp; backups</text>
+          <path d="M 146 122 Q 330 18 514 122" fill="none" stroke="#b3a59a" stroke-width="1.6" stroke-dasharray="6 6" marker-end="url(#arrGray)"/>
+          <rect x="236" y="12" width="188" height="60" rx="14" fill="#f7f0e8" stroke="#e4d6c8" stroke-width="1.2"/>
+          <text x="330" y="33" text-anchor="middle" fill="#5b4d44" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" data-i18n="diagCloudTitle">Chats &amp; cloud drives</text>
+          <text x="330" y="49" text-anchor="middle" fill="#7a6b61" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.4" data-i18n="diagCloudSub1">Stored on their servers</text>
+          <text x="330" y="63" text-anchor="middle" fill="#7a6b61" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.4" data-i18n="diagCloudSub2">Lingers in history &amp; backups</text>
 
-          <!-- Direct TilePress path -->
-          <path d="M 148 156 Q 330 144 510 156" fill="none" stroke="#c84b31" stroke-width="2.4" marker-end="url(#arrRed)"/>
-          <text x="330" y="138" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, serif" font-size="15.5" font-weight="600">TilePress</text>
-          <text x="330" y="176" text-anchor="middle" fill="#111111" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.8" font-weight="600" data-i18n="diagDirectSub1">Key stays in your link</text>
-          <text x="330" y="191" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagDirectSub2">Deleted on read · or direct P2P</text>
+          <path d="M 150 154 Q 330 140 508 154" fill="none" stroke="#c55e3c" stroke-width="3" marker-end="url(#arrRed)"/>
+          <text x="330" y="135" text-anchor="middle" fill="#c55e3c" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="16" font-weight="800">TilePress</text>
+          <text x="330" y="176" text-anchor="middle" fill="#2d221c" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.2" font-weight="700" data-i18n="diagDirectSub1">Key stays only in your link</text>
+          <text x="330" y="192" text-anchor="middle" fill="#6b5b51" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5" data-i18n="diagDirectSub2">Deleted on read · or streams device-to-device</text>
 
-          <!-- Sender device -->
-          <g transform="translate(46, 114)">
-            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
-            <path d="M47 36 L47 18 M40 25 L47 18 L54 25" fill="none" stroke="#c84b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagYou">YOU</text>
+          <g transform="translate(46, 112)">
+            <rect x="6" y="0" width="82" height="54" rx="10" fill="#fffaf5" stroke="#c55e3c" stroke-width="2.2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#c55e3c"/>
+            <path d="M47 36 L47 18 M40 25 L47 18 L54 25" fill="none" stroke="#c55e3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#5b4d44" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" data-i18n="diagYou">You</text>
           </g>
 
-          <!-- Receiver device -->
-          <g transform="translate(520, 114)">
-            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
-            <path d="M47 18 L47 36 M40 29 L47 36 L54 29" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagPeer">RECIPIENT</text>
+          <g transform="translate(520, 112)">
+            <rect x="6" y="0" width="82" height="54" rx="10" fill="#fffaf5" stroke="#2d221c" stroke-width="2.2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#2d221c"/>
+            <path d="M47 18 L47 36 M40 29 L47 36 L54 29" fill="none" stroke="#2d221c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#5b4d44" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" data-i18n="diagPeer">Your friend</text>
           </g>
         </svg>
       </div>
     </section>
-
-    <section class="use-strip" aria-label="When to use TilePress">
-      <h2 class="use-title" data-i18n="whyTitle">When should you use TilePress?</h2>
-      <div class="use-grid">
-        <div class="use-item">
-          <strong data-i18n="w1Title">Secrets &amp; passwords</strong>
-          <span data-i18n="w1Desc">Share logins, IBANs, or API keys without leaving them in chat history forever.</span>
-        </div>
-        <div class="use-item">
-          <strong data-i18n="w2Title">Private PDFs &amp; docs</strong>
-          <span data-i18n="w2Desc">Disappears after a single read — never lingers in email or cloud backups.</span>
-        </div>
-        <div class="use-item">
-          <strong data-i18n="w3Title">PC ↔ Phone in seconds</strong>
-          <span data-i18n="w3Desc">Move a file via QR code without signing in on another device.</span>
-        </div>
-        <div class="use-item">
-          <strong data-i18n="w4Title">No phone number needed</strong>
-          <span data-i18n="w4Desc">Send to clients or strangers with one link — no accounts, no app install.</span>
-        </div>
-      </div>
-    </section>
-
-    </details>
   </main>
 
   <div class="footer-wrap">
     <footer class="footer">
-      <span data-i18n="footerLeft">TILEPRESS // ZERO-KNOWLEDGE ENCRYPTED TRANSFER</span>
+      <span data-i18n="footerLeft">TilePress · Independent, privacy-first sharing</span>
       <div class="footer-links">
-        <span>AES-GCM</span>
-        <span>WebRTC DTLS</span>
-        <a href="/about#cli-mcp" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">CLI &amp; MCP</a>
-        <a href="/about#pricing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pricing</a>
-        <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">GitHub</a>
-        <a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">About</a>
-        <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy</a>
-        <a href="/terms" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms</a>
+        <a href="/about">About</a>
+        <a href="/about#pricing">Pricing</a>
+        <a href="/about#cli-mcp">CLI &amp; MCP</a>
+        <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </div>
     </footer>
   </div>
@@ -1365,104 +1348,213 @@ function applyLanguage(code) {
 }
 
   /* --- i18n-friendly.js --- */
-// Friendly, plain-language copy (v1.3). Loaded after i18n-extra.js; overrides earlier strings.
+// Warm, approachable, human-friendly copy (v2.0). Loaded after i18n-extra.js.
 Object.assign(I18N.en, {
+  pageTitle: 'TilePress — Share straight from your device, without a trace',
+  brandTag: 'Private sharing, made warm & simple',
   tabDrop: 'Send', tabOpen: 'Receive',
-  heroSub: 'Send a note or any file. Only the person with your link can open it \u2014 then it disappears.',
-  msgPh: 'Type a note, paste a secret\u2026',
-  attach: 'Drop a file here, or click to choose',
-  attachHint: 'Up to 15 MB here \u00b7 bigger files are sent live automatically',
-  createBtn: 'Create link \u2192',
-  moreOpts: 'More options',
-  directLabel: 'Send directly instead \u2014 nothing is uploaded (keep this tab open)',
+  heroTitle: 'Share straight from your device, without leaving a trace.',
+  heroSub: 'Send photos, PDFs, big files, or a secret note without creating an account. Only the person with your link can open it — then it disappears for good.',
+  perk1: 'No file size limit', perk2: 'Vanishes after reading', perk3: 'End-to-end encrypted', perk4: 'No sign-up, zero ads',
+  attach: 'Click to choose or drop files here',
+  attachHint: 'Photos, PDFs, videos · any size',
+  msgPh: 'Or write a quick note, password, or message here…',
+  moreOpts: 'Options (1h · deletes after reading)',
+  directLabel: 'Stream live without uploading (keep tab open)',
+  createBtn: 'Create share link →',
+  localNote: 'Encrypted on your device before sending',
+  outReadyTitle: 'Your link is ready!',
+  receiveTitle: 'Got a link or 6-letter code?',
+  receiveSub: 'Paste it below to open your note or start receiving a file.',
   openLabel: 'PASTE YOUR LINK OR CODE',
-  openPh: 'Link, 6-letter code, or offline ~\u2026 code',
-  openBtn: 'Open',
+  openPh: 'e.g. K8X2M1 or https://tilepress.app/#…',
+  openBtn: 'Open now →',
+  chooseFile: 'Or open a .txt code file',
+  t1Title: 'Key stays only in your link',
+  t1Desc: 'Locked in your browser before anything is sent. Not even our server can read what you share.',
+  t2Title: 'Gone right after reading',
+  t2Desc: 'One-time shares live briefly in memory and vanish the moment your friend opens them.',
+  t3Title: 'Phone ↔ PC in a snap',
+  t3Desc: 'Scan the QR code or type a short 6-letter code — no logging in on someone else’s computer.',
+  diagTitle: 'How TilePress keeps your data yours',
+  diagCloudTitle: 'Chats & cloud drives',
+  diagYou: 'You', diagPeer: 'Your friend',
+  footerLeft: 'TilePress · Independent, privacy-first sharing',
   moreInfo: 'Why TilePress? How does it work?'
 });
+
 Object.assign(I18N.tr, {
-  tabDrop: 'G\u00f6nder', tabOpen: 'Al',
-  heroSub: 'Bir not ya da dosya g\u00f6nder. Sadece linke sahip ki\u015fi a\u00e7abilir, sonra kendili\u011finden silinir.',
-  msgPh: 'Bir not yaz ya da gizli bilgiyi yap\u0131\u015ft\u0131r\u2026',
-  attach: 'Dosyay\u0131 buraya b\u0131rak ya da t\u0131kla, se\u00e7',
-  attachHint: '15 MB\u2019a kadar burada \u00b7 b\u00fcy\u00fck dosyalar otomatik canl\u0131 g\u00f6nderilir',
-  createBtn: 'Link olu\u015ftur \u2192',
-  moreOpts: 'Daha fazla se\u00e7enek',
-  directLabel: 'Bunun yerine do\u011frudan g\u00f6nder \u2014 hi\u00e7bir \u015fey y\u00fcklenmez (sekme a\u00e7\u0131k kals\u0131n)',
-  openLabel: 'L\u0130NK\u0130 VEYA KODU YAPI\u015eTIR',
-  openPh: 'Link, 6 haneli kod veya \u00e7evrimd\u0131\u015f\u0131 ~\u2026 kodu',
-  openBtn: 'A\u00e7',
-  moreInfo: 'Neden TilePress? Nas\u0131l \u00e7al\u0131\u015f\u0131r?'
+  pageTitle: 'TilePress — Cihazından iz bırakmadan, kolayca paylaş',
+  brandTag: 'Paylaşmanın en sıcak ve iz bırakmayan yolu',
+  tabDrop: 'Gönder', tabOpen: 'Al',
+  heroTitle: 'Cihazından istediğin yere, iz bırakmadan paylaş.',
+  heroSub: 'Fotoğraf, PDF, büyük dosya ya da özel bir not… Hesap açmadan gönder; sadece linki attığın kişi açabilsin, sonra kendiliğinden yok olsun.',
+  perk1: 'Boyut sınırı yok', perk2: 'Okununca yok olur', perk3: 'Uçtan uca şifreli', perk4: 'Üyelik ve reklam yok',
+  attach: 'Dosyayı buraya bırak ya da tıkla, seç',
+  attachHint: 'Fotoğraf, PDF, video · istediğin boyutta',
+  msgPh: 'İstersen kısa bir not veya şifre de yazabilirsin…',
+  moreOpts: 'Ayarlar (1 saat · okununca silinir)',
+  directLabel: 'Hiç yüklemeden doğrudan canlı aktar (sekme açık kalsın)',
+  createBtn: 'Paylaşım linki oluştur →',
+  localNote: 'Gönderilmeden önce cihazında şifrelenir',
+  outReadyTitle: 'Linkin hazır!',
+  receiveTitle: 'Sana bir link veya 6 haneli kod mu geldi?',
+  receiveSub: 'Notu açmak veya dosyayı almaya başlamak için aşağıya yapıştır.',
+  openLabel: 'LİNKİ VEYA KODU YAPIŞTIR',
+  openPh: 'örn. K8X2M1 veya https://tilepress.app/#…',
+  openBtn: 'Şimdi aç →',
+  chooseFile: 'veya .txt kod dosyası seç',
+  t1Title: 'Anahtar sadece senin linkinde',
+  t1Desc: 'Her şey gönderilmeden önce tarayıcında kilitlenir; sunucu bile ne paylaştığını göremez.',
+  t2Title: 'Okunduğu an silinir',
+  t2Desc: 'Tek kullanımlık paylaşımlar diske yazılmaz; karşı taraf açtığı anda kendiliğinden silinir.',
+  t3Title: 'QR ile saniyede telefona',
+  t3Desc: 'Başka bilgisayarda hesap açmana gerek yok — QR okut ya da 6 haneli kodu yaz, anında gelsin.',
+  diagTitle: 'Verin neden sadece sende kalır?',
+  diagCloudTitle: 'Sohbet & bulut uygulamaları',
+  diagYou: 'Sen', diagPeer: 'Arkadaşın',
+  footerLeft: 'TilePress · Gizliliğe saygılı, bağımsız paylaşım aracı',
+  moreInfo: 'Neden TilePress? Nasıl çalışır?'
 });
+
 Object.assign(I18N.de, {
+  pageTitle: 'TilePress — Direkt von deinem Gerät teilen, ohne Spuren',
+  brandTag: 'Privat teilen – warm & einfach',
   tabDrop: 'Senden', tabOpen: 'Empfangen',
-  heroSub: 'Sende eine Notiz oder Datei. Nur wer deinen Link hat, kann sie \u00f6ffnen \u2013 danach ist sie weg.',
-  msgPh: 'Notiz schreiben oder Geheimes einf\u00fcgen\u2026',
+  heroTitle: 'Teile direkt von deinem Gerät, ganz ohne Spuren.',
+  heroSub: 'Sende Fotos, PDFs, große Dateien oder eine geheime Notiz ohne Konto. Nur wer deinen Link hat, kann sie öffnen – danach verschwindet sie.',
+  perk1: 'Kein Größenlimit', perk2: 'Verschwindet nach Lesen', perk3: 'Ende-zu-Ende verschlüsselt', perk4: 'Kein Konto, keine Werbung',
   attach: 'Datei hierher ziehen oder klicken',
-  attachHint: 'Bis 15 MB hier \u00b7 gr\u00f6\u00dfere Dateien werden automatisch live gesendet',
-  createBtn: 'Link erstellen \u2192',
-  moreOpts: 'Weitere Optionen',
-  directLabel: 'Stattdessen direkt senden \u2013 nichts wird hochgeladen (Tab offen lassen)',
-  openLabel: 'LINK ODER CODE EINF\u00dcGEN',
-  openPh: 'Link, 6-stelliger Code oder Offline-Code ~\u2026',
-  openBtn: '\u00d6ffnen',
-  moreInfo: 'Warum TilePress? Wie funktioniert es?'
+  attachHint: 'Fotos, PDFs, Videos · jede Größe',
+  msgPh: 'Oder schreibe hier eine kurze Notiz oder ein Passwort…',
+  moreOpts: 'Optionen (1 Std. · nach Lesen löschen)',
+  directLabel: 'Direkt live übertragen ohne Upload (Tab offen lassen)',
+  createBtn: 'Teilen-Link erstellen →',
+  localNote: 'Vor dem Senden auf deinem Gerät verschlüsselt',
+  outReadyTitle: 'Dein Link ist bereit!',
+  receiveTitle: 'Link oder 6-stelligen Code erhalten?',
+  receiveSub: 'Unten einfügen, um die Notiz zu öffnen oder die Datei zu empfangen.',
+  openLabel: 'LINK ODER CODE EINFÜGEN',
+  openPh: 'z.B. K8X2M1 oder https://tilepress.app/#…',
+  openBtn: 'Jetzt öffnen →',
+  chooseFile: 'Oder .txt-Codedatei öffnen',
+  t1Title: 'Schlüssel bleibt nur im Link', t1Desc: 'Wird im Browser verschlüsselt – nicht einmal unser Server kann mitlesen.',
+  t2Title: 'Sofort nach dem Lesen weg', t2Desc: 'Einmal-Links liegen nur kurz im Speicher und verschwinden beim Öffnen.',
+  t3Title: 'Handy ↔ PC in Sekunden', t3Desc: 'QR-Code scannen oder 6 Zeichen tippen – ganz ohne Login.',
+  diagTitle: 'So bleiben deine Daten bei dir', diagCloudTitle: 'Chats & Cloud-Speicher', diagYou: 'Du', diagPeer: 'Empfänger',
+  footerLeft: 'TilePress · Unabhängig & datenschutzfreundlich', moreInfo: 'Warum TilePress? Wie funktioniert es?'
 });
+
 Object.assign(I18N.es, {
+  pageTitle: 'TilePress — Comparte desde tu dispositivo, sin dejar rastro',
+  brandTag: 'Compartir en privado, fácil y cercano',
   tabDrop: 'Enviar', tabOpen: 'Recibir',
-  heroSub: 'Env\u00eda una nota o cualquier archivo. Solo quien tenga tu enlace podr\u00e1 abrirlo; despu\u00e9s desaparece.',
-  msgPh: 'Escribe una nota o pega un secreto\u2026',
-  attach: 'Suelta un archivo aqu\u00ed o haz clic',
-  attachHint: 'Hasta 15 MB aqu\u00ed \u00b7 los archivos grandes se env\u00edan en vivo autom\u00e1ticamente',
-  createBtn: 'Crear enlace \u2192',
-  moreOpts: 'M\u00e1s opciones',
-  directLabel: 'Enviar directo \u2014 no se sube nada (mant\u00e9n la pesta\u00f1a abierta)',
-  openLabel: 'PEGA EL ENLACE O C\u00d3DIGO',
-  openPh: 'Enlace, c\u00f3digo de 6 caracteres o c\u00f3digo offline ~\u2026',
-  openBtn: 'Abrir',
-  moreInfo: '\u00bfPor qu\u00e9 TilePress? \u00bfC\u00f3mo funciona?'
+  heroTitle: 'Comparte directo desde tu dispositivo, sin dejar rastro.',
+  heroSub: 'Envía fotos, PDFs, archivos grandes o una nota privada sin crear cuenta. Solo quien tenga tu enlace podrá abrirlo; después desaparece.',
+  perk1: 'Sin límite de tamaño', perk2: 'Se borra al leerlo', perk3: 'Cifrado de extremo a extremo', perk4: 'Sin cuenta ni anuncios',
+  attach: 'Suelta archivos aquí o haz clic',
+  attachHint: 'Fotos, PDFs, videos · cualquier tamaño',
+  msgPh: 'O escribe aquí una nota rápida o contraseña…',
+  moreOpts: 'Opciones (1 h · borrar al leer)',
+  directLabel: 'Enviar en vivo sin subir nada (mantén la pestaña abierta)',
+  createBtn: 'Crear enlace →',
+  localNote: 'Cifrado en tu dispositivo antes de enviar',
+  outReadyTitle: '¡Tu enlace está listo!',
+  receiveTitle: '¿Tienes un enlace o código de 6 letras?',
+  receiveSub: 'Pégalo abajo para abrir la nota o recibir el archivo.',
+  openLabel: 'PEGA EL ENLACE O CÓDIGO',
+  openPh: 'ej. K8X2M1 o https://tilepress.app/#…',
+  openBtn: 'Abrir ahora →',
+  chooseFile: 'O abrir archivo .txt',
+  t1Title: 'La clave vive solo en tu enlace', t1Desc: 'Se cifra en tu navegador; ni siquiera el servidor puede leerlo.',
+  t2Title: 'Desaparece al abrirse', t2Desc: 'Las notas únicas viven en memoria y se borran tras la primera lectura.',
+  t3Title: 'Móvil ↔ PC al instante', t3Desc: 'Escanea el QR o escribe el código de 6 letras sin iniciar sesión.',
+  diagTitle: 'Cómo mantenemos tus datos en tus manos', diagCloudTitle: 'Chats y nubes', diagYou: 'Tú', diagPeer: 'Tu amigo',
+  footerLeft: 'TilePress · Compartir privado e independiente', moreInfo: '¿Por qué TilePress? ¿Cómo funciona?'
 });
+
 Object.assign(I18N.fr, {
+  pageTitle: 'TilePress — Partagez depuis votre appareil, sans laisser de trace',
+  brandTag: 'Le partage privé, simple et chaleureux',
   tabDrop: 'Envoyer', tabOpen: 'Recevoir',
-  heroSub: 'Envoyez une note ou un fichier. Seule la personne avec votre lien peut l\u2019ouvrir, puis il dispara\u00eet.',
-  msgPh: '\u00c9crivez une note ou collez un secret\u2026',
-  attach: 'D\u00e9posez un fichier ici ou cliquez',
-  attachHint: 'Jusqu\u2019\u00e0 15 Mo ici \u00b7 les gros fichiers partent en direct automatiquement',
-  createBtn: 'Cr\u00e9er le lien \u2192',
-  moreOpts: 'Plus d\u2019options',
-  directLabel: 'Envoyer en direct \u2014 rien n\u2019est mis en ligne (gardez l\u2019onglet ouvert)',
+  heroTitle: 'Partagez directement depuis votre appareil, sans laisser de trace.',
+  heroSub: 'Envoyez photos, PDF, gros fichiers ou note secrète sans créer de compte. Seule la personne avec votre lien peut l’ouvrir — puis tout disparaît.',
+  perk1: 'Aucune limite de taille', perk2: 'Effacé après lecture', perk3: 'Chiffré de bout en bout', perk4: 'Sans compte, zéro pub',
+  attach: 'Déposez vos fichiers ici ou cliquez',
+  attachHint: 'Photos, PDF, vidéos · toute taille',
+  msgPh: 'Ou écrivez une petite note ou un mot de passe ici…',
+  moreOpts: 'Options (1 h · effacé après lecture)',
+  directLabel: 'Envoi direct sans mise en ligne (garder l’onglet ouvert)',
+  createBtn: 'Créer le lien →',
+  localNote: 'Chiffré sur votre appareil avant l’envoi',
+  outReadyTitle: 'Votre lien est prêt !',
+  receiveTitle: 'Vous avez un lien ou un code à 6 caractères ?',
+  receiveSub: 'Collez-le ci-dessous pour ouvrir la note ou recevoir le fichier.',
   openLabel: 'COLLEZ LE LIEN OU LE CODE',
-  openPh: 'Lien, code \u00e0 6 caract\u00e8res ou code hors ligne ~\u2026',
-  openBtn: 'Ouvrir',
-  moreInfo: 'Pourquoi TilePress ? Comment \u00e7a marche ?'
+  openPh: 'ex. K8X2M1 ou https://tilepress.app/#…',
+  openBtn: 'Ouvrir →',
+  chooseFile: 'Ou ouvrir un fichier .txt',
+  t1Title: 'La clé reste dans votre lien', t1Desc: 'Verrouillé dans votre navigateur avant l’envoi ; le serveur ne voit rien.',
+  t2Title: 'Disparaît dès la lecture', t2Desc: 'Les partages uniques s’effacent dès que votre ami les ouvre.',
+  t3Title: 'Mobile ↔ PC en un clin d’œil', t3Desc: 'Scannez le QR ou tapez le code court, sans vous connecter.',
+  diagTitle: 'Vos fichiers restent entre vos mains', diagCloudTitle: 'Chats & clouds', diagYou: 'Vous', diagPeer: 'Votre ami',
+  footerLeft: 'TilePress · Partage privé et indépendant', moreInfo: 'Pourquoi TilePress ? Comment ça marche ?'
 });
+
 Object.assign(I18N.pt, {
+  pageTitle: 'TilePress — Compartilhe do seu dispositivo, sem deixar rastros',
+  brandTag: 'Compartilhamento privado, simples e acolhedor',
   tabDrop: 'Enviar', tabOpen: 'Receber',
-  heroSub: 'Envie uma nota ou qualquer arquivo. S\u00f3 quem tem o seu link consegue abrir \u2014 depois some.',
-  msgPh: 'Escreva uma nota ou cole um segredo\u2026',
-  attach: 'Solte um arquivo aqui ou clique',
-  attachHint: 'At\u00e9 15 MB aqui \u00b7 arquivos maiores seguem ao vivo automaticamente',
-  createBtn: 'Criar link \u2192',
-  moreOpts: 'Mais op\u00e7\u00f5es',
-  directLabel: 'Enviar direto \u2014 nada \u00e9 enviado ao servidor (mantenha a aba aberta)',
-  openLabel: 'COLE O LINK OU C\u00d3DIGO',
-  openPh: 'Link, c\u00f3digo de 6 caracteres ou c\u00f3digo offline ~\u2026',
-  openBtn: 'Abrir',
-  moreInfo: 'Por que TilePress? Como funciona?'
+  heroTitle: 'Compartilhe direto do seu dispositivo, sem deixar rastros.',
+  heroSub: 'Envie fotos, PDFs, arquivos grandes ou uma nota privada sem criar conta. Só quem tem o seu link pode abrir — e depois desaparece.',
+  perk1: 'Sem limite de tamanho', perk2: 'Some após a leitura', perk3: 'Criptografia ponta a ponta', perk4: 'Sem conta, zero anúncios',
+  attach: 'Solte arquivos aqui ou clique para escolher',
+  attachHint: 'Fotos, PDFs, vídeos · qualquer tamanho',
+  msgPh: 'Ou escreva aqui uma nota rápida ou senha…',
+  moreOpts: 'Opções (1 h · apaga após ler)',
+  directLabel: 'Transmitir ao vivo sem enviar ao servidor (manter aba aberta)',
+  createBtn: 'Criar link →',
+  localNote: 'Criptografado no seu dispositivo antes de enviar',
+  outReadyTitle: 'Seu link está pronto!',
+  receiveTitle: 'Recebeu um link ou código de 6 letras?',
+  receiveSub: 'Cole abaixo para abrir a nota ou receber o arquivo.',
+  openLabel: 'COLE O LINK OU CÓDIGO',
+  openPh: 'ex. K8X2M1 ou https://tilepress.app/#…',
+  openBtn: 'Abrir agora →',
+  chooseFile: 'Ou abrir arquivo .txt',
+  t1Title: 'A chave fica só no seu link', t1Desc: 'Trancado no navegador antes de sair; nem o servidor lê o conteúdo.',
+  t2Title: 'Apagado assim que é lido', t2Desc: 'Links únicos somem da memória no instante em que são abertos.',
+  t3Title: 'Celular ↔ PC num instante', t3Desc: 'Escaneie o QR ou digite o código curto sem fazer login.',
+  diagTitle: 'Como seus dados continuam só seus', diagCloudTitle: 'Chats e nuvens', diagYou: 'Você', diagPeer: 'Seu amigo',
+  footerLeft: 'TilePress · Compartilhamento privado e independente', moreInfo: 'Por que TilePress? Como funciona?'
 });
+
 Object.assign(I18N.ru, {
-  tabDrop: '\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c', tabOpen: '\u041f\u043e\u043b\u0443\u0447\u0438\u0442\u044c',
-  heroSub: '\u041e\u0442\u043f\u0440\u0430\u0432\u044c\u0442\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0443 \u0438\u043b\u0438 \u043b\u044e\u0431\u043e\u0439 \u0444\u0430\u0439\u043b. \u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0435\u0433\u043e \u0441\u043c\u043e\u0436\u0435\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0442\u043e\u0442, \u0443 \u043a\u043e\u0433\u043e \u0435\u0441\u0442\u044c \u0432\u0430\u0448\u0430 \u0441\u0441\u044b\u043b\u043a\u0430, \u2014 \u043f\u043e\u0442\u043e\u043c \u043e\u043d \u0438\u0441\u0447\u0435\u0437\u043d\u0435\u0442.',
-  msgPh: '\u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0443 \u0438\u043b\u0438 \u0432\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u0441\u0435\u043a\u0440\u0435\u0442\u2026',
-  attach: '\u041f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0444\u0430\u0439\u043b \u0441\u044e\u0434\u0430 \u0438\u043b\u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435',
-  attachHint: '\u0414\u043e 15 \u041c\u0411 \u0437\u0434\u0435\u0441\u044c \u00b7 \u0431\u043e\u043b\u044c\u0448\u0438\u0435 \u0444\u0430\u0439\u043b\u044b \u0443\u0439\u0434\u0443\u0442 \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438',
-  createBtn: '\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u2192',
-  moreOpts: '\u0415\u0449\u0451 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438',
-  directLabel: '\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u2014 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044f (\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u0432\u043a\u043b\u0430\u0434\u043a\u0443 \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u0439)',
-  openLabel: '\u0412\u0421\u0422\u0410\u0412\u042c\u0422\u0415 \u0421\u0421\u042b\u041b\u041a\u0423 \u0418\u041b\u0418 \u041a\u041e\u0414',
-  openPh: '\u0421\u0441\u044b\u043b\u043a\u0430, 6-\u0437\u043d\u0430\u0447\u043d\u044b\u0439 \u043a\u043e\u0434 \u0438\u043b\u0438 \u043e\u0444\u043b\u0430\u0439\u043d-\u043a\u043e\u0434 ~\u2026',
-  openBtn: '\u041e\u0442\u043a\u0440\u044b\u0442\u044c',
-  moreInfo: '\u0417\u0430\u0447\u0435\u043c TilePress? \u041a\u0430\u043a \u044d\u0442\u043e \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442?'
+  pageTitle: 'TilePress — Делитесь со своего устройства без следов',
+  brandTag: 'Тёплый и простой приватный обмен',
+  tabDrop: 'Отправить', tabOpen: 'Получить',
+  heroTitle: 'Делитесь напрямую со своего устройства — без следов.',
+  heroSub: 'Отправляйте фото, PDF, большие файлы или личные заметки без регистрации. Открыть сможет только получатель ссылки, после чего всё исчезнет.',
+  perk1: 'Без лимита размера', perk2: 'Исчезает после чтения', perk3: 'Сквозное шифрование', perk4: 'Без аккаунтов и рекламы',
+  attach: 'Перетащите файлы сюда или нажмите',
+  attachHint: 'Фото, PDF, видео · любой размер',
+  msgPh: 'Или напишите здесь короткую заметку или пароль…',
+  moreOpts: 'Настройки (1 ч · удалить после чтения)',
+  directLabel: 'Прямая передача без загрузки на сервер (держите вкладку открытой)',
+  createBtn: 'Создать ссылку →',
+  localNote: 'Шифруется на вашем устройстве до отправки',
+  outReadyTitle: 'Ваша ссылка готова!',
+  receiveTitle: 'Получили ссылку или 6-значный код?',
+  receiveSub: 'Вставьте ниже, чтобы открыть заметку или принять файл.',
+  openLabel: 'ВСТАВЬТЕ ССЫЛКУ ИЛИ КОД',
+  openPh: 'напр. K8X2M1 или https://tilepress.app/#…',
+  openBtn: 'Открыть →',
+  chooseFile: 'Или выбрать .txt файл с кодом',
+  t1Title: 'Ключ только в вашей ссылке', t1Desc: 'Шифруется в браузере — даже сервер не видит содержимое.',
+  t2Title: 'Удаляется сразу после чтения', t2Desc: 'Одноразовые ссылки живут только в памяти и исчезают при открытии.',
+  t3Title: 'Телефон ↔ ПК за секунду', t3Desc: 'Отсканируйте QR или введите короткий код без входа в аккаунт.',
+  diagTitle: 'Как ваши данные остаются только вашими', diagCloudTitle: 'Чаты и облака', diagYou: 'Вы', diagPeer: 'Ваш друг',
+  footerLeft: 'TilePress · Независимый приватный обмен', moreInfo: 'Зачем TilePress? Как это работает?'
 });
 
   /* --- crypto.js --- */
@@ -2431,7 +2523,6 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
 const HAS_API = location.protocol === 'http:' || location.protocol === 'https:';
 const API_PREFIX = location.pathname.startsWith('/p/') ? '/p/api' : '/api';
 const API_BASE = `${API_PREFIX}/notes`;
-const TTL_STEPS = ['5', '15', '30', '60', '180', '1440'];
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -2444,9 +2535,6 @@ const el = {
   paneP2p: $('pane-p2p'),
   p2pDropZone: $('p2pDropZone'),
   p2pFileInput: $('p2pFileInput'),
-  p2pJoinRow: $('p2pJoinRow'),
-  p2pCodeInput: $('p2pCodeInput'),
-  p2pJoinBtn: $('p2pJoinBtn'),
   p2pCodeBanner: $('p2pCodeBanner'),
   p2pCodeText: $('p2pCodeText'),
   p2pPanel: $('p2pPanel'),
@@ -2468,19 +2556,13 @@ const el = {
   p2pRecvList: $('p2pRecvList'),
   p2pStopBtn: $('p2pStopBtn'),
   mainCard: $('mainCard'),
-  clearBtn: $('clearBtn'),
   langSelect: $('langSelect'),
-  ttlStamp: $('ttlStamp'),
-  stampRingText: $('stampRingText'),
-  ttlStampNum: $('ttlStampNum'),
-  ttlStampUnit: $('ttlStampUnit'),
   codeInput: $('codeInput'),
   keyBox: $('keyBox'),
   readKey: $('readKey'),
   readStatus: $('readStatus'),
   fileBtn: $('fileBtn'),
   fileInput: $('fileInput'),
-  demoBtn: $('demoBtn'),
   openBtn: $('openBtn'),
   writeInput: $('writeInput'),
   addImgBtn: $('addImgBtn'),
@@ -2606,14 +2688,13 @@ async function copyText(str) {
 
 function switchTab(name) {
   state.activeTab = name;
-  el.tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+  const navTab = name === 'p2p' ? 'write' : name;
+  el.tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === navTab));
   el.readerView.classList.remove('show');
   el.paneWrite.classList.toggle('active', name === 'write');
   el.paneP2p.classList.toggle('active', name === 'p2p');
   el.paneRead.classList.toggle('active', name === 'read');
-  el.hero.style.display = name === 'write' ? 'flex' : 'none';
-  el.ttlStamp?.classList.toggle('hidden', name !== 'write');
-  document.querySelector('.app')?.classList.toggle('compact-mode', name !== 'write');
+  document.querySelector('.hero-stage-grid')?.classList.remove('reading-mode');
 }
 
 function toggleQrBox(boxEl, url) {
@@ -2791,12 +2872,11 @@ function showReader(result, badgeText) {
     foot.append(name, dl); item.appendChild(foot); el.readerGallery.appendChild(item);
   });
 
-  el.hero.style.display = 'none';
+  document.querySelector('.hero-stage-grid')?.classList.add('reading-mode');
   el.paneRead.classList.remove('active');
   el.paneWrite.classList.remove('active');
   el.paneP2p.classList.remove('active');
   el.readerView.classList.add('show');
-  el.ttlStamp?.classList.add('hidden');
 }
 
 function closeReader() {
@@ -2807,37 +2887,7 @@ function closeReader() {
   switchTab(state.activeTab);
 }
 
-function syncStamp(animate = false) {
-  if (!el.ttlSelect || !el.ttlStampNum) return;
-  const lang = el.langSelect ? el.langSelect.value : currentLang;
-  const info = getStampData(lang, el.ttlSelect.value);
-  if (el.stampRingText) el.stampRingText.textContent = info.ring;
-  el.ttlStampNum.textContent = info.num;
-  if (el.ttlStampUnit) el.ttlStampUnit.textContent = info.unit;
-  if (el.ttlStamp) {
-    el.ttlStamp.title = info.hint;
-    el.ttlStamp.setAttribute('aria-label', info.hint);
-    if (animate) {
-      el.ttlStamp.classList.remove('pop');
-      void el.ttlStamp.offsetWidth;
-      el.ttlStamp.classList.add('pop');
-    }
-  }
-}
-
   /* --- app.js --- */
-const DEMO_TEXT = [
-  '# Welcome to TilePress',
-  '',
-  'Every link is encrypted **inside your browser** using AES-GCM before it ever leaves your device.',
-  '',
-  '> The decryption key lives after the `#` symbol — browsers never send URL fragments to servers.',
-  '',
-  '- **Burn after read** keeps messages strictly in RAM and deletes them on first open.',
-  '- Attach screenshots, photos, or short clips up to **15 MB** total, or switch to **Live P2P** for unlimited files.',
-  '- Press `Esc` anytime to close this view instantly.'
-].join('\n');
-
 const p2p = createP2PController({ el, hasApi: HAS_API, toast, copyText, switchTab });
 
 function syncModeUi() {
@@ -2971,10 +3021,6 @@ el.openBtn.addEventListener('click', attemptOpen);
 el.readKey.addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptOpen(); });
 el.addImgBtn.addEventListener('click', () => el.imgInput.click());
 el.imgInput.addEventListener('change', async (e) => { await addMediaFiles(e.target.files); el.imgInput.value = ''; });
-$('msgMonoBtn')?.addEventListener('click', (e) => {
-  const active = el.writeInput.classList.toggle('is-mono');
-  e.currentTarget.classList.toggle('active', active);
-});
 
 el.writeInput.addEventListener('input', () => {
   const v = el.writeInput.value.trim();
@@ -3121,26 +3167,16 @@ async function readFileObj(file) {
   } catch { setStatus(el.readStatus, tr('errReadFile')); }
 }
 el.fileInput.addEventListener('change', async (e) => { await readFileObj(e.target.files[0]); el.fileInput.value = ''; });
-el.demoBtn?.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
 el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerBody.classList.toggle('serif') ? 'Aa Sans' : 'Aa Serif'; });
 el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.closeReaderBtn.addEventListener('click', closeReader);
 el.sendNewBtn.addEventListener('click', () => resetAll(true));
 el.newDropBtn?.addEventListener('click', () => resetAll(true));
-el.clearBtn?.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
 el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
 el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });
 el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });
 el.p2pCopyBtn.addEventListener('click', async () => { const l = p2p.getLink(); if (l) toast((await copyText(l)) ? tr('toastCopied') : tr('toastCopyErr')); });
-el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); toast(tr('p2pStoppedToast')); });
-function joinP2PByCode() {
-  const clean = (el.p2pCodeInput?.value || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
-  if (clean.length < 5 || clean.length > 10) { el.p2pCodeInput?.focus(); return; }
-  if (el.p2pCodeInput) el.p2pCodeInput.value = '';
-  p2p.startReceiver(clean);
-}
-el.p2pJoinBtn?.addEventListener('click', joinP2PByCode);
-el.p2pCodeInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') joinP2PByCode(); });
+el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); switchTab('write'); toast(tr('p2pStoppedToast')); });
 
 document.querySelectorAll('.eye').forEach((b) => {
   b.addEventListener('click', () => { const inp = $(b.dataset.toggle); if (inp) inp.type = inp.type === 'password' ? 'text' : 'password'; });
@@ -3174,12 +3210,6 @@ window.addEventListener('drop', async (e) => {
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReader(); });
 
-el.ttlStamp?.addEventListener('click', () => {
-  const idx = TTL_STEPS.indexOf(String(el.ttlSelect.value));
-  el.ttlSelect.value = TTL_STEPS[(idx + 1) % TTL_STEPS.length];
-  syncStamp(true);
-});
-
 if (el.langSelect) {
   const initialLang = applyLanguage(detectLanguage());
   el.langSelect.value = initialLang;
@@ -3187,13 +3217,10 @@ if (el.langSelect) {
     applyLanguage(el.langSelect.value);
     syncModeUi();
     renderThumbs();
-    syncStamp(true);
   });
 }
 syncModeUi();
 renderThumbs();
-el.ttlSelect.addEventListener('change', () => syncStamp(true));
-syncStamp(false);
 
 (async () => {
   const h = location.hash;

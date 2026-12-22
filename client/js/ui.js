@@ -1,7 +1,6 @@
 const HAS_API = location.protocol === 'http:' || location.protocol === 'https:';
 const API_PREFIX = location.pathname.startsWith('/p/') ? '/p/api' : '/api';
 const API_BASE = `${API_PREFIX}/notes`;
-const TTL_STEPS = ['5', '15', '30', '60', '180', '1440'];
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -14,9 +13,6 @@ const el = {
   paneP2p: $('pane-p2p'),
   p2pDropZone: $('p2pDropZone'),
   p2pFileInput: $('p2pFileInput'),
-  p2pJoinRow: $('p2pJoinRow'),
-  p2pCodeInput: $('p2pCodeInput'),
-  p2pJoinBtn: $('p2pJoinBtn'),
   p2pCodeBanner: $('p2pCodeBanner'),
   p2pCodeText: $('p2pCodeText'),
   p2pPanel: $('p2pPanel'),
@@ -38,19 +34,13 @@ const el = {
   p2pRecvList: $('p2pRecvList'),
   p2pStopBtn: $('p2pStopBtn'),
   mainCard: $('mainCard'),
-  clearBtn: $('clearBtn'),
   langSelect: $('langSelect'),
-  ttlStamp: $('ttlStamp'),
-  stampRingText: $('stampRingText'),
-  ttlStampNum: $('ttlStampNum'),
-  ttlStampUnit: $('ttlStampUnit'),
   codeInput: $('codeInput'),
   keyBox: $('keyBox'),
   readKey: $('readKey'),
   readStatus: $('readStatus'),
   fileBtn: $('fileBtn'),
   fileInput: $('fileInput'),
-  demoBtn: $('demoBtn'),
   openBtn: $('openBtn'),
   writeInput: $('writeInput'),
   addImgBtn: $('addImgBtn'),
@@ -176,14 +166,13 @@ async function copyText(str) {
 
 function switchTab(name) {
   state.activeTab = name;
-  el.tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+  const navTab = name === 'p2p' ? 'write' : name;
+  el.tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === navTab));
   el.readerView.classList.remove('show');
   el.paneWrite.classList.toggle('active', name === 'write');
   el.paneP2p.classList.toggle('active', name === 'p2p');
   el.paneRead.classList.toggle('active', name === 'read');
-  el.hero.style.display = name === 'write' ? 'flex' : 'none';
-  el.ttlStamp?.classList.toggle('hidden', name !== 'write');
-  document.querySelector('.app')?.classList.toggle('compact-mode', name !== 'write');
+  document.querySelector('.hero-stage-grid')?.classList.remove('reading-mode');
 }
 
 function toggleQrBox(boxEl, url) {
@@ -361,12 +350,11 @@ function showReader(result, badgeText) {
     foot.append(name, dl); item.appendChild(foot); el.readerGallery.appendChild(item);
   });
 
-  el.hero.style.display = 'none';
+  document.querySelector('.hero-stage-grid')?.classList.add('reading-mode');
   el.paneRead.classList.remove('active');
   el.paneWrite.classList.remove('active');
   el.paneP2p.classList.remove('active');
   el.readerView.classList.add('show');
-  el.ttlStamp?.classList.add('hidden');
 }
 
 function closeReader() {
@@ -375,22 +363,4 @@ function closeReader() {
   el.readerGallery.innerHTML = '';
   el.readerView.classList.remove('show');
   switchTab(state.activeTab);
-}
-
-function syncStamp(animate = false) {
-  if (!el.ttlSelect || !el.ttlStampNum) return;
-  const lang = el.langSelect ? el.langSelect.value : currentLang;
-  const info = getStampData(lang, el.ttlSelect.value);
-  if (el.stampRingText) el.stampRingText.textContent = info.ring;
-  el.ttlStampNum.textContent = info.num;
-  if (el.ttlStampUnit) el.ttlStampUnit.textContent = info.unit;
-  if (el.ttlStamp) {
-    el.ttlStamp.title = info.hint;
-    el.ttlStamp.setAttribute('aria-label', info.hint);
-    if (animate) {
-      el.ttlStamp.classList.remove('pop');
-      void el.ttlStamp.offsetWidth;
-      el.ttlStamp.classList.add('pop');
-    }
-  }
 }

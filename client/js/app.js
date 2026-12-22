@@ -1,15 +1,3 @@
-const DEMO_TEXT = [
-  '# Welcome to TilePress',
-  '',
-  'Every link is encrypted **inside your browser** using AES-GCM before it ever leaves your device.',
-  '',
-  '> The decryption key lives after the `#` symbol — browsers never send URL fragments to servers.',
-  '',
-  '- **Burn after read** keeps messages strictly in RAM and deletes them on first open.',
-  '- Attach screenshots, photos, or short clips up to **15 MB** total, or switch to **Live P2P** for unlimited files.',
-  '- Press `Esc` anytime to close this view instantly.'
-].join('\n');
-
 const p2p = createP2PController({ el, hasApi: HAS_API, toast, copyText, switchTab });
 
 function syncModeUi() {
@@ -143,10 +131,6 @@ el.openBtn.addEventListener('click', attemptOpen);
 el.readKey.addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptOpen(); });
 el.addImgBtn.addEventListener('click', () => el.imgInput.click());
 el.imgInput.addEventListener('change', async (e) => { await addMediaFiles(e.target.files); el.imgInput.value = ''; });
-$('msgMonoBtn')?.addEventListener('click', (e) => {
-  const active = el.writeInput.classList.toggle('is-mono');
-  e.currentTarget.classList.toggle('active', active);
-});
 
 el.writeInput.addEventListener('input', () => {
   const v = el.writeInput.value.trim();
@@ -293,26 +277,16 @@ async function readFileObj(file) {
   } catch { setStatus(el.readStatus, tr('errReadFile')); }
 }
 el.fileInput.addEventListener('change', async (e) => { await readFileObj(e.target.files[0]); el.fileInput.value = ''; });
-el.demoBtn?.addEventListener('click', async () => { el.codeInput.value = await encodeNote(DEMO_TEXT, ''); state.loadedRemote = null; syncKeyVisibility(); await attemptOpen(); });
 el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerBody.classList.toggle('serif') ? 'Aa Sans' : 'Aa Serif'; });
 el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.closeReaderBtn.addEventListener('click', closeReader);
 el.sendNewBtn.addEventListener('click', () => resetAll(true));
 el.newDropBtn?.addEventListener('click', () => resetAll(true));
-el.clearBtn?.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
 el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
 el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });
 el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });
 el.p2pCopyBtn.addEventListener('click', async () => { const l = p2p.getLink(); if (l) toast((await copyText(l)) ? tr('toastCopied') : tr('toastCopyErr')); });
-el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); toast(tr('p2pStoppedToast')); });
-function joinP2PByCode() {
-  const clean = (el.p2pCodeInput?.value || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
-  if (clean.length < 5 || clean.length > 10) { el.p2pCodeInput?.focus(); return; }
-  if (el.p2pCodeInput) el.p2pCodeInput.value = '';
-  p2p.startReceiver(clean);
-}
-el.p2pJoinBtn?.addEventListener('click', joinP2PByCode);
-el.p2pCodeInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') joinP2PByCode(); });
+el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); switchTab('write'); toast(tr('p2pStoppedToast')); });
 
 document.querySelectorAll('.eye').forEach((b) => {
   b.addEventListener('click', () => { const inp = $(b.dataset.toggle); if (inp) inp.type = inp.type === 'password' ? 'text' : 'password'; });
@@ -346,12 +320,6 @@ window.addEventListener('drop', async (e) => {
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReader(); });
 
-el.ttlStamp?.addEventListener('click', () => {
-  const idx = TTL_STEPS.indexOf(String(el.ttlSelect.value));
-  el.ttlSelect.value = TTL_STEPS[(idx + 1) % TTL_STEPS.length];
-  syncStamp(true);
-});
-
 if (el.langSelect) {
   const initialLang = applyLanguage(detectLanguage());
   el.langSelect.value = initialLang;
@@ -359,13 +327,10 @@ if (el.langSelect) {
     applyLanguage(el.langSelect.value);
     syncModeUi();
     renderThumbs();
-    syncStamp(true);
   });
 }
 syncModeUi();
 renderThumbs();
-el.ttlSelect.addEventListener('change', () => syncStamp(true));
-syncStamp(false);
 
 (async () => {
   const h = location.hash;

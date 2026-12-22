@@ -88,6 +88,6 @@ draw.text((78, 558), "01 / KEYS STAY IN #HASH", font=mono_sm, fill=INK2)
 draw.text((430, 558), "02 / RAM-ONLY BURN NOTES", font=mono_sm, fill=INK2)
 draw.text((800, 558), "03 / LIVE WEBRTC P2P", font=mono_sm, fill=INK2)
 
-out = r"C:\Users\faruk\.gemini\antigravity\brain\d4b1c39b-b2fd-4a52-8240-4493a60a77c3\scratch\tilepress-server\public\og.png"
+out = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "public", "og.png"))
 img.save(out, "PNG", optimize=True)
 print("Saved", out, os.path.getsize(out), "bytes")

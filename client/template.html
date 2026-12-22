@@ -4,374 +4,389 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self';">
-  <title>TilePress — Send it once. Leave no trace.</title>
-  <meta name="description" content="Zero-knowledge encrypted notes, screenshots, and short clips. Keys live inside your URL fragment and never touch the server.">
+  <title>TilePress — Share straight from your device. Leave no trace.</title>
+  <meta name="description" content="Warm, simple, private file and note sharing. Send files of any size or one-time notes — encrypted in your browser with zero accounts or cookies.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tilepress.app/">
-  <meta property="og:title" content="TilePress — Send it once. Leave no trace.">
-  <meta property="og:description" content="Encrypted notes, media drops up to 15 MB, and unlimited Live P2P transfer. Zero accounts, zero cookies, RAM-only burn-after-read.">
+  <meta property="og:title" content="TilePress — Share privately, without leaving a trace.">
+  <meta property="og:description" content="Encrypted notes, file drops up to 15 MB, and unlimited direct P2P transfer. No accounts, no ads, no cookies.">
   <meta property="og:url" content="https://tilepress.app/">
   <meta property="og:image" content="https://tilepress.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TilePress — Send it once. Leave no trace.">
-  <meta name="twitter:description" content="Zero-knowledge encrypted notes, media, and unlimited WebRTC P2P file transfer.">
+  <meta name="twitter:title" content="TilePress — Share privately, without leaving a trace.">
+  <meta name="twitter:description" content="Zero-knowledge encrypted notes, files, and unlimited WebRTC P2P transfer.">
   <meta name="twitter:image" content="https://tilepress.app/og.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"TilePress","url":"https://tilepress.app/","applicationCategory":"SecurityApplication","operatingSystem":"Web Browser","description":"Zero-knowledge encrypted notes, media drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfer.","author":{"@type":"Person","name":"N. Vermeer"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TilePress","url":"https://tilepress.app/","applicationCategory":"SecurityApplication","operatingSystem":"Web Browser","description":"Friendly zero-knowledge encrypted notes, file drops up to 15 MB, and unlimited WebRTC peer-to-peer file transfer.","author":{"@type":"Person","name":"N. Vermeer"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#c55e3c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="TilePress">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='11' y='11' width='19' height='19' rx='4' fill='%23ffffff'/%3E%3Crect x='34' y='11' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='11' y='34' width='19' height='19' rx='4' fill='%23525252'/%3E%3Crect x='34' y='34' width='19' height='19' rx='4' fill='%23c84b31'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c55e3c'/%3E%3Crect x='10' y='14' width='44' height='36' rx='9' fill='%23fffaf5'/%3E%3Cpath d='M13 18l19 14 19-14' fill='none' stroke='%23c55e3c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='33' r='5.5' fill='%23e07a4f'/%3E%3C/svg%3E">
   <style>
 /*__CSS__*/
   </style>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <header class="nav">
-      <div id="brandBtn" class="brand">
-        <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" style="display:block;flex-shrink:0;">
-          <rect x="1" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="13.25" y="1" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="25.5" y="1" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
-          <rect x="1" y="13.25" width="9.5" height="9.5" rx="2" fill="#d9d7d0"/>
-          <rect x="13.25" y="13.25" width="9.5" height="9.5" rx="2" fill="#c84b31"/>
-          <rect x="25.5" y="13.25" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="1" y="25.5" width="9.5" height="9.5" rx="2" fill="#111111"/>
-          <rect x="13.25" y="25.5" width="9.5" height="9.5" rx="2" fill="#a8a59e"/>
-          <rect x="25.5" y="25.5" width="9.5" height="9.5" rx="2" fill="#e9e7e0" stroke="#c9c6bc" stroke-width="1"/>
-        </svg>
-        <span class="brand-name">TilePress</span>
-      </div>
-      <div class="nav-right">
-        <nav class="tabs" aria-label="Mode">
-          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
-          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open link</button>
-        </nav>
-        <select id="langSelect" class="lang-select" aria-label="Language">
-          <option value="en">EN</option>
-          <option value="de">DE</option>
-          <option value="es">ES</option>
-          <option value="fr">FR</option>
-          <option value="pt">PT</option>
-          <option value="ru">RU</option>
-          <option value="tr">TR</option>
-        </select>
-      </div>
-    </header>
-  </div>
-
-  <main class="app">
-    <section id="hero" class="hero">
-      <div class="hero-copy">
-        <div class="hero-title-row">
-          <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
-        </div>
-        <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
-      </div>
-    </section>
-
-    <section id="mainCard" class="card">
-      <div id="pane-write" class="pane active">
-        <div id="writeForm" class="write-form">
-        <div class="composer-pad">
-                    <textarea id="writeInput" class="msg-area" aria-label="Note" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
-
-          <button type="button" id="addImgBtn" class="drop-cta">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 15v18M15 24h18"/></svg>
-            <span class="drop-cta-text">
-              <strong data-i18n="attach">Drop a file here, or click to choose</strong>
-              <span id="attachInfo" class="attach-info" data-i18n="attachHint">Up to 15 MB here</span>
-            </span>
-          </button>
-          <input type="file" id="imgInput" class="hidden" multiple>
-          <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
-          <div id="thumbs" class="thumbs"></div>
-        </div>
-
-        <details class="more-opts">
-          <summary data-i18n="moreOpts">More options</summary>
-          <div class="opts-strip">
-          <div class="opt-cell">
-            <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSPHRASE</label>
-            <div class="pass-inline">
-              <input type="password" id="writeKey" data-i18n-ph="passPh" placeholder="Optional extra lock" autocomplete="off">
-              <button type="button" class="eye" data-toggle="writeKey" aria-label="Toggle visibility">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="opt-cell">
-            <label class="lbl-mono" for="ttlSelect" data-i18n="expLabel">EXPIRES</label>
-            <select id="ttlSelect" aria-label="Expiration">
-              <option value="5" data-i18n="ttl5">5 min</option>
-              <option value="15" data-i18n="ttl15">15 min</option>
-              <option value="30" data-i18n="ttl30">30 min</option>
-              <option value="60" selected data-i18n="ttl60">1 hour</option>
-              <option value="180" data-i18n="ttl180">3 hours</option>
-              <option value="1440" data-i18n="ttl1440">24 hours</option>
-            </select>
-          </div>
-
-          <div class="opt-cell">
-            <span class="lbl-mono" data-i18n="policyLabel">POLICY</span>
-            <label class="policy-row" title="Stored in RAM only, deleted on first view">
-              <span class="policy-label" data-i18n="burnLabel">Burn after read</span>
-              <span class="switch">
-                <input type="checkbox" id="burnToggle" checked>
-                <span class="slider"></span>
-              </span>
-            </label>
-          </div>
-        </div>
-          <div class="more-extra">
-            <label class="more-row">
-              <input type="checkbox" id="directToggle">
-              <span data-i18n="directLabel">Send directly instead — nothing is uploaded (keep this tab open)</span>
-            </label>
-            <div class="more-row">
-              <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
-              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
-            </div>
-          </div>
-        </details>
-
-        <div class="action-strip">
-          <span class="local-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
+  <div class="warm-stage">
+    <div class="topbar-wrap">
+      <header class="nav">
+        <div id="brandBtn" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36">
+              <rect width="40" height="40" rx="12" fill="#fff7f0"/>
+              <rect x="7" y="10" width="26" height="20" rx="5" fill="#ffffff" stroke="#c55e3c" stroke-width="2"/>
+              <path d="M9 12.5 L20 21 L31 12.5" fill="none" stroke="#c55e3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="20" cy="21" r="3.4" fill="#e26d47"/>
+            </svg>
           </span>
-          <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create link →</button>
+          <span class="brand-text">
+            <span class="brand-name">TilePress</span>
+            <span class="brand-tag" data-i18n="brandTag">Private sharing, made warm &amp; simple</span>
+          </span>
         </div>
 
-        <div id="writeStatus" class="status" role="status"></div>
+        <div class="nav-right">
+          <nav class="tabs" aria-label="Mode">
+            <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
+            <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Receive</button>
+          </nav>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="pt">PT</option>
+            <option value="ru">RU</option>
+            <option value="tr">TR</option>
+          </select>
         </div>
+      </header>
+    </div>
 
-        <div id="outBox" class="output">
-          <div class="out-head">
-            <h2 id="outTitle" class="out-title" data-i18n="outReadyTitle">Your link is ready</h2>
-            <span id="outInfo" class="out-meta"></span>
-          </div>
-          <div id="outGrid" class="out-grid">
-            <div id="qrBox" class="qr-box hidden"></div>
-            <div class="out-main">
-              <div id="shortUrlBox" class="short-box hidden"></div>
-              <div id="outCode" class="out-code hidden"></div>
-              <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
-              <div class="out-primary-row">
-                <button type="button" id="copyMainBtn" class="btn btn-primary" data-i18n="copyLink">Copy link</button>
-                <button type="button" id="newDropBtn" class="btn btn-ghost" data-i18n="newSendBtn">Send another</button>
-              </div>
-              <div class="out-quiet-links">
-                <button type="button" id="revokeBtn" class="quiet-link danger hidden" data-i18n="revokeBtn">Delete link</button>
-                <button type="button" id="qrBtn" class="quiet-link hidden" data-i18n="qrBtn">QR</button>
-                <button type="button" id="downloadBtn" class="quiet-link" data-i18n="dlTxt">Download .txt</button>
-                <button type="button" id="proofToggle" class="quiet-link hidden" data-i18n="proofToggle">See what the server saw</button>
-              </div>
-            </div>
-          </div>
-          <div id="proofBox" class="out-code hidden"></div>
-        </div>
-      </div>
-
-      <div id="pane-p2p" class="pane">
-        <div class="p2p-wrap">
-          <div id="p2pDropZone" class="p2p-zone" role="button" tabindex="0" aria-label="Choose a file to send directly peer-to-peer">
-            <div class="p2p-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            </div>
-            <strong data-i18n="p2pTitle">Drop any file for direct P2P transfer</strong>
-            <span data-i18n="p2pSub">No file size limit. Streamed device-to-device with WebRTC DTLS encryption — never stored online. Keep this tab open until transfer finishes.</span>
-            <input type="file" id="p2pFileInput" class="hidden" multiple>
-          </div>
-
-                    <div id="p2pPanel" class="p2p-panel">
-            <div class="p2p-file-row">
-              <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
-              <span id="p2pFileSize" class="p2p-meta">—</span>
-            </div>
-            <div id="p2pCodeBanner" class="p2p-code-banner hidden">
-              <span class="p2p-code-caption" data-i18n="p2pCodeCaption">SHARE CODE</span>
-              <strong id="p2pCodeText" class="p2p-code-big"></strong>
-            </div>
-            <div id="p2pLinkBox" class="short-box hidden"></div>
-            <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
-            <label id="p2pFallbackRow" class="p2p-fallback-row hidden">
-              <input type="checkbox" id="p2pFallbackToggle" checked>
-              <span data-i18n="p2pFallbackLabel">Use encrypted one-time link if direct transfer fails (≤ 15 MB)</span>
-            </label>
-            <div id="p2pQrBox" class="qr-box hidden"></div>
-            <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
-            <div class="row">
-              <span class="p2p-state"><span id="p2pDot" class="p2p-dot"></span><span id="p2pStatusText" data-i18n="p2pIdle">Idle</span></span>
-              <span id="p2pSpeed" class="p2p-meta"></span>
-            </div>
-            <div id="p2pRecvList" class="p2p-recv-list hidden"></div>
-            <div class="row">
-              <div class="btn-group">
-                <button type="button" id="p2pCopyBtn" class="btn btn-sm hidden" data-i18n="copyLink">Copy link</button>
-                <button type="button" id="p2pQrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
-                <button type="button" id="p2pDiskBtn" class="btn btn-ghost btn-sm hidden" data-i18n="p2pDiskBtn">Stream to disk</button>
-                <a id="p2pSaveBtn" class="btn btn-primary btn-sm hidden" download data-i18n="p2pSave">Save file</a>
-              </div>
-              <button type="button" id="p2pStopBtn" class="btn btn-ghost btn-sm" data-i18n="p2pStop">Stop</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="pane-read" class="pane">
-        <div class="composer-pad">
-          <div class="lbl-row">
-            <label class="lbl-mono" for="codeInput" data-i18n="openLabel">LINK, ID, OR OFFLINE CODE</label>
-          </div>
-          <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="Paste https://tilepress.app/#… or an offline ~… code"></textarea>
-          <div id="keyBox" class="key-box">
-            <label class="lbl-mono" for="readKey" data-i18n="readPassLabel">PASSPHRASE REQUIRED</label>
-            <div class="pass-inline">
-              <input type="password" id="readKey" data-i18n-ph="readPassPh" placeholder="Enter passphrase" autocomplete="off">
-              <button type="button" class="eye" data-toggle="readKey" aria-label="Toggle visibility">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <div class="hero-stage-grid">
+      <!-- Left: Plush Floating White Action Card -->
+      <section id="mainCard" class="card">
+        <div id="pane-write" class="pane active">
+          <div id="writeForm" class="write-form">
+            <div class="composer-pad">
+              <button type="button" id="addImgBtn" class="drop-cta">
+                <span class="drop-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <span class="drop-cta-text">
+                  <strong data-i18n="attach">Click to choose or drop files here</strong>
+                  <span id="attachInfo" class="attach-info" data-i18n="attachHint">Photos, PDFs, videos · any size</span>
+                </span>
               </button>
+              <input type="file" id="imgInput" class="hidden" multiple>
+              <div id="quotaBar" class="quota-bar hidden"><div id="quotaFill" class="quota-fill"></div></div>
+              <div id="thumbs" class="thumbs"></div>
+
+              <div class="note-box">
+                <textarea id="writeInput" class="msg-area" aria-label="Note" data-i18n-ph="msgPh" placeholder="Or write a quick note, password, or message here…"></textarea>
+              </div>
+            </div>
+
+            <details class="more-opts">
+              <summary>
+                <span class="opts-pill-hint">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  <span data-i18n="moreOpts">Options (1h · deletes after reading)</span>
+                </span>
+              </summary>
+              <div class="opts-strip">
+                <div class="opt-cell">
+                  <label class="lbl-mono" for="writeKey" data-i18n="passLabel">PASSWORD</label>
+                  <div class="pass-inline">
+                    <input type="password" id="writeKey" data-i18n-ph="passPh" placeholder="Password (optional)" autocomplete="off">
+                    <button type="button" class="eye" data-toggle="writeKey" aria-label="Toggle visibility">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="opt-cell">
+                  <label class="lbl-mono" for="ttlSelect" data-i18n="expLabel">EXPIRES</label>
+                  <select id="ttlSelect" aria-label="Expiration">
+                    <option value="5" data-i18n="ttl5">5 min</option>
+                    <option value="15" data-i18n="ttl15">15 min</option>
+                    <option value="30" data-i18n="ttl30">30 min</option>
+                    <option value="60" selected data-i18n="ttl60">1 hour</option>
+                    <option value="180" data-i18n="ttl180">3 hours</option>
+                    <option value="1440" data-i18n="ttl1440">24 hours</option>
+                  </select>
+                </div>
+
+                <div class="opt-cell">
+                  <span class="lbl-mono" data-i18n="policyLabel">AFTER READING</span>
+                  <label class="policy-row">
+                    <span class="policy-label" data-i18n="burnLabel">Delete after first read</span>
+                    <span class="switch">
+                      <input type="checkbox" id="burnToggle" checked>
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <div class="more-extra">
+                <label class="more-row">
+                  <input type="checkbox" id="directToggle">
+                  <span data-i18n="directLabel">Stream live without uploading (keep tab open)</span>
+                </label>
+                <div class="more-row">
+                  <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
+                  <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="action-strip">
+              <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create share link →</button>
+              <span class="local-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span id="modeHint" data-i18n="localNote">Encrypted on your device before sending</span>
+              </span>
+            </div>
+
+            <div id="writeStatus" class="status" role="status"></div>
+          </div>
+
+          <div id="outBox" class="output">
+            <div class="out-head">
+              <span class="ready-pill">✨ TilePress</span>
+              <h2 id="outTitle" class="out-title" data-i18n="outReadyTitle">Your link is ready!</h2>
+              <span id="outInfo" class="out-meta"></span>
+            </div>
+            <div id="outGrid" class="out-grid">
+              <div id="qrBox" class="qr-box hidden"></div>
+              <div class="out-main">
+                <div id="shortUrlBox" class="short-box hidden"></div>
+                <div id="outCode" class="out-code hidden"></div>
+                <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to your friend.</p>
+                <div class="out-primary-row">
+                  <button type="button" id="copyMainBtn" class="btn btn-primary" data-i18n="copyLink">Copy link</button>
+                  <button type="button" id="newDropBtn" class="btn btn-ghost" data-i18n="newSendBtn">Send another</button>
+                </div>
+                <div class="out-quiet-links">
+                  <button type="button" id="revokeBtn" class="quiet-link danger hidden" data-i18n="revokeBtn">Delete link</button>
+                  <button type="button" id="qrBtn" class="quiet-link hidden" data-i18n="qrBtn">QR</button>
+                  <button type="button" id="downloadBtn" class="quiet-link" data-i18n="dlTxt">Download .txt</button>
+                  <button type="button" id="proofToggle" class="quiet-link hidden" data-i18n="proofToggle">Technical proof</button>
+                </div>
+              </div>
+            </div>
+            <div id="proofBox" class="out-code hidden"></div>
+          </div>
+        </div>
+
+        <div id="pane-p2p" class="pane">
+          <div class="p2p-wrap">
+            <div id="p2pDropZone" class="p2p-zone" role="button" tabindex="0" aria-label="Choose a file to send directly peer-to-peer">
+              <span class="drop-plus" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <strong data-i18n="p2pTitle">Drop any file for direct live transfer</strong>
+              <span data-i18n="p2pSub">No file size limit. Streams device-to-device — keep this tab open until it finishes.</span>
+              <input type="file" id="p2pFileInput" class="hidden" multiple>
+            </div>
+
+            <div id="p2pPanel" class="p2p-panel">
+              <div class="p2p-file-row">
+                <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
+                <span id="p2pFileSize" class="p2p-meta">—</span>
+              </div>
+              <div id="p2pCodeBanner" class="p2p-code-banner hidden">
+                <span class="p2p-code-caption" data-i18n="p2pCodeCaption">SHARE CODE</span>
+                <strong id="p2pCodeText" class="p2p-code-big"></strong>
+              </div>
+              <div id="p2pQrBox" class="qr-box hidden"></div>
+              <div id="p2pLinkBox" class="short-box hidden"></div>
+              <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
+              <label id="p2pFallbackRow" class="p2p-fallback-row hidden">
+                <input type="checkbox" id="p2pFallbackToggle" checked>
+                <span data-i18n="p2pFallbackLabel">Use encrypted one-time link if direct transfer fails (≤ 15 MB)</span>
+              </label>
+              <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
+              <div class="row">
+                <span class="p2p-state"><span id="p2pDot" class="p2p-dot"></span><span id="p2pStatusText" data-i18n="p2pIdle">Idle</span></span>
+                <span id="p2pSpeed" class="p2p-meta"></span>
+              </div>
+              <div id="p2pRecvList" class="p2p-recv-list hidden"></div>
+              <div class="row">
+                <div class="btn-group">
+                  <button type="button" id="p2pCopyBtn" class="btn btn-primary btn-sm hidden" data-i18n="copyLink">Copy link</button>
+                  <button type="button" id="p2pQrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
+                  <button type="button" id="p2pDiskBtn" class="btn btn-ghost btn-sm hidden" data-i18n="p2pDiskBtn">Stream to disk</button>
+                  <a id="p2pSaveBtn" class="btn btn-primary btn-sm hidden" download data-i18n="p2pSave">Save file</a>
+                </div>
+                <button type="button" id="p2pStopBtn" class="btn btn-ghost btn-sm" data-i18n="p2pStop">Stop</button>
+              </div>
             </div>
           </div>
         </div>
-        <div id="readStatus" class="status" role="status"></div>
-        <div class="action-strip">
-          <div class="btn-group">
-            <button type="button" id="fileBtn" class="btn btn-ghost btn-sm" data-i18n="chooseFile">Choose file</button>
+
+        <div id="pane-read" class="pane">
+          <div class="composer-pad">
+            <div class="receive-head">
+              <strong data-i18n="receiveTitle">Got a link or 6-letter code?</strong>
+              <span data-i18n="receiveSub">Paste it below to open your note or start receiving a file.</span>
+            </div>
+            <label class="sr-only" for="codeInput" data-i18n="openLabel">PASTE YOUR LINK OR CODE</label>
+            <textarea id="codeInput" class="code" data-i18n-ph="openPh" placeholder="e.g. K8X2M1 or https://tilepress.app/#…"></textarea>
+            <div id="keyBox" class="key-box">
+              <label class="lbl-mono" for="readKey" data-i18n="readPassLabel">PASSWORD REQUIRED</label>
+              <div class="pass-inline">
+                <input type="password" id="readKey" data-i18n-ph="readPassPh" placeholder="Enter password" autocomplete="off">
+                <button type="button" class="eye" data-toggle="readKey" aria-label="Toggle visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="readStatus" class="status" role="status"></div>
+          <div class="action-strip">
+            <button type="button" id="openBtn" class="btn btn-primary btn-lg" data-i18n="openBtn">Open now →</button>
+            <button type="button" id="fileBtn" class="quiet-link" data-i18n="chooseFile">Or open a .txt code file</button>
             <input type="file" id="fileInput" class="hidden" accept=".txt,.tp,text/plain">
           </div>
-          <button type="button" id="openBtn" class="btn btn-primary" data-i18n="openBtn">Decrypt &amp; open</button>
         </div>
-      </div>
 
-      <div id="readerView" class="reader">
-        <div class="reader-bar">
-          <span id="readerBadge" class="reader-pill" data-i18n="decryptedBadge">Decrypted locally</span>
-          <div class="btn-group">
-            <button type="button" id="fontBtn" class="btn btn-ghost btn-sm">Aa Serif</button>
-            <button type="button" id="copyTextBtn" class="btn btn-sm" data-i18n="copyText">Copy text</button>
-            <button type="button" id="closeReaderBtn" class="btn btn-primary btn-sm" data-i18n="close">Close</button>
+        <div id="readerView" class="reader">
+          <div class="reader-bar">
+            <span id="readerBadge" class="reader-pill" data-i18n="decryptedBadge">Opened on your device</span>
+            <div class="btn-group">
+              <button type="button" id="fontBtn" class="btn btn-ghost btn-sm">Aa Serif</button>
+              <button type="button" id="copyTextBtn" class="btn btn-sm" data-i18n="copyText">Copy text</button>
+              <button type="button" id="closeReaderBtn" class="btn btn-primary btn-sm" data-i18n="close">Close</button>
+            </div>
+          </div>
+          <article id="readerBody" class="reader-body"></article>
+          <div id="readerGallery" class="gallery"></div>
+          <div class="reader-cta">
+            <span data-i18n="ctaNote">Decrypted right inside your browser.</span>
+            <button type="button" id="sendNewBtn" class="btn btn-sm" data-i18n="sendBack">Send something back →</button>
           </div>
         </div>
-        <article id="readerBody" class="reader-body"></article>
-        <div id="readerGallery" class="gallery"></div>
-        <div class="reader-cta">
-          <span data-i18n="ctaNote">Decrypted entirely in your browser.</span>
-          <button type="button" id="sendNewBtn" class="btn btn-sm" data-i18n="sendBack">Send a note back →</button>
+      </section>
+
+      <!-- Right: Warm Human Pitch & 4 Friendly Promises -->
+      <section id="hero" class="hero">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Share straight from your device, without leaving a trace.</h1>
+          <p data-i18n="heroSub">Send photos, PDFs, big files, or a secret note without creating an account. Only the person with your link can open it — then it disappears for good.</p>
+          <div class="hero-perks">
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">∞</span>
+              <span data-i18n="perk1">No file size limit</span>
+            </div>
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">✨</span>
+              <span data-i18n="perk2">Vanishes after reading</span>
+            </div>
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">🔒</span>
+              <span data-i18n="perk3">End-to-end encrypted</span>
+            </div>
+            <div class="perk">
+              <span class="perk-ico" aria-hidden="true">🌿</span>
+              <span data-i18n="perk4">No sign-up, zero ads</span>
+            </div>
+          </div>
         </div>
+      </section>
+    </div>
+
+    <div class="stage-cue-row">
+      <a href="#storySection" class="scroll-cue" aria-label="Learn how TilePress works">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <svg class="stage-wave" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 Q720,84 1440,12 L1440,68 L0,68 Z" fill="#fbf7f2"/>
+    </svg>
+  </div>
+
+  <main id="storySection" class="below-fold">
+    <section class="story-cards" aria-label="Why people love TilePress">
+      <div class="story-card">
+        <span class="story-emoji" aria-hidden="true">💌</span>
+        <strong data-i18n="t1Title">Key stays only in your link</strong>
+        <span data-i18n="t1Desc">Locked in your browser before anything is sent. Not even our server can read what you share.</span>
+      </div>
+      <div class="story-card">
+        <span class="story-emoji" aria-hidden="true">🔥</span>
+        <strong data-i18n="t2Title">Gone right after reading</strong>
+        <span data-i18n="t2Desc">One-time shares live briefly in memory and vanish the moment your friend opens them.</span>
+      </div>
+      <div class="story-card">
+        <span class="story-emoji" aria-hidden="true">📱</span>
+        <strong data-i18n="t3Title">Phone ↔ PC in a snap</strong>
+        <span data-i18n="t3Desc">Scan the QR code or type a short 6-letter code — no logging in on someone else’s computer.</span>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Privacy guarantees">
-      <div class="trust-item">
-        <strong data-i18n="t1Title">01 / Keys stay in #hash</strong>
-        <span data-i18n="t1Desc">Fragments never cross HTTP. Even a database dump reveals nothing.</span>
-      </div>
-      <div class="trust-item">
-        <strong data-i18n="t2Title">02 / RAM-only burn notes</strong>
-        <span data-i18n="t2Desc">Burn-after-read messages skip disk and vanish on first open.</span>
-      </div>
-      <div class="trust-item">
-        <strong data-i18n="t3Title">03 / No accounts or cookies</strong>
-        <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
-      </div>
-    </section>
-    <details class="more-info">
-      <summary data-i18n="moreInfo">Why TilePress? How does it work?</summary>
     <section class="diagram-strip" aria-label="How TilePress compares">
-      <h2 class="use-title" data-i18n="diagTitle">How TilePress works</h2>
+      <h2 class="section-heading" data-i18n="diagTitle">How TilePress keeps your data yours</h2>
       <div class="diagram-card">
-        <svg viewBox="0 0 660 218" width="100%" role="img" aria-labelledby="diagSvgTitle">
+        <svg viewBox="0 0 660 220" width="100%" role="img" aria-labelledby="diagSvgTitle">
           <title id="diagSvgTitle">Traditional cloud upload vs TilePress encrypted link and direct transfer</title>
           <defs>
             <marker id="arrGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M1 1 L7 4 L1 7" fill="none" stroke="#8a877f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1 L7 4 L1 7" fill="none" stroke="#a2958b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
             <marker id="arrRed" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-              <path d="M1 1 L7.5 4.5 L1 8" fill="none" stroke="#c84b31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1 L7.5 4.5 L1 8" fill="none" stroke="#c55e3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
           </defs>
 
-          <!-- Top path: traditional cloud / chat servers -->
-          <path d="M 142 124 Q 330 20 518 124" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrGray)"/>
-          <rect x="242" y="14" width="176" height="58" rx="8" fill="#faf9f5" stroke="#c9c6bc" stroke-width="1"/>
-          <text x="330" y="34" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="650" data-i18n="diagCloudTitle">Other tools</text>
-          <text x="330" y="50" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub1">Stored on their servers</text>
-          <text x="330" y="63" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub2">Stays in history &amp; backups</text>
+          <path d="M 146 122 Q 330 18 514 122" fill="none" stroke="#b3a59a" stroke-width="1.6" stroke-dasharray="6 6" marker-end="url(#arrGray)"/>
+          <rect x="236" y="12" width="188" height="60" rx="14" fill="#f7f0e8" stroke="#e4d6c8" stroke-width="1.2"/>
+          <text x="330" y="33" text-anchor="middle" fill="#5b4d44" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" data-i18n="diagCloudTitle">Chats &amp; cloud drives</text>
+          <text x="330" y="49" text-anchor="middle" fill="#7a6b61" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.4" data-i18n="diagCloudSub1">Stored on their servers</text>
+          <text x="330" y="63" text-anchor="middle" fill="#7a6b61" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.4" data-i18n="diagCloudSub2">Lingers in history &amp; backups</text>
 
-          <!-- Direct TilePress path -->
-          <path d="M 148 156 Q 330 144 510 156" fill="none" stroke="#c84b31" stroke-width="2.4" marker-end="url(#arrRed)"/>
-          <text x="330" y="138" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, serif" font-size="15.5" font-weight="600">TilePress</text>
-          <text x="330" y="176" text-anchor="middle" fill="#111111" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.8" font-weight="600" data-i18n="diagDirectSub1">Key stays in your link</text>
-          <text x="330" y="191" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagDirectSub2">Deleted on read · or direct P2P</text>
+          <path d="M 150 154 Q 330 140 508 154" fill="none" stroke="#c55e3c" stroke-width="3" marker-end="url(#arrRed)"/>
+          <text x="330" y="135" text-anchor="middle" fill="#c55e3c" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="16" font-weight="800">TilePress</text>
+          <text x="330" y="176" text-anchor="middle" fill="#2d221c" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.2" font-weight="700" data-i18n="diagDirectSub1">Key stays only in your link</text>
+          <text x="330" y="192" text-anchor="middle" fill="#6b5b51" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5" data-i18n="diagDirectSub2">Deleted on read · or streams device-to-device</text>
 
-          <!-- Sender device -->
-          <g transform="translate(46, 114)">
-            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
-            <path d="M47 36 L47 18 M40 25 L47 18 L54 25" fill="none" stroke="#c84b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagYou">YOU</text>
+          <g transform="translate(46, 112)">
+            <rect x="6" y="0" width="82" height="54" rx="10" fill="#fffaf5" stroke="#c55e3c" stroke-width="2.2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#c55e3c"/>
+            <path d="M47 36 L47 18 M40 25 L47 18 L54 25" fill="none" stroke="#c55e3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#5b4d44" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" data-i18n="diagYou">You</text>
           </g>
 
-          <!-- Receiver device -->
-          <g transform="translate(520, 114)">
-            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
-            <path d="M47 18 L47 36 M40 29 L47 36 L54 29" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagPeer">RECIPIENT</text>
+          <g transform="translate(520, 112)">
+            <rect x="6" y="0" width="82" height="54" rx="10" fill="#fffaf5" stroke="#2d221c" stroke-width="2.2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#2d221c"/>
+            <path d="M47 18 L47 36 M40 29 L47 36 L54 29" fill="none" stroke="#2d221c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#5b4d44" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" data-i18n="diagPeer">Your friend</text>
           </g>
         </svg>
       </div>
     </section>
-
-    <section class="use-strip" aria-label="When to use TilePress">
-      <h2 class="use-title" data-i18n="whyTitle">When should you use TilePress?</h2>
-      <div class="use-grid">
-        <div class="use-item">
-          <strong data-i18n="w1Title">Secrets &amp; passwords</strong>
-          <span data-i18n="w1Desc">Share logins, IBANs, or API keys without leaving them in chat history forever.</span>
-        </div>
-        <div class="use-item">
-          <strong data-i18n="w2Title">Private PDFs &amp; docs</strong>
-          <span data-i18n="w2Desc">Disappears after a single read — never lingers in email or cloud backups.</span>
-        </div>
-        <div class="use-item">
-          <strong data-i18n="w3Title">PC ↔ Phone in seconds</strong>
-          <span data-i18n="w3Desc">Move a file via QR code without signing in on another device.</span>
-        </div>
-        <div class="use-item">
-          <strong data-i18n="w4Title">No phone number needed</strong>
-          <span data-i18n="w4Desc">Send to clients or strangers with one link — no accounts, no app install.</span>
-        </div>
-      </div>
-    </section>
-
-    </details>
   </main>
 
   <div class="footer-wrap">
     <footer class="footer">
-      <span data-i18n="footerLeft">TILEPRESS // ZERO-KNOWLEDGE ENCRYPTED TRANSFER</span>
+      <span data-i18n="footerLeft">TilePress · Independent, privacy-first sharing</span>
       <div class="footer-links">
-        <span>AES-GCM</span>
-        <span>WebRTC DTLS</span>
-        <a href="/about#cli-mcp" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">CLI &amp; MCP</a>
-        <a href="/about#pricing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pricing</a>
-        <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">GitHub</a>
-        <a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">About</a>
-        <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy</a>
-        <a href="/terms" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms</a>
+        <a href="/about">About</a>
+        <a href="/about#pricing">Pricing</a>
+        <a href="/about#cli-mcp">CLI &amp; MCP</a>
+        <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </div>
     </footer>
   </div>
