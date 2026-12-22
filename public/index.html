@@ -270,15 +270,35 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .status.ok { background: var(--ok-soft); border: 1px solid rgba(27,107,77,0.25); color: var(--ok); }
 .status-link { display: inline-block; margin-left: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-/* Output Link Box */
-.output { display: none; flex-direction: column; gap: 11px; padding: 16px 22px 20px; border-top: 1px solid var(--line); background: var(--surface-2); }
-.output.show { display: flex; }
-.short-box { background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.88rem; font-weight: 500; color: var(--ink); text-align: center; word-break: break-all; user-select: all; }
-.burn-warn { font-size: 0.82rem; font-weight: 500; color: #8c2a17; background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.24); border-radius: 7px; padding: 8px 11px; text-align: center; }
-.btn-danger.confirming { background: var(--vermilion); border-color: var(--vermilion); color: #ffffff; }
-.qr-box { display: flex; justify-content: center; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+/* Output Link Box — Airy Single-Focus Card */
+.write-form { display: flex; flex-direction: column; }
+.write-form.hidden { display: none; }
+.output { display: none; flex-direction: column; gap: 20px; padding: 30px 28px 26px; background: var(--surface); }
+.output.show { display: flex; animation: enter 0.22s var(--ease); }
+.out-head { display: flex; flex-direction: column; gap: 4px; }
+.out-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+.out-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
+.out-grid { display: flex; align-items: flex-start; gap: 24px; }
+.out-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.out-primary-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.out-primary-row .btn { min-width: 140px; }
+.out-quiet-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
+.quiet-link { border: 0; background: transparent; padding: 0; color: var(--ink-2); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.quiet-link:hover:not(:disabled) { color: var(--ink); }
+.quiet-link.danger { color: #9c331e; }
+.quiet-link.danger:hover:not(:disabled), .quiet-link.confirming { color: var(--vermilion); font-weight: 700; }
+.short-box { background: var(--surface-2); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; color: var(--ink); text-align: left; word-break: break-all; user-select: all; }
+.burn-warn { font-size: 0.83rem; font-weight: 500; color: #8c2a17; background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.22); border-radius: 7px; padding: 9px 12px; }
+.qr-box { display: flex; justify-content: center; align-items: center; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); flex-shrink: 0; }
+.qr-box.hidden { display: none; }
 .qr-box svg { display: block; border-radius: 6px; }
-.out-code { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
+@media (max-width: 600px) {
+  .output { padding: 22px 18px; }
+  .out-grid { flex-direction: column; align-items: stretch; gap: 18px; }
+  .qr-box { align-self: center; }
+  .out-primary-row .btn { flex: 1; }
+}
+.out-code { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
 .proof-toggle { background: transparent; border: 0; color: var(--ink-2); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 .proof-toggle:hover { color: var(--ink); }
 
@@ -455,6 +475,7 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 
     <section id="mainCard" class="card">
       <div id="pane-write" class="pane active">
+        <div id="writeForm" class="write-form">
         <div class="composer-pad">
           <div class="lbl-row">
             <label class="lbl-mono" for="writeInput" data-i18n="msgLabel">MESSAGE</label>
@@ -528,22 +549,31 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         </div>
 
         <div id="writeStatus" class="status" role="status"></div>
+        </div>
 
         <div id="outBox" class="output">
-          <div id="shortUrlBox" class="short-box hidden"></div>
-          <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
-          <div class="row">
-            <span id="outInfo" class="foot"></span>
-            <div class="btn-group">
-              <button type="button" id="copyMainBtn" class="btn btn-primary btn-sm" data-i18n="copyLink">Copy link</button>
-              <button type="button" id="qrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
-              <button type="button" id="downloadBtn" class="btn btn-ghost btn-sm" data-i18n="dlTxt">Download .txt</button>
-              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Delete link</button>
+          <div class="out-head">
+            <h2 id="outTitle" class="out-title" data-i18n="outReadyTitle">Your link is ready</h2>
+            <span id="outInfo" class="out-meta"></span>
+          </div>
+          <div id="outGrid" class="out-grid">
+            <div id="qrBox" class="qr-box hidden"></div>
+            <div class="out-main">
+              <div id="shortUrlBox" class="short-box hidden"></div>
+              <div id="outCode" class="out-code hidden"></div>
+              <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
+              <div class="out-primary-row">
+                <button type="button" id="copyMainBtn" class="btn btn-primary" data-i18n="copyLink">Copy link</button>
+                <button type="button" id="newDropBtn" class="btn btn-ghost" data-i18n="newSendBtn">Send another</button>
+              </div>
+              <div class="out-quiet-links">
+                <button type="button" id="revokeBtn" class="quiet-link danger hidden" data-i18n="revokeBtn">Delete link</button>
+                <button type="button" id="qrBtn" class="quiet-link hidden" data-i18n="qrBtn">QR</button>
+                <button type="button" id="downloadBtn" class="quiet-link" data-i18n="dlTxt">Download .txt</button>
+                <button type="button" id="proofToggle" class="quiet-link hidden" data-i18n="proofToggle">See what the server saw</button>
+              </div>
             </div>
           </div>
-          <div id="qrBox" class="qr-box hidden"></div>
-          <div id="outCode" class="out-code hidden"></div>
-          <button type="button" id="proofToggle" class="proof-toggle hidden" data-i18n="proofToggle">See what the server saw</button>
           <div id="proofBox" class="out-code hidden"></div>
         </div>
       </div>
@@ -752,7 +782,7 @@ const I18N = {
     burnFetchedPass: 'Burn note fetched — enter passphrase to unlock.',
     passRequiredMsg: 'Passphrase required.',
     burnGuardMsg: 'One-time burn note ready — click "Decrypt & open" to reveal and destroy it.',
-    outBurnRam: 'Burn (RAM)', outPassLocked: 'Passphrase locked', outAutoKey: 'Auto-keyed in #hash',
+    outBurnRam: 'One-time', outPassLocked: 'Password locked', outAutoKey: 'Key in link', outReadyTitle: 'Your link is ready', newSendBtn: 'Send another',
     outOfflineCode: 'Offline code', outFiles: '{n} file(s)',
     toastLinkCopied: 'Link copied to clipboard', toastLinkReady: 'Link ready',
     toastCodeCopied: 'Code copied', toastCopied: 'Copied', toastCopyErr: 'Copy failed',
@@ -827,7 +857,7 @@ const I18N = {
     burnFetchedPass: 'Tek okumalık not alındı — açmak için parolayı girin.',
     passRequiredMsg: 'Parola gerekli.',
     burnGuardMsg: 'Tek okumalık RAM notu hazır — görüntüleyip imha etmek için "Çöz ve aç" butonuna tıklayın.',
-    outBurnRam: 'Tek okuma (RAM)', outPassLocked: 'Parola kilitli', outAutoKey: '#hash anahtarlı',
+    outBurnRam: 'Tek kullanımlık', outPassLocked: 'Parolalı', outAutoKey: 'Anahtar linkte', outReadyTitle: 'Linkiniz hazır', newSendBtn: 'Yeni gönder',
     outOfflineCode: 'Çevrimdışı kod', outFiles: '{n} dosya',
     toastLinkCopied: 'Link panoya kopyalandı', toastLinkReady: 'Link hazır',
     toastCodeCopied: 'Kod kopyalandı', toastCopied: 'Kopyalandı', toastCopyErr: 'Kopyalanamadı',
@@ -898,7 +928,7 @@ const I18N = {
     hintExistingCode: 'Sieht wie ein Code aus — zum Entschlüsseln zu Öffnen wechseln.',
     burnFetchedPass: 'Einmalnotiz geladen — Passwort eingeben.', passRequiredMsg: 'Passwort erforderlich.',
     burnGuardMsg: 'Einmalnotiz bereit — auf „Entschlüsseln“ klicken, um sie anzuzeigen und zu löschen.',
-    outBurnRam: 'Einmalig (RAM)', outPassLocked: 'Passwortgeschützt', outAutoKey: 'Schlüssel im #hash',
+    outBurnRam: 'Einmalig', outPassLocked: 'Passwortgeschützt', outAutoKey: 'Schlüssel im Link', outReadyTitle: 'Ihr Link ist bereit', newSendBtn: 'Neu senden',
     outOfflineCode: 'Offline-Code', outFiles: '{n} Datei(en)',
     toastLinkCopied: 'Link kopiert', toastLinkReady: 'Link bereit', toastCodeCopied: 'Code kopiert',
     toastCopied: 'Kopiert', toastCopyErr: 'Kopieren fehlgeschlagen', toastCleared: 'Geleert', toastAttached: '{n} Datei(en) angehängt',
@@ -970,7 +1000,7 @@ Object.assign(I18N, {
     hintExistingCode: 'Parece un código cifrado — cambia a Abrir para descifrarlo.',
     burnFetchedPass: 'Nota efímera recibida — introduce la contraseña.', passRequiredMsg: 'Contraseña requerida.',
     burnGuardMsg: 'Nota de lectura única lista — pulsa «Descifrar» para verla y destruirla.',
-    outBurnRam: 'Lectura única (RAM)', outPassLocked: 'Con contraseña', outAutoKey: 'Clave en #hash',
+    outBurnRam: 'Lectura única', outPassLocked: 'Con contraseña', outAutoKey: 'Clave en el enlace', outReadyTitle: 'Tu enlace está listo', newSendBtn: 'Enviar otro',
     outOfflineCode: 'Código offline', outFiles: '{n} archivo(s)',
     toastLinkCopied: 'Enlace copiado', toastLinkReady: 'Enlace listo', toastCodeCopied: 'Código copiado',
     toastCopied: 'Copiado', toastCopyErr: 'Error al copiar', toastCleared: 'Limpiado', toastAttached: '{n} archivo(s) adjunto(s)',
@@ -1034,7 +1064,7 @@ Object.assign(I18N, {
     hintExistingCode: 'Code détecté — passez sur Ouvrir pour le déchiffrer.',
     burnFetchedPass: 'Note unique récupérée — entrez le mot de passe.', passRequiredMsg: 'Mot de passe requis.',
     burnGuardMsg: 'Note à lecture unique prête — cliquez sur « Déchiffrer » pour l’ouvrir et la détruire.',
-    outBurnRam: 'Lecture unique (RAM)', outPassLocked: 'Protégé par mot de passe', outAutoKey: 'Clé dans #hash',
+    outBurnRam: 'Lecture unique', outPassLocked: 'Protégé par mot de passe', outAutoKey: 'Clé dans le lien', outReadyTitle: 'Votre lien est prêt', newSendBtn: 'Envoyer un autre',
     outOfflineCode: 'Code hors ligne', outFiles: '{n} fichier(s)',
     toastLinkCopied: 'Lien copié', toastLinkReady: 'Lien prêt', toastCodeCopied: 'Code copié',
     toastCopied: 'Copié', toastCopyErr: 'Échec de copie', toastCleared: 'Effacé', toastAttached: '{n} fichier(s) joint(s)',
@@ -1098,7 +1128,7 @@ Object.assign(I18N, {
     hintExistingCode: 'Parece um código existente — mude para Abrir para descriptografar.',
     burnFetchedPass: 'Nota única recebida — digite a senha.', passRequiredMsg: 'Senha necessária.',
     burnGuardMsg: 'Nota de leitura única pronta — clique em "Descriptografar" para abrir e apagar.',
-    outBurnRam: 'Leitura única (RAM)', outPassLocked: 'Protegido por senha', outAutoKey: 'Chave no #hash',
+    outBurnRam: 'Leitura única', outPassLocked: 'Protegido por senha', outAutoKey: 'Chave no link', outReadyTitle: 'Seu link está pronto', newSendBtn: 'Enviar outro',
     outOfflineCode: 'Código offline', outFiles: '{n} arquivo(s)',
     toastLinkCopied: 'Link copiado', toastLinkReady: 'Link pronto', toastCodeCopied: 'Código copiado',
     toastCopied: 'Copiado', toastCopyErr: 'Falha ao copiar', toastCleared: 'Limpo', toastAttached: '{n} arquivo(s) anexado(s)',
@@ -1162,7 +1192,7 @@ Object.assign(I18N, {
     hintExistingCode: 'Похоже на шифр-код — откройте вкладку «Открыть».',
     burnFetchedPass: 'Одноразовая заметка получена — введите пароль.', passRequiredMsg: 'Требуется пароль.',
     burnGuardMsg: 'Одноразовая заметка готова — нажмите «Расшифровать», чтобы открыть и удалить её.',
-    outBurnRam: 'Одноразовая (RAM)', outPassLocked: 'Защищено паролем', outAutoKey: 'Ключ в #hash',
+    outBurnRam: 'Одноразовая', outPassLocked: 'Защищено паролем', outAutoKey: 'Ключ в ссылке', outReadyTitle: 'Ссылка готова', newSendBtn: 'Отправить ещё',
     outOfflineCode: 'Офлайн-код', outFiles: '{n} файл(ов)',
     toastLinkCopied: 'Ссылка скопирована', toastLinkReady: 'Ссылка готова', toastCodeCopied: 'Код скопирован',
     toastCopied: 'Скопировано', toastCopyErr: 'Ошибка копирования', toastCleared: 'Очищено', toastAttached: 'Прикреплено: {n}',
@@ -2214,6 +2244,7 @@ const el = {
   tabs: document.querySelectorAll('.tab'),
   paneRead: $('pane-read'),
   paneWrite: $('pane-write'),
+  writeForm: $('writeForm'),
   paneP2p: $('pane-p2p'),
   p2pDropZone: $('p2pDropZone'),
   p2pFileInput: $('p2pFileInput'),
@@ -2265,6 +2296,7 @@ const el = {
   offlineBtn: $('offlineBtn'),
   shortBtn: $('shortBtn'),
   outBox: $('outBox'),
+  outTitle: $('outTitle'),
   shortUrlBox: $('shortUrlBox'),
   burnSelfWarn: $('burnSelfWarn'),
   outInfo: $('outInfo'),
@@ -2274,6 +2306,7 @@ const el = {
   proofToggle: $('proofToggle'),
   proofBox: $('proofBox'),
   copyMainBtn: $('copyMainBtn'),
+  newDropBtn: $('newDropBtn'),
   downloadBtn: $('downloadBtn'),
   revokeBtn: $('revokeBtn'),
   readerView: $('readerView'),
@@ -2702,7 +2735,7 @@ function resetAll(switchToWrite = false) {
   resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
   el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
   el.readerGallery.innerHTML = '';
-  el.outBox.classList.remove('show'); el.keyBox.classList.remove('show');
+  el.outBox.classList.remove('show'); el.writeForm?.classList.remove('hidden'); el.keyBox.classList.remove('show');
   setStatus(el.readStatus, ''); setStatus(el.writeStatus, '');
   state.lastOutput = ''; state.lastOfflinePayload = ''; state.lastDecoded = '';
   state.loadedRemote = null; state.lastCreatedId = ''; state.lastDeleteToken = '';
@@ -2763,9 +2796,13 @@ el.shortBtn.addEventListener('click', async () => {
     state.lastDeleteToken = data.deleteToken || '';
     el.shortUrlBox.textContent = finalUrl;
     el.shortUrlBox.classList.remove('hidden');
+    if (el.outTitle) el.outTitle.textContent = tr('outReadyTitle');
     el.burnSelfWarn?.classList.toggle('hidden', !data.burn);
-    el.qrBtn?.classList.remove('hidden');
-    el.qrBox?.classList.add('hidden');
+    el.qrBtn?.classList.add('hidden');
+    if (el.qrBox) {
+      const svg = renderQrSvg(finalUrl, 148);
+      if (svg) { el.qrBox.innerHTML = svg; el.qrBox.classList.remove('hidden'); }
+    }
     resetRevokeConfirm();
     el.revokeBtn?.classList.toggle('hidden', !state.lastDeleteToken);
     el.outCode.classList.add('hidden');
@@ -2775,6 +2812,7 @@ el.shortBtn.addEventListener('click', async () => {
     const mediaTag = state.attachedMedia.length ? ` · ${tr('outFiles', { n: state.attachedMedia.length })}` : '';
     const baseInfo = `${data.burn ? tr('outBurnRam') : el.ttlSelect.selectedOptions[0].textContent}${mediaTag} · ${hasCustomKey ? tr('outPassLocked') : tr('outAutoKey')}`;
     startOutCountdown(data.expiresAt, baseInfo);
+    el.writeForm?.classList.add('hidden');
     el.outBox.classList.add('show');
     setStatus(el.writeStatus, '');
     toast((await copyText(finalUrl)) ? tr('toastLinkCopied') : tr('toastLinkReady'));
@@ -2796,9 +2834,11 @@ el.offlineBtn.addEventListener('click', async () => {
     el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
     resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
     el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
+    if (el.outTitle) el.outTitle.textContent = tr('outOfflineCode');
     el.outCode.textContent = code.length > 4000 ? `${code.slice(0, 1800)}… (${formatBytes(code.length)})` : code;
     el.outCode.classList.remove('hidden');
     el.outInfo.textContent = `${formatBytes(code.length)} · ${tr('outOfflineCode')}`;
+    el.writeForm?.classList.add('hidden');
     el.outBox.classList.add('show');
     setStatus(el.writeStatus, '');
     toast((await copyText(code)) ? tr('toastCodeCopied') : tr('toastLinkReady'));
@@ -2836,6 +2876,7 @@ el.revokeBtn?.addEventListener('click', async () => {
     el.shortUrlBox.textContent = ''; el.burnSelfWarn?.classList.add('hidden');
     el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
     el.revokeBtn.classList.add('hidden'); el.outBox.classList.remove('show');
+    el.writeForm?.classList.remove('hidden');
     toast(tr('revokedToast'));
   } catch {
     setStatus(el.writeStatus, tr('revokeErr'));
@@ -2858,6 +2899,7 @@ el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerB
 el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.closeReaderBtn.addEventListener('click', closeReader);
 el.sendNewBtn.addEventListener('click', () => resetAll(true));
+el.newDropBtn?.addEventListener('click', () => resetAll(true));
 el.clearBtn.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
 el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
 el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });

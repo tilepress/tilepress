@@ -98,6 +98,7 @@
 
     <section id="mainCard" class="card">
       <div id="pane-write" class="pane active">
+        <div id="writeForm" class="write-form">
         <div class="composer-pad">
           <div class="lbl-row">
             <label class="lbl-mono" for="writeInput" data-i18n="msgLabel">MESSAGE</label>
@@ -171,22 +172,31 @@
         </div>
 
         <div id="writeStatus" class="status" role="status"></div>
+        </div>
 
         <div id="outBox" class="output">
-          <div id="shortUrlBox" class="short-box hidden"></div>
-          <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
-          <div class="row">
-            <span id="outInfo" class="foot"></span>
-            <div class="btn-group">
-              <button type="button" id="copyMainBtn" class="btn btn-primary btn-sm" data-i18n="copyLink">Copy link</button>
-              <button type="button" id="qrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
-              <button type="button" id="downloadBtn" class="btn btn-ghost btn-sm" data-i18n="dlTxt">Download .txt</button>
-              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Delete link</button>
+          <div class="out-head">
+            <h2 id="outTitle" class="out-title" data-i18n="outReadyTitle">Your link is ready</h2>
+            <span id="outInfo" class="out-meta"></span>
+          </div>
+          <div id="outGrid" class="out-grid">
+            <div id="qrBox" class="qr-box hidden"></div>
+            <div class="out-main">
+              <div id="shortUrlBox" class="short-box hidden"></div>
+              <div id="outCode" class="out-code hidden"></div>
+              <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
+              <div class="out-primary-row">
+                <button type="button" id="copyMainBtn" class="btn btn-primary" data-i18n="copyLink">Copy link</button>
+                <button type="button" id="newDropBtn" class="btn btn-ghost" data-i18n="newSendBtn">Send another</button>
+              </div>
+              <div class="out-quiet-links">
+                <button type="button" id="revokeBtn" class="quiet-link danger hidden" data-i18n="revokeBtn">Delete link</button>
+                <button type="button" id="qrBtn" class="quiet-link hidden" data-i18n="qrBtn">QR</button>
+                <button type="button" id="downloadBtn" class="quiet-link" data-i18n="dlTxt">Download .txt</button>
+                <button type="button" id="proofToggle" class="quiet-link hidden" data-i18n="proofToggle">See what the server saw</button>
+              </div>
             </div>
           </div>
-          <div id="qrBox" class="qr-box hidden"></div>
-          <div id="outCode" class="out-code hidden"></div>
-          <button type="button" id="proofToggle" class="proof-toggle hidden" data-i18n="proofToggle">See what the server saw</button>
           <div id="proofBox" class="out-code hidden"></div>
         </div>
       </div>

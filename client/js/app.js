@@ -118,7 +118,7 @@ function resetAll(switchToWrite = false) {
   resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
   el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
   el.readerGallery.innerHTML = '';
-  el.outBox.classList.remove('show'); el.keyBox.classList.remove('show');
+  el.outBox.classList.remove('show'); el.writeForm?.classList.remove('hidden'); el.keyBox.classList.remove('show');
   setStatus(el.readStatus, ''); setStatus(el.writeStatus, '');
   state.lastOutput = ''; state.lastOfflinePayload = ''; state.lastDecoded = '';
   state.loadedRemote = null; state.lastCreatedId = ''; state.lastDeleteToken = '';
@@ -179,9 +179,13 @@ el.shortBtn.addEventListener('click', async () => {
     state.lastDeleteToken = data.deleteToken || '';
     el.shortUrlBox.textContent = finalUrl;
     el.shortUrlBox.classList.remove('hidden');
+    if (el.outTitle) el.outTitle.textContent = tr('outReadyTitle');
     el.burnSelfWarn?.classList.toggle('hidden', !data.burn);
-    el.qrBtn?.classList.remove('hidden');
-    el.qrBox?.classList.add('hidden');
+    el.qrBtn?.classList.add('hidden');
+    if (el.qrBox) {
+      const svg = renderQrSvg(finalUrl, 148);
+      if (svg) { el.qrBox.innerHTML = svg; el.qrBox.classList.remove('hidden'); }
+    }
     resetRevokeConfirm();
     el.revokeBtn?.classList.toggle('hidden', !state.lastDeleteToken);
     el.outCode.classList.add('hidden');
@@ -191,6 +195,7 @@ el.shortBtn.addEventListener('click', async () => {
     const mediaTag = state.attachedMedia.length ? ` · ${tr('outFiles', { n: state.attachedMedia.length })}` : '';
     const baseInfo = `${data.burn ? tr('outBurnRam') : el.ttlSelect.selectedOptions[0].textContent}${mediaTag} · ${hasCustomKey ? tr('outPassLocked') : tr('outAutoKey')}`;
     startOutCountdown(data.expiresAt, baseInfo);
+    el.writeForm?.classList.add('hidden');
     el.outBox.classList.add('show');
     setStatus(el.writeStatus, '');
     toast((await copyText(finalUrl)) ? tr('toastLinkCopied') : tr('toastLinkReady'));
@@ -212,9 +217,11 @@ el.offlineBtn.addEventListener('click', async () => {
     el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
     resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
     el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
+    if (el.outTitle) el.outTitle.textContent = tr('outOfflineCode');
     el.outCode.textContent = code.length > 4000 ? `${code.slice(0, 1800)}… (${formatBytes(code.length)})` : code;
     el.outCode.classList.remove('hidden');
     el.outInfo.textContent = `${formatBytes(code.length)} · ${tr('outOfflineCode')}`;
+    el.writeForm?.classList.add('hidden');
     el.outBox.classList.add('show');
     setStatus(el.writeStatus, '');
     toast((await copyText(code)) ? tr('toastCodeCopied') : tr('toastLinkReady'));
@@ -252,6 +259,7 @@ el.revokeBtn?.addEventListener('click', async () => {
     el.shortUrlBox.textContent = ''; el.burnSelfWarn?.classList.add('hidden');
     el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
     el.revokeBtn.classList.add('hidden'); el.outBox.classList.remove('show');
+    el.writeForm?.classList.remove('hidden');
     toast(tr('revokedToast'));
   } catch {
     setStatus(el.writeStatus, tr('revokeErr'));
@@ -274,6 +282,7 @@ el.fontBtn.addEventListener('click', () => { el.fontBtn.textContent = el.readerB
 el.copyTextBtn.addEventListener('click', async () => { if (state.lastDecoded) toast((await copyText(state.lastDecoded)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.closeReaderBtn.addEventListener('click', closeReader);
 el.sendNewBtn.addEventListener('click', () => resetAll(true));
+el.newDropBtn?.addEventListener('click', () => resetAll(true));
 el.clearBtn.addEventListener('click', () => { resetAll(false); toast(tr('toastCleared')); });
 el.p2pDropZone.addEventListener('click', () => el.p2pFileInput.click());
 el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.p2pFileInput.click(); });

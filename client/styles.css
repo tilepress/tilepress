@@ -237,15 +237,35 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .status.ok { background: var(--ok-soft); border: 1px solid rgba(27,107,77,0.25); color: var(--ok); }
 .status-link { display: inline-block; margin-left: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-/* Output Link Box */
-.output { display: none; flex-direction: column; gap: 11px; padding: 16px 22px 20px; border-top: 1px solid var(--line); background: var(--surface-2); }
-.output.show { display: flex; }
-.short-box { background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.88rem; font-weight: 500; color: var(--ink); text-align: center; word-break: break-all; user-select: all; }
-.burn-warn { font-size: 0.82rem; font-weight: 500; color: #8c2a17; background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.24); border-radius: 7px; padding: 8px 11px; text-align: center; }
-.btn-danger.confirming { background: var(--vermilion); border-color: var(--vermilion); color: #ffffff; }
-.qr-box { display: flex; justify-content: center; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+/* Output Link Box — Airy Single-Focus Card */
+.write-form { display: flex; flex-direction: column; }
+.write-form.hidden { display: none; }
+.output { display: none; flex-direction: column; gap: 20px; padding: 30px 28px 26px; background: var(--surface); }
+.output.show { display: flex; animation: enter 0.22s var(--ease); }
+.out-head { display: flex; flex-direction: column; gap: 4px; }
+.out-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+.out-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
+.out-grid { display: flex; align-items: flex-start; gap: 24px; }
+.out-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.out-primary-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.out-primary-row .btn { min-width: 140px; }
+.out-quiet-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
+.quiet-link { border: 0; background: transparent; padding: 0; color: var(--ink-2); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.quiet-link:hover:not(:disabled) { color: var(--ink); }
+.quiet-link.danger { color: #9c331e; }
+.quiet-link.danger:hover:not(:disabled), .quiet-link.confirming { color: var(--vermilion); font-weight: 700; }
+.short-box { background: var(--surface-2); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; color: var(--ink); text-align: left; word-break: break-all; user-select: all; }
+.burn-warn { font-size: 0.83rem; font-weight: 500; color: #8c2a17; background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.22); border-radius: 7px; padding: 9px 12px; }
+.qr-box { display: flex; justify-content: center; align-items: center; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); flex-shrink: 0; }
+.qr-box.hidden { display: none; }
 .qr-box svg { display: block; border-radius: 6px; }
-.out-code { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
+@media (max-width: 600px) {
+  .output { padding: 22px 18px; }
+  .out-grid { flex-direction: column; align-items: stretch; gap: 18px; }
+  .qr-box { align-self: center; }
+  .out-primary-row .btn { flex: 1; }
+}
+.out-code { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
 .proof-toggle { background: transparent; border: 0; color: var(--ink-2); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 .proof-toggle:hover { color: var(--ink); }
 
