@@ -283,34 +283,6 @@ function detectLanguage() {
   return 'en';
 }
 
-function getStampData(lang, ttlMinutes) {
-  const m = String(ttlMinutes);
-  const ringMap = {
-    en: 'MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ • ',
-    tr: 'MAX 24 SAAT • İZ BIRAKMA • TEK OKUMA • ',
-    de: 'MAX 24 STD • KEINE SPUREN • EINMAL LESEN • ',
-    es: 'MÁX 24 HORAS • SIN RASTRO • UN USO • ',
-    fr: 'MAX 24 HEURES • SANS TRACE • LECTURE UNIQUE • ',
-    pt: 'MÁX 24 HORAS • SEM RASTROS • UM USO • ',
-    ru: 'МАКС 24 ЧАСА • БЕЗ СЛЕДОВ • ОДНО ЧТЕНИЕ • '
-  };
-  const hintMap = {
-    en: 'Pick time ↻', tr: 'Süre seç ↻', de: 'Zeit wählen ↻',
-    es: 'Elegir plazo ↻', fr: 'Choisir durée ↻', pt: 'Escolher prazo ↻', ru: 'Выбрать срок ↻'
-  };
-  const parts = {
-    en: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HOUR'], '180': ['3', 'HOURS'], '1440': ['24', 'HOURS'] },
-    tr: { '5': ['5', 'DK'], '15': ['15', 'DK'], '30': ['30', 'DK'], '60': ['1', 'SAAT'], '180': ['3', 'SAAT'], '1440': ['24', 'SAAT'] },
-    de: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'STD'], '180': ['3', 'STD'], '1440': ['24', 'STD'] },
-    es: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HORA'], '180': ['3', 'HORAS'], '1440': ['24', 'HORAS'] },
-    fr: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HEURE'], '180': ['3', 'H'], '1440': ['24', 'H'] },
-    pt: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HORA'], '180': ['3', 'HORAS'], '1440': ['24', 'HORAS'] },
-    ru: { '5': ['5', 'МИН'], '15': ['15', 'МИН'], '30': ['30', 'МИН'], '60': ['1', 'ЧАС'], '180': ['3', 'ЧАСА'], '1440': ['24', 'ЧАСА'] }
-  }[lang] || { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HOUR'], '180': ['3', 'HOURS'], '1440': ['24', 'HOURS'] };
-  const [num, unit] = parts[m] || parts['1440'];
-  return { ring: ringMap[lang] || ringMap.en, num, unit, hint: hintMap[lang] || hintMap.en };
-}
-
 function applyLanguage(code) {
   const lang = I18N[code] ? code : 'en';
   currentLang = lang;

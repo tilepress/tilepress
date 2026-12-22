@@ -49,10 +49,13 @@ function sendSse(res, eventObj) {
   return true;
 }
 
-export function subscribeP2PRoom(id, role, req, res) {
+export function subscribeP2PRoom(id, role, req, res, token = '') {
   const room = rooms.get(id);
   if (!room || room.expiresAt <= Date.now()) {
     return false;
+  }
+  if (role === 'sender' && !safeTokenEqual(room.closeToken, token)) {
+    return 'forbidden';
   }
   room.expiresAt = Date.now() + ROOM_TTL_MS;
 

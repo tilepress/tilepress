@@ -30,7 +30,12 @@ Object.assign(I18N.en, {
   diagCloudTitle: 'Chats & cloud drives',
   diagYou: 'You', diagPeer: 'Your friend',
   footerLeft: 'TilePress · Independent, privacy-first sharing',
-  moreInfo: 'Why TilePress? How does it work?'
+  moreInfo: 'Why TilePress? How does it work?',
+  navAbout: 'About', navPricing: 'Pricing', navPrivacy: 'Privacy', navTerms: 'Terms',
+  optsFmt: 'Options · {ttl} · {policy}', policyBurn: 'deletes after reading', policyKeep: 'multi-read',
+  hintExistingCode: 'Looks like an existing code — switch to Receive to open it.',
+  p2pFirewallErr: 'Direct connection blocked — use Send for files ≤ 15 MB',
+  burnGuardMsg: 'One-time note ready — click "Open now →" to view and delete it.'
 });
 
 Object.assign(I18N.tr, {
@@ -64,7 +69,17 @@ Object.assign(I18N.tr, {
   diagCloudTitle: 'Sohbet & bulut uygulamaları',
   diagYou: 'Sen', diagPeer: 'Arkadaşın',
   footerLeft: 'TilePress · Gizliliğe saygılı, bağımsız paylaşım aracı',
-  moreInfo: 'Neden TilePress? Nasıl çalışır?'
+  moreInfo: 'Neden TilePress? Nasıl çalışır?',
+  navAbout: 'Hakkında', navPricing: 'Fiyatlandırma', navPrivacy: 'Gizlilik', navTerms: 'Koşullar',
+  optsFmt: 'Ayarlar ({ttl} · {policy})', policyBurn: 'okununca silinir', policyKeep: 'çoklu okuma',
+  hintExistingCode: 'Şifreli bir kod yapıştırdın — açmak için Al sekmesine geç.',
+  p2pFirewallErr: 'Güvenlik duvarı doğrudan bağlantıyı engelledi — ≤ 15 MB için Gönder sekmesini kullan.',
+  burnGuardMsg: 'Tek kullanımlık not hazır — görmek ve silmek için "Şimdi aç →" düğmesine tıkla.',
+  burnSelfWarn: 'Tek kullanımlık link: kendin açma, doğrudan alıcıya gönder.',
+  errWriteEmpty: 'Önce bir not yaz veya dosya ekle',
+  errRateLimit: 'Çok fazla istek — lütfen bir dakika bekle',
+  errRamFull: 'RAM tek-okuma havuzu dolu — birazdan tekrar dene',
+  p2pTabWarn: 'Bu sekmeyi açık tut — kapatırsan paylaşım durur.'
 });
 
 Object.assign(I18N.de, {
@@ -92,7 +107,12 @@ Object.assign(I18N.de, {
   t2Title: 'Sofort nach dem Lesen weg', t2Desc: 'Einmal-Links liegen nur kurz im Speicher und verschwinden beim Öffnen.',
   t3Title: 'Handy ↔ PC in Sekunden', t3Desc: 'QR-Code scannen oder 6 Zeichen tippen – ganz ohne Login.',
   diagTitle: 'So bleiben deine Daten bei dir', diagCloudTitle: 'Chats & Cloud-Speicher', diagYou: 'Du', diagPeer: 'Empfänger',
-  footerLeft: 'TilePress · Unabhängig & datenschutzfreundlich', moreInfo: 'Warum TilePress? Wie funktioniert es?'
+  footerLeft: 'TilePress · Unabhängig & datenschutzfreundlich', moreInfo: 'Warum TilePress? Wie funktioniert es?',
+  navAbout: 'Über uns', navPricing: 'Preise', navPrivacy: 'Datenschutz', navTerms: 'Bedingungen',
+  optsFmt: 'Optionen · {ttl} · {policy}', policyBurn: 'nach Lesen löschen', policyKeep: 'mehrfach lesbar',
+  hintExistingCode: 'Sieht wie ein Code aus — zum Öffnen zu Empfangen wechseln.',
+  p2pFirewallErr: 'Firewall blockiert direktes P2P — für ≤ 15 MB Senden nutzen.',
+  burnGuardMsg: 'Einmalnotiz bereit — auf „Jetzt öffnen →“ klicken, um sie anzuzeigen und zu löschen.'
 });
 
 Object.assign(I18N.es, {
@@ -120,7 +140,12 @@ Object.assign(I18N.es, {
   t2Title: 'Desaparece al abrirse', t2Desc: 'Las notas únicas viven en memoria y se borran tras la primera lectura.',
   t3Title: 'Móvil ↔ PC al instante', t3Desc: 'Escanea el QR o escribe el código de 6 letras sin iniciar sesión.',
   diagTitle: 'Cómo mantenemos tus datos en tus manos', diagCloudTitle: 'Chats y nubes', diagYou: 'Tú', diagPeer: 'Tu amigo',
-  footerLeft: 'TilePress · Compartir privado e independiente', moreInfo: '¿Por qué TilePress? ¿Cómo funciona?'
+  footerLeft: 'TilePress · Compartir privado e independiente', moreInfo: '¿Por qué TilePress? ¿Cómo funciona?',
+  navAbout: 'Acerca de', navPricing: 'Precios', navPrivacy: 'Privacidad', navTerms: 'Términos',
+  optsFmt: 'Opciones · {ttl} · {policy}', policyBurn: 'borrar al leer', policyKeep: 'lectura múltiple',
+  hintExistingCode: 'Parece un código cifrado — cambia a Recibir para abrirlo.',
+  p2pFirewallErr: 'El firewall bloqueó P2P directo — usa Enviar para ≤ 15 MB.',
+  burnGuardMsg: 'Nota única lista — pulsa «Abrir ahora →» para verla y borrarla.'
 });
 
 Object.assign(I18N.fr, {
@@ -148,7 +173,12 @@ Object.assign(I18N.fr, {
   t2Title: 'Disparaît dès la lecture', t2Desc: 'Les partages uniques s’effacent dès que votre ami les ouvre.',
   t3Title: 'Mobile ↔ PC en un clin d’œil', t3Desc: 'Scannez le QR ou tapez le code court, sans vous connecter.',
   diagTitle: 'Vos fichiers restent entre vos mains', diagCloudTitle: 'Chats & clouds', diagYou: 'Vous', diagPeer: 'Votre ami',
-  footerLeft: 'TilePress · Partage privé et indépendant', moreInfo: 'Pourquoi TilePress ? Comment ça marche ?'
+  footerLeft: 'TilePress · Partage privé et indépendant', moreInfo: 'Pourquoi TilePress ? Comment ça marche ?',
+  navAbout: 'À propos', navPricing: 'Tarifs', navPrivacy: 'Confidentialité', navTerms: 'Conditions',
+  optsFmt: 'Options · {ttl} · {policy}', policyBurn: 'effacé après lecture', policyKeep: 'lecture multiple',
+  hintExistingCode: 'Code détecté — passez sur Recevoir pour l’ouvrir.',
+  p2pFirewallErr: 'Pare-feu bloquant le P2P direct — utilisez Envoyer (≤ 15 Mo).',
+  burnGuardMsg: 'Note à lecture unique prête — cliquez sur « Ouvrir → » pour la lire et la supprimer.'
 });
 
 Object.assign(I18N.pt, {
@@ -176,7 +206,12 @@ Object.assign(I18N.pt, {
   t2Title: 'Apagado assim que é lido', t2Desc: 'Links únicos somem da memória no instante em que são abertos.',
   t3Title: 'Celular ↔ PC num instante', t3Desc: 'Escaneie o QR ou digite o código curto sem fazer login.',
   diagTitle: 'Como seus dados continuam só seus', diagCloudTitle: 'Chats e nuvens', diagYou: 'Você', diagPeer: 'Seu amigo',
-  footerLeft: 'TilePress · Compartilhamento privado e independente', moreInfo: 'Por que TilePress? Como funciona?'
+  footerLeft: 'TilePress · Compartilhamento privado e independente', moreInfo: 'Por que TilePress? Como funciona?',
+  navAbout: 'Sobre', navPricing: 'Preços', navPrivacy: 'Privacidade', navTerms: 'Termos',
+  optsFmt: 'Opções · {ttl} · {policy}', policyBurn: 'apaga após ler', policyKeep: 'múltiplas leituras',
+  hintExistingCode: 'Parece um código existente — mude para Receber para abrir.',
+  p2pFirewallErr: 'Firewall bloqueou P2P direto — use Enviar para ≤ 15 MB.',
+  burnGuardMsg: 'Nota de leitura única pronta — clique em "Abrir agora →" para ler e apagar.'
 });
 
 Object.assign(I18N.ru, {
@@ -204,5 +239,10 @@ Object.assign(I18N.ru, {
   t2Title: 'Удаляется сразу после чтения', t2Desc: 'Одноразовые ссылки живут только в памяти и исчезают при открытии.',
   t3Title: 'Телефон ↔ ПК за секунду', t3Desc: 'Отсканируйте QR или введите короткий код без входа в аккаунт.',
   diagTitle: 'Как ваши данные остаются только вашими', diagCloudTitle: 'Чаты и облака', diagYou: 'Вы', diagPeer: 'Ваш друг',
-  footerLeft: 'TilePress · Независимый приватный обмен', moreInfo: 'Зачем TilePress? Как это работает?'
+  footerLeft: 'TilePress · Независимый приватный обмен', moreInfo: 'Зачем TilePress? Как это работает?',
+  navAbout: 'О проекте', navPricing: 'Тарифы', navPrivacy: 'Конфиденциальность', navTerms: 'Условия',
+  optsFmt: 'Настройки · {ttl} · {policy}', policyBurn: 'удалить после чтения', policyKeep: 'многократное чтение',
+  hintExistingCode: 'Похоже на шифр-код — перейдите во вкладку «Получить».',
+  p2pFirewallErr: 'Сеть блокирует прямой P2P — для ≤ 15 МБ используйте «Отправить».',
+  burnGuardMsg: 'Одноразовая заметка готова — нажмите «Открыть →», чтобы прочитать и удалить.'
 });

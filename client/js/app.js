@@ -4,6 +4,7 @@ function syncModeUi() {
   if (!HAS_API) {
     el.shortBtn.classList.add('hidden');
     el.shortBtn.parentNode.insertBefore(el.offlineBtn, el.shortBtn);
+    $('offlineRow')?.classList.add('hidden');
     el.offlineBtn.className = 'btn btn-primary btn-lg';
     el.offlineBtn.textContent = tr('genOfflineBtn');
     el.modeHint.textContent = tr('offlineNote');
@@ -326,10 +327,14 @@ if (el.langSelect) {
   el.langSelect.addEventListener('change', () => {
     applyLanguage(el.langSelect.value);
     syncModeUi();
+    syncOptsSummary();
     renderThumbs();
   });
 }
+el.ttlSelect?.addEventListener('change', syncOptsSummary);
+el.burnToggle?.addEventListener('change', syncOptsSummary);
 syncModeUi();
+syncOptsSummary();
 renderThumbs();
 
 (async () => {

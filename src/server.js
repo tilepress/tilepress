@@ -148,13 +148,15 @@ async function handleRequest(req, res) {
   if (p2pEvents && method === 'GET') {
     if (!checkRateLimit(clientIp, 'p2p', 180)) return sendJson(req, res, 429, { error: 'rate_limit' });
     const idCheck = idSchema.safeParse(p2pEvents[1]);
-    const role = new URL(req.url || '/', 'http://localhost').searchParams.get('role');
+    const params = new URL(req.url || '/', 'http://localhost').searchParams;
+    const role = params.get('role');
+    const token = params.get('token') || '';
     if (!idCheck.success || (role !== 'sender' && role !== 'receiver')) {
       return sendJson(req, res, 400, { error: 'invalid_params' });
     }
-    if (!subscribeP2PRoom(idCheck.data, role, req, res)) {
-      return sendJson(req, res, 404, { error: 'room_not_found' });
-    }
+    const sub = subscribeP2PRoom(idCheck.data, role, req, res, token);
+    if (sub === 'forbidden') return sendJson(req, res, 403, { error: 'forbidden' });
+    if (!sub) return sendJson(req, res, 404, { error: 'room_not_found' });
     return;
   }
 

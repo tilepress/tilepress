@@ -294,8 +294,10 @@ async function addMediaFiles(fileList) {
   renderThumbs();
   if (oversized.length) {
     if (HAS_API && typeof p2p !== 'undefined') {
+      const allFiles = [...state.attachedMedia.map((m) => m.srcFile).filter(Boolean), ...oversized];
+      clearAttachedMedia();
       switchTab('p2p');
-      p2p.startSender(oversized);
+      p2p.startSender(allFiles);
     } else {
       showOversizedPrompt(oversized[0], 0);
     }
@@ -312,6 +314,7 @@ function showReader(result, badgeText) {
   el.readerBody.innerHTML = text ? renderMd(text) : '';
   el.readerBody.style.display = text ? 'block' : 'none';
   el.copyTextBtn.style.display = text ? 'inline-flex' : 'none';
+  el.fontBtn.style.display = text ? 'inline-flex' : 'none';
 
   el.readerGallery.innerHTML = '';
   images.forEach((im) => {
@@ -363,4 +366,12 @@ function closeReader() {
   el.readerGallery.innerHTML = '';
   el.readerView.classList.remove('show');
   switchTab(state.activeTab);
+}
+
+function syncOptsSummary() {
+  const sum = $('optsSummary');
+  if (!sum || !el.ttlSelect || !el.burnToggle) return;
+  const ttlText = el.ttlSelect.selectedOptions?.[0]?.textContent || tr('ttl60');
+  const policyText = el.burnToggle.checked ? tr('policyBurn') : tr('policyKeep');
+  sum.textContent = tr('optsFmt', { ttl: ttlText, policy: policyText });
 }

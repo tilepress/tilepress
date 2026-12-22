@@ -208,7 +208,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
       dc.onopen = () => { setStatus(tr('p2pPreparing'), 'live'); setTimeout(beginSend, 600); };
       dc.onerror = () => setStatus(tr('p2pChannelErr'), 'err');
 
-      const es = new EventSource(`${P2P_API}/${encodeURIComponent(room.id)}/events?role=sender`);
+      const es = new EventSource(`${P2P_API}/${encodeURIComponent(room.id)}/events?role=sender&token=${encodeURIComponent(room.token || '')}`);
       p2pState.es = es;
       es.onmessage = async (ev) => {
         const msg = JSON.parse(ev.data);

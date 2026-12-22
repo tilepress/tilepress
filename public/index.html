@@ -516,7 +516,7 @@ textarea.code::placeholder { color: var(--ink-3); }
               <summary>
                 <span class="opts-pill-hint">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-                  <span data-i18n="moreOpts">Options · 1 hour · deletes after reading</span>
+                  <span id="optsSummary" data-i18n="moreOpts">Options · 1 hour · deletes after reading</span>
                 </span>
               </summary>
               <div class="opts-strip">
@@ -558,7 +558,7 @@ textarea.code::placeholder { color: var(--ink-3); }
                   <input type="checkbox" id="directToggle">
                   <span data-i18n="directLabel">Stream live without uploading (keep tab open)</span>
                 </label>
-                <div class="more-row">
+                <div id="offlineRow" class="more-row">
                   <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
                   <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
                 </div>
@@ -780,12 +780,12 @@ textarea.code::placeholder { color: var(--ink-3); }
     <footer class="footer">
       <span data-i18n="footerLeft">TilePress · Independent, privacy-first sharing</span>
       <div class="footer-links">
-        <a href="/about">About</a>
-        <a href="/about#pricing">Pricing</a>
+        <a href="/about" data-i18n="navAbout">About</a>
+        <a href="/about#pricing" data-i18n="navPricing">Pricing</a>
         <a href="/about#cli-mcp">CLI &amp; MCP</a>
         <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+        <a href="/privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="/terms" data-i18n="navTerms">Terms</a>
       </div>
     </footer>
   </div>
@@ -1310,34 +1310,6 @@ function detectLanguage() {
   return 'en';
 }
 
-function getStampData(lang, ttlMinutes) {
-  const m = String(ttlMinutes);
-  const ringMap = {
-    en: 'MAX 24 HOURS • LEAVE NO TRACE • BURN ON READ • ',
-    tr: 'MAX 24 SAAT • İZ BIRAKMA • TEK OKUMA • ',
-    de: 'MAX 24 STD • KEINE SPUREN • EINMAL LESEN • ',
-    es: 'MÁX 24 HORAS • SIN RASTRO • UN USO • ',
-    fr: 'MAX 24 HEURES • SANS TRACE • LECTURE UNIQUE • ',
-    pt: 'MÁX 24 HORAS • SEM RASTROS • UM USO • ',
-    ru: 'МАКС 24 ЧАСА • БЕЗ СЛЕДОВ • ОДНО ЧТЕНИЕ • '
-  };
-  const hintMap = {
-    en: 'Pick time ↻', tr: 'Süre seç ↻', de: 'Zeit wählen ↻',
-    es: 'Elegir plazo ↻', fr: 'Choisir durée ↻', pt: 'Escolher prazo ↻', ru: 'Выбрать срок ↻'
-  };
-  const parts = {
-    en: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HOUR'], '180': ['3', 'HOURS'], '1440': ['24', 'HOURS'] },
-    tr: { '5': ['5', 'DK'], '15': ['15', 'DK'], '30': ['30', 'DK'], '60': ['1', 'SAAT'], '180': ['3', 'SAAT'], '1440': ['24', 'SAAT'] },
-    de: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'STD'], '180': ['3', 'STD'], '1440': ['24', 'STD'] },
-    es: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HORA'], '180': ['3', 'HORAS'], '1440': ['24', 'HORAS'] },
-    fr: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HEURE'], '180': ['3', 'H'], '1440': ['24', 'H'] },
-    pt: { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HORA'], '180': ['3', 'HORAS'], '1440': ['24', 'HORAS'] },
-    ru: { '5': ['5', 'МИН'], '15': ['15', 'МИН'], '30': ['30', 'МИН'], '60': ['1', 'ЧАС'], '180': ['3', 'ЧАСА'], '1440': ['24', 'ЧАСА'] }
-  }[lang] || { '5': ['5', 'MIN'], '15': ['15', 'MIN'], '30': ['30', 'MIN'], '60': ['1', 'HOUR'], '180': ['3', 'HOURS'], '1440': ['24', 'HOURS'] };
-  const [num, unit] = parts[m] || parts['1440'];
-  return { ring: ringMap[lang] || ringMap.en, num, unit, hint: hintMap[lang] || hintMap.en };
-}
-
 function applyLanguage(code) {
   const lang = I18N[code] ? code : 'en';
   currentLang = lang;
@@ -1389,7 +1361,12 @@ Object.assign(I18N.en, {
   diagCloudTitle: 'Chats & cloud drives',
   diagYou: 'You', diagPeer: 'Your friend',
   footerLeft: 'TilePress · Independent, privacy-first sharing',
-  moreInfo: 'Why TilePress? How does it work?'
+  moreInfo: 'Why TilePress? How does it work?',
+  navAbout: 'About', navPricing: 'Pricing', navPrivacy: 'Privacy', navTerms: 'Terms',
+  optsFmt: 'Options · {ttl} · {policy}', policyBurn: 'deletes after reading', policyKeep: 'multi-read',
+  hintExistingCode: 'Looks like an existing code — switch to Receive to open it.',
+  p2pFirewallErr: 'Direct connection blocked — use Send for files ≤ 15 MB',
+  burnGuardMsg: 'One-time note ready — click "Open now →" to view and delete it.'
 });
 
 Object.assign(I18N.tr, {
@@ -1423,7 +1400,17 @@ Object.assign(I18N.tr, {
   diagCloudTitle: 'Sohbet & bulut uygulamaları',
   diagYou: 'Sen', diagPeer: 'Arkadaşın',
   footerLeft: 'TilePress · Gizliliğe saygılı, bağımsız paylaşım aracı',
-  moreInfo: 'Neden TilePress? Nasıl çalışır?'
+  moreInfo: 'Neden TilePress? Nasıl çalışır?',
+  navAbout: 'Hakkında', navPricing: 'Fiyatlandırma', navPrivacy: 'Gizlilik', navTerms: 'Koşullar',
+  optsFmt: 'Ayarlar ({ttl} · {policy})', policyBurn: 'okununca silinir', policyKeep: 'çoklu okuma',
+  hintExistingCode: 'Şifreli bir kod yapıştırdın — açmak için Al sekmesine geç.',
+  p2pFirewallErr: 'Güvenlik duvarı doğrudan bağlantıyı engelledi — ≤ 15 MB için Gönder sekmesini kullan.',
+  burnGuardMsg: 'Tek kullanımlık not hazır — görmek ve silmek için "Şimdi aç →" düğmesine tıkla.',
+  burnSelfWarn: 'Tek kullanımlık link: kendin açma, doğrudan alıcıya gönder.',
+  errWriteEmpty: 'Önce bir not yaz veya dosya ekle',
+  errRateLimit: 'Çok fazla istek — lütfen bir dakika bekle',
+  errRamFull: 'RAM tek-okuma havuzu dolu — birazdan tekrar dene',
+  p2pTabWarn: 'Bu sekmeyi açık tut — kapatırsan paylaşım durur.'
 });
 
 Object.assign(I18N.de, {
@@ -1451,7 +1438,12 @@ Object.assign(I18N.de, {
   t2Title: 'Sofort nach dem Lesen weg', t2Desc: 'Einmal-Links liegen nur kurz im Speicher und verschwinden beim Öffnen.',
   t3Title: 'Handy ↔ PC in Sekunden', t3Desc: 'QR-Code scannen oder 6 Zeichen tippen – ganz ohne Login.',
   diagTitle: 'So bleiben deine Daten bei dir', diagCloudTitle: 'Chats & Cloud-Speicher', diagYou: 'Du', diagPeer: 'Empfänger',
-  footerLeft: 'TilePress · Unabhängig & datenschutzfreundlich', moreInfo: 'Warum TilePress? Wie funktioniert es?'
+  footerLeft: 'TilePress · Unabhängig & datenschutzfreundlich', moreInfo: 'Warum TilePress? Wie funktioniert es?',
+  navAbout: 'Über uns', navPricing: 'Preise', navPrivacy: 'Datenschutz', navTerms: 'Bedingungen',
+  optsFmt: 'Optionen · {ttl} · {policy}', policyBurn: 'nach Lesen löschen', policyKeep: 'mehrfach lesbar',
+  hintExistingCode: 'Sieht wie ein Code aus — zum Öffnen zu Empfangen wechseln.',
+  p2pFirewallErr: 'Firewall blockiert direktes P2P — für ≤ 15 MB Senden nutzen.',
+  burnGuardMsg: 'Einmalnotiz bereit — auf „Jetzt öffnen →“ klicken, um sie anzuzeigen und zu löschen.'
 });
 
 Object.assign(I18N.es, {
@@ -1479,7 +1471,12 @@ Object.assign(I18N.es, {
   t2Title: 'Desaparece al abrirse', t2Desc: 'Las notas únicas viven en memoria y se borran tras la primera lectura.',
   t3Title: 'Móvil ↔ PC al instante', t3Desc: 'Escanea el QR o escribe el código de 6 letras sin iniciar sesión.',
   diagTitle: 'Cómo mantenemos tus datos en tus manos', diagCloudTitle: 'Chats y nubes', diagYou: 'Tú', diagPeer: 'Tu amigo',
-  footerLeft: 'TilePress · Compartir privado e independiente', moreInfo: '¿Por qué TilePress? ¿Cómo funciona?'
+  footerLeft: 'TilePress · Compartir privado e independiente', moreInfo: '¿Por qué TilePress? ¿Cómo funciona?',
+  navAbout: 'Acerca de', navPricing: 'Precios', navPrivacy: 'Privacidad', navTerms: 'Términos',
+  optsFmt: 'Opciones · {ttl} · {policy}', policyBurn: 'borrar al leer', policyKeep: 'lectura múltiple',
+  hintExistingCode: 'Parece un código cifrado — cambia a Recibir para abrirlo.',
+  p2pFirewallErr: 'El firewall bloqueó P2P directo — usa Enviar para ≤ 15 MB.',
+  burnGuardMsg: 'Nota única lista — pulsa «Abrir ahora →» para verla y borrarla.'
 });
 
 Object.assign(I18N.fr, {
@@ -1507,7 +1504,12 @@ Object.assign(I18N.fr, {
   t2Title: 'Disparaît dès la lecture', t2Desc: 'Les partages uniques s’effacent dès que votre ami les ouvre.',
   t3Title: 'Mobile ↔ PC en un clin d’œil', t3Desc: 'Scannez le QR ou tapez le code court, sans vous connecter.',
   diagTitle: 'Vos fichiers restent entre vos mains', diagCloudTitle: 'Chats & clouds', diagYou: 'Vous', diagPeer: 'Votre ami',
-  footerLeft: 'TilePress · Partage privé et indépendant', moreInfo: 'Pourquoi TilePress ? Comment ça marche ?'
+  footerLeft: 'TilePress · Partage privé et indépendant', moreInfo: 'Pourquoi TilePress ? Comment ça marche ?',
+  navAbout: 'À propos', navPricing: 'Tarifs', navPrivacy: 'Confidentialité', navTerms: 'Conditions',
+  optsFmt: 'Options · {ttl} · {policy}', policyBurn: 'effacé après lecture', policyKeep: 'lecture multiple',
+  hintExistingCode: 'Code détecté — passez sur Recevoir pour l’ouvrir.',
+  p2pFirewallErr: 'Pare-feu bloquant le P2P direct — utilisez Envoyer (≤ 15 Mo).',
+  burnGuardMsg: 'Note à lecture unique prête — cliquez sur « Ouvrir → » pour la lire et la supprimer.'
 });
 
 Object.assign(I18N.pt, {
@@ -1535,7 +1537,12 @@ Object.assign(I18N.pt, {
   t2Title: 'Apagado assim que é lido', t2Desc: 'Links únicos somem da memória no instante em que são abertos.',
   t3Title: 'Celular ↔ PC num instante', t3Desc: 'Escaneie o QR ou digite o código curto sem fazer login.',
   diagTitle: 'Como seus dados continuam só seus', diagCloudTitle: 'Chats e nuvens', diagYou: 'Você', diagPeer: 'Seu amigo',
-  footerLeft: 'TilePress · Compartilhamento privado e independente', moreInfo: 'Por que TilePress? Como funciona?'
+  footerLeft: 'TilePress · Compartilhamento privado e independente', moreInfo: 'Por que TilePress? Como funciona?',
+  navAbout: 'Sobre', navPricing: 'Preços', navPrivacy: 'Privacidade', navTerms: 'Termos',
+  optsFmt: 'Opções · {ttl} · {policy}', policyBurn: 'apaga após ler', policyKeep: 'múltiplas leituras',
+  hintExistingCode: 'Parece um código existente — mude para Receber para abrir.',
+  p2pFirewallErr: 'Firewall bloqueou P2P direto — use Enviar para ≤ 15 MB.',
+  burnGuardMsg: 'Nota de leitura única pronta — clique em "Abrir agora →" para ler e apagar.'
 });
 
 Object.assign(I18N.ru, {
@@ -1563,7 +1570,12 @@ Object.assign(I18N.ru, {
   t2Title: 'Удаляется сразу после чтения', t2Desc: 'Одноразовые ссылки живут только в памяти и исчезают при открытии.',
   t3Title: 'Телефон ↔ ПК за секунду', t3Desc: 'Отсканируйте QR или введите короткий код без входа в аккаунт.',
   diagTitle: 'Как ваши данные остаются только вашими', diagCloudTitle: 'Чаты и облака', diagYou: 'Вы', diagPeer: 'Ваш друг',
-  footerLeft: 'TilePress · Независимый приватный обмен', moreInfo: 'Зачем TilePress? Как это работает?'
+  footerLeft: 'TilePress · Независимый приватный обмен', moreInfo: 'Зачем TilePress? Как это работает?',
+  navAbout: 'О проекте', navPricing: 'Тарифы', navPrivacy: 'Конфиденциальность', navTerms: 'Условия',
+  optsFmt: 'Настройки · {ttl} · {policy}', policyBurn: 'удалить после чтения', policyKeep: 'многократное чтение',
+  hintExistingCode: 'Похоже на шифр-код — перейдите во вкладку «Получить».',
+  p2pFirewallErr: 'Сеть блокирует прямой P2P — для ≤ 15 МБ используйте «Отправить».',
+  burnGuardMsg: 'Одноразовая заметка готова — нажмите «Открыть →», чтобы прочитать и удалить.'
 });
 
   /* --- crypto.js --- */
@@ -2359,7 +2371,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
       dc.onopen = () => { setStatus(tr('p2pPreparing'), 'live'); setTimeout(beginSend, 600); };
       dc.onerror = () => setStatus(tr('p2pChannelErr'), 'err');
 
-      const es = new EventSource(`${P2P_API}/${encodeURIComponent(room.id)}/events?role=sender`);
+      const es = new EventSource(`${P2P_API}/${encodeURIComponent(room.id)}/events?role=sender&token=${encodeURIComponent(room.token || '')}`);
       p2pState.es = es;
       es.onmessage = async (ev) => {
         const msg = JSON.parse(ev.data);
@@ -2825,8 +2837,10 @@ async function addMediaFiles(fileList) {
   renderThumbs();
   if (oversized.length) {
     if (HAS_API && typeof p2p !== 'undefined') {
+      const allFiles = [...state.attachedMedia.map((m) => m.srcFile).filter(Boolean), ...oversized];
+      clearAttachedMedia();
       switchTab('p2p');
-      p2p.startSender(oversized);
+      p2p.startSender(allFiles);
     } else {
       showOversizedPrompt(oversized[0], 0);
     }
@@ -2843,6 +2857,7 @@ function showReader(result, badgeText) {
   el.readerBody.innerHTML = text ? renderMd(text) : '';
   el.readerBody.style.display = text ? 'block' : 'none';
   el.copyTextBtn.style.display = text ? 'inline-flex' : 'none';
+  el.fontBtn.style.display = text ? 'inline-flex' : 'none';
 
   el.readerGallery.innerHTML = '';
   images.forEach((im) => {
@@ -2896,6 +2911,14 @@ function closeReader() {
   switchTab(state.activeTab);
 }
 
+function syncOptsSummary() {
+  const sum = $('optsSummary');
+  if (!sum || !el.ttlSelect || !el.burnToggle) return;
+  const ttlText = el.ttlSelect.selectedOptions?.[0]?.textContent || tr('ttl60');
+  const policyText = el.burnToggle.checked ? tr('policyBurn') : tr('policyKeep');
+  sum.textContent = tr('optsFmt', { ttl: ttlText, policy: policyText });
+}
+
   /* --- app.js --- */
 const p2p = createP2PController({ el, hasApi: HAS_API, toast, copyText, switchTab });
 
@@ -2903,6 +2926,7 @@ function syncModeUi() {
   if (!HAS_API) {
     el.shortBtn.classList.add('hidden');
     el.shortBtn.parentNode.insertBefore(el.offlineBtn, el.shortBtn);
+    $('offlineRow')?.classList.add('hidden');
     el.offlineBtn.className = 'btn btn-primary btn-lg';
     el.offlineBtn.textContent = tr('genOfflineBtn');
     el.modeHint.textContent = tr('offlineNote');
@@ -3225,10 +3249,14 @@ if (el.langSelect) {
   el.langSelect.addEventListener('change', () => {
     applyLanguage(el.langSelect.value);
     syncModeUi();
+    syncOptsSummary();
     renderThumbs();
   });
 }
+el.ttlSelect?.addEventListener('change', syncOptsSummary);
+el.burnToggle?.addEventListener('change', syncOptsSummary);
 syncModeUi();
+syncOptsSummary();
 renderThumbs();
 
 (async () => {
