@@ -73,7 +73,8 @@ const I18N = {
     p2pTabWarn: 'Keep this tab open — closing it stops the transfer.',
     p2pFallbackLabel: 'Use encrypted one-time link if direct transfer fails (≤ 15 MB)',
     p2pFallbackRunning: 'Direct blocked — creating encrypted one-time link…',
-    p2pFallbackDone: 'Direct blocked — encrypted one-time link ready!'
+    p2pFallbackDone: 'Direct blocked — encrypted one-time link ready!',
+    p2pJoinLbl: 'Have a code?', p2pCodePh: 'e.g. K8X2M1', p2pJoinBtn: 'Connect', p2pCodeCaption: 'SHARE CODE'
   },
   tr: {
     pageTitle: 'TilePress — Bir kez gönder. İz bırakma.',
@@ -149,7 +150,8 @@ const I18N = {
     p2pTabWarn: 'Bu sekmeyi açık tutun — kapatırsanız paylaşım durur.',
     p2pFallbackLabel: 'Doğrudan bağlantı kurulamazsa şifreli tek-okuma linke geç (≤ 15 MB)',
     p2pFallbackRunning: 'Doğrudan bağlantı engellendi — şifreli link hazırlanıyor…',
-    p2pFallbackDone: 'Doğrudan bağlantı engellendi — şifreli tek-okuma link hazır!'
+    p2pFallbackDone: 'Doğrudan bağlantı engellendi — şifreli tek-okuma link hazır!',
+    p2pJoinLbl: 'Kodun var mı?', p2pCodePh: 'örn. K8X2M1', p2pJoinBtn: 'Bağlan', p2pCodeCaption: 'PAYLAŞIM KODU'
   },
   de: {
     pageTitle: 'TilePress — Einmal senden. Keine Spuren.',
@@ -219,6 +221,7 @@ const I18N = {
     p2pTabWarn: 'Tab offen lassen — beim Schließen stoppt die Übertragung.',
     p2pFallbackLabel: 'Bei Verbindungsproblem verschlüsselten Einmal-Link nutzen (≤ 15 MB)',
     p2pFallbackRunning: 'Direkt blockiert — Einmal-Link wird erstellt…',
-    p2pFallbackDone: 'Direkt blockiert — verschlüsselter Einmal-Link bereit!'
+    p2pFallbackDone: 'Direkt blockiert — verschlüsselter Einmal-Link bereit!',
+    p2pJoinLbl: 'Code vorhanden?', p2pCodePh: 'z.B. K8X2M1', p2pJoinBtn: 'Verbinden', p2pCodeCaption: 'TEILEN-CODE'
   }
 };

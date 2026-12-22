@@ -53,6 +53,8 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     el.p2pFill.style.width = '0%';
     el.p2pSpeed.textContent = '';
     el.p2pLinkBox.classList.add('hidden');
+    el.p2pCodeBanner?.classList.add('hidden');
+    el.p2pJoinRow?.classList.remove('hidden');
     el.p2pTabWarn?.classList.add('hidden');
     el.p2pFallbackRow?.classList.add('hidden');
     el.p2pCopyBtn.classList.add('hidden');
@@ -109,6 +111,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     p2pState.role = 'sender';
     const totalBytes = fileList.reduce((acc, f) => acc + f.size, 0);
     el.p2pDropZone.classList.add('hidden');
+    el.p2pJoinRow?.classList.add('hidden');
     el.p2pPanel.classList.add('show');
     el.p2pFileName.textContent = fileList.length > 1 ? tr('outFiles', { n: fileList.length }) : fileList[0].name;
     el.p2pFileSize.textContent = formatBytes(totalBytes);
@@ -123,6 +126,11 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
       p2pState.link = room.url;
       el.p2pLinkBox.textContent = room.url;
       el.p2pLinkBox.classList.remove('hidden');
+      if (el.p2pCodeText && el.p2pCodeBanner) {
+        const up = String(room.id || '').toUpperCase();
+        el.p2pCodeText.textContent = up.length === 6 ? `${up.slice(0, 3)} ${up.slice(3)}` : up;
+        el.p2pCodeBanner.classList.remove('hidden');
+      }
       el.p2pTabWarn?.classList.remove('hidden');
       el.p2pFallbackRow?.classList.toggle('hidden', totalBytes > MAX_TOTAL_BYTES);
       el.p2pCopyBtn.classList.remove('hidden');
@@ -153,6 +161,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
           const finalUrl = `${saved.url}.${autoKey}`;
           p2pState.link = finalUrl;
           el.p2pLinkBox.textContent = finalUrl;
+          el.p2pCodeBanner?.classList.add('hidden');
           el.p2pTabWarn?.classList.add('hidden');
           el.p2pFallbackRow?.classList.add('hidden');
           if (el.p2pQrBox) {
@@ -245,6 +254,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     p2pState.role = 'receiver';
     switchTab('p2p');
     el.p2pDropZone.classList.add('hidden');
+    el.p2pJoinRow?.classList.add('hidden');
     el.p2pPanel.classList.add('show');
     el.p2pFileName.textContent = tr('p2pConnecting');
     el.p2pFileSize.textContent = '—';

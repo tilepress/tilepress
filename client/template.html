@@ -212,10 +212,20 @@
             <input type="file" id="p2pFileInput" class="hidden" multiple>
           </div>
 
+          <div id="p2pJoinRow" class="p2p-join-row">
+            <label class="p2p-join-lbl" for="p2pCodeInput" data-i18n="p2pJoinLbl">Have a code?</label>
+            <input type="text" id="p2pCodeInput" class="p2p-code-input" maxlength="10" autocomplete="off" spellcheck="false" data-i18n-ph="p2pCodePh" placeholder="e.g. K8X2M1">
+            <button type="button" id="p2pJoinBtn" class="btn btn-sm" data-i18n="p2pJoinBtn">Connect</button>
+          </div>
+
           <div id="p2pPanel" class="p2p-panel">
             <div class="p2p-file-row">
               <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
               <span id="p2pFileSize" class="p2p-meta">—</span>
+            </div>
+            <div id="p2pCodeBanner" class="p2p-code-banner hidden">
+              <span class="p2p-code-caption" data-i18n="p2pCodeCaption">SHARE CODE</span>
+              <strong id="p2pCodeText" class="p2p-code-big"></strong>
             </div>
             <div id="p2pLinkBox" class="short-box hidden"></div>
             <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>

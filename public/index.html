@@ -330,6 +330,15 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .p2p-fallback-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--ink-2); cursor: pointer; user-select: none; }
 .p2p-fallback-row.hidden { display: none; }
 .p2p-fallback-row input { width: 15px; height: 15px; accent-color: var(--vermilion); cursor: pointer; flex-shrink: 0; }
+.p2p-join-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding-top: 2px; }
+.p2p-join-row.hidden { display: none; }
+.p2p-join-lbl { font-size: 0.85rem; color: var(--ink-2); font-weight: 500; }
+.p2p-code-input { width: 124px; text-align: center; text-transform: uppercase; letter-spacing: 0.14em; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 7px; padding: 6px 10px; outline: none; }
+.p2p-code-input:focus { border-color: var(--ink); background: var(--surface); }
+.p2p-code-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line-strong); }
+.p2p-code-banner.hidden { display: none; }
+.p2p-code-caption { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-2); }
+.p2p-code-big { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.18em; color: var(--vermilion); user-select: all; }
 
 /* Reader */
 .reader { display: none; flex-direction: column; gap: 18px; padding: 22px; }
@@ -594,10 +603,20 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
             <input type="file" id="p2pFileInput" class="hidden" multiple>
           </div>
 
+          <div id="p2pJoinRow" class="p2p-join-row">
+            <label class="p2p-join-lbl" for="p2pCodeInput" data-i18n="p2pJoinLbl">Have a code?</label>
+            <input type="text" id="p2pCodeInput" class="p2p-code-input" maxlength="10" autocomplete="off" spellcheck="false" data-i18n-ph="p2pCodePh" placeholder="e.g. K8X2M1">
+            <button type="button" id="p2pJoinBtn" class="btn btn-sm" data-i18n="p2pJoinBtn">Connect</button>
+          </div>
+
           <div id="p2pPanel" class="p2p-panel">
             <div class="p2p-file-row">
               <span id="p2pFileName" class="p2p-fname">Waiting for file…</span>
               <span id="p2pFileSize" class="p2p-meta">—</span>
+            </div>
+            <div id="p2pCodeBanner" class="p2p-code-banner hidden">
+              <span class="p2p-code-caption" data-i18n="p2pCodeCaption">SHARE CODE</span>
+              <strong id="p2pCodeText" class="p2p-code-big"></strong>
             </div>
             <div id="p2pLinkBox" class="short-box hidden"></div>
             <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
@@ -855,7 +874,8 @@ const I18N = {
     p2pTabWarn: 'Keep this tab open — closing it stops the transfer.',
     p2pFallbackLabel: 'Use encrypted one-time link if direct transfer fails (≤ 15 MB)',
     p2pFallbackRunning: 'Direct blocked — creating encrypted one-time link…',
-    p2pFallbackDone: 'Direct blocked — encrypted one-time link ready!'
+    p2pFallbackDone: 'Direct blocked — encrypted one-time link ready!',
+    p2pJoinLbl: 'Have a code?', p2pCodePh: 'e.g. K8X2M1', p2pJoinBtn: 'Connect', p2pCodeCaption: 'SHARE CODE'
   },
   tr: {
     pageTitle: 'TilePress — Bir kez gönder. İz bırakma.',
@@ -931,7 +951,8 @@ const I18N = {
     p2pTabWarn: 'Bu sekmeyi açık tutun — kapatırsanız paylaşım durur.',
     p2pFallbackLabel: 'Doğrudan bağlantı kurulamazsa şifreli tek-okuma linke geç (≤ 15 MB)',
     p2pFallbackRunning: 'Doğrudan bağlantı engellendi — şifreli link hazırlanıyor…',
-    p2pFallbackDone: 'Doğrudan bağlantı engellendi — şifreli tek-okuma link hazır!'
+    p2pFallbackDone: 'Doğrudan bağlantı engellendi — şifreli tek-okuma link hazır!',
+    p2pJoinLbl: 'Kodun var mı?', p2pCodePh: 'örn. K8X2M1', p2pJoinBtn: 'Bağlan', p2pCodeCaption: 'PAYLAŞIM KODU'
   },
   de: {
     pageTitle: 'TilePress — Einmal senden. Keine Spuren.',
@@ -1001,7 +1022,8 @@ const I18N = {
     p2pTabWarn: 'Tab offen lassen — beim Schließen stoppt die Übertragung.',
     p2pFallbackLabel: 'Bei Verbindungsproblem verschlüsselten Einmal-Link nutzen (≤ 15 MB)',
     p2pFallbackRunning: 'Direkt blockiert — Einmal-Link wird erstellt…',
-    p2pFallbackDone: 'Direkt blockiert — verschlüsselter Einmal-Link bereit!'
+    p2pFallbackDone: 'Direkt blockiert — verschlüsselter Einmal-Link bereit!',
+    p2pJoinLbl: 'Code vorhanden?', p2pCodePh: 'z.B. K8X2M1', p2pJoinBtn: 'Verbinden', p2pCodeCaption: 'TEILEN-CODE'
   }
 };
 
@@ -1070,7 +1092,7 @@ Object.assign(I18N, {
     p2pStartErr: 'No se pudo iniciar P2P', p2pConnecting: 'Conectando al emisor…',
     p2pJoining: 'Uniéndose al canal…', p2pReceiving: 'Recibiendo directamente…',
     p2pReadySave: '¡Recibido — listo para guardar!', p2pRoomNotFound: 'Sala no encontrada o expirada',
-    p2pStoppedToast: 'Sesión P2P cerrada', p2pTabWarn: 'Mantén esta pestaña abierta — cerrarla detiene el envío.', p2pFallbackLabel: 'Usar enlace cifrado único si falla la conexión directa (≤ 15 MB)', p2pFallbackRunning: 'Directo bloqueado — creando enlace cifrado…', p2pFallbackDone: 'Directo bloqueado — ¡enlace cifrado listo!'
+    p2pStoppedToast: 'Sesión P2P cerrada', p2pTabWarn: 'Mantén esta pestaña abierta — cerrarla detiene el envío.', p2pFallbackLabel: 'Usar enlace cifrado único si falla la conexión directa (≤ 15 MB)', p2pFallbackRunning: 'Directo bloqueado — creando enlace cifrado…', p2pFallbackDone: 'Directo bloqueado — ¡enlace cifrado listo!', p2pJoinLbl: '¿Tienes código?', p2pCodePh: 'ej. K8X2M1', p2pJoinBtn: 'Conectar', p2pCodeCaption: 'CÓDIGO'
   },
   fr: {
     pageTitle: 'TilePress — Envoyez une fois. Sans trace.',
@@ -1135,7 +1157,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Impossible de lancer le P2P', p2pConnecting: 'Connexion à l’émetteur…',
     p2pJoining: 'Connexion au canal…', p2pReceiving: 'Réception directe…',
     p2pReadySave: 'Reçu — prêt à enregistrer !', p2pRoomNotFound: 'Salon introuvable ou expiré',
-    p2pStoppedToast: 'Session P2P fermée', p2pTabWarn: 'Gardez cet onglet ouvert — le fermer arrête le transfert.', p2pFallbackLabel: 'Utiliser un lien chiffré unique en cas d’échec direct (≤ 15 Mo)', p2pFallbackRunning: 'Direct bloqué — création du lien chiffré…', p2pFallbackDone: 'Direct bloqué — lien chiffré prêt !'
+    p2pStoppedToast: 'Session P2P fermée', p2pTabWarn: 'Gardez cet onglet ouvert — le fermer arrête le transfert.', p2pFallbackLabel: 'Utiliser un lien chiffré unique en cas d’échec direct (≤ 15 Mo)', p2pFallbackRunning: 'Direct bloqué — création du lien chiffré…', p2pFallbackDone: 'Direct bloqué — lien chiffré prêt !', p2pJoinLbl: 'Un code ?', p2pCodePh: 'ex. K8X2M1', p2pJoinBtn: 'Connecter', p2pCodeCaption: 'CODE'
   },
   pt: {
     pageTitle: 'TilePress — Envie uma vez. Sem rastros.',
@@ -1200,7 +1222,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Não foi possível iniciar P2P', p2pConnecting: 'Conectando ao remetente…',
     p2pJoining: 'Entrando no canal…', p2pReceiving: 'Recebendo diretamente…',
     p2pReadySave: 'Recebido — pronto para salvar!', p2pRoomNotFound: 'Sala não encontrada ou expirada',
-    p2pStoppedToast: 'Sessão P2P encerrada', p2pTabWarn: 'Mantenha esta aba aberta — fechá-la interrompe o envio.', p2pFallbackLabel: 'Usar link criptografado único se falhar o envio direto (≤ 15 MB)', p2pFallbackRunning: 'Direto bloqueado — criando link criptografado…', p2pFallbackDone: 'Direto bloqueado — link criptografado pronto!'
+    p2pStoppedToast: 'Sessão P2P encerrada', p2pTabWarn: 'Mantenha esta aba aberta — fechá-la interrompe o envio.', p2pFallbackLabel: 'Usar link criptografado único se falhar o envio direto (≤ 15 MB)', p2pFallbackRunning: 'Direto bloqueado — criando link criptografado…', p2pFallbackDone: 'Direto bloqueado — link criptografado pronto!', p2pJoinLbl: 'Tem código?', p2pCodePh: 'ex. K8X2M1', p2pJoinBtn: 'Conectar', p2pCodeCaption: 'CÓDIGO'
   },
   ru: {
     pageTitle: 'TilePress — Отправь раз. Без следов.',
@@ -1265,7 +1287,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Не удалось запустить P2P', p2pConnecting: 'Подключение к отправителю…',
     p2pJoining: 'Вход в канал…', p2pReceiving: 'Прямой приём…',
     p2pReadySave: 'Получено — готово к сохранению!', p2pRoomNotFound: 'Комната не найдена или истекла',
-    p2pStoppedToast: 'P2P-сессия закрыта', p2pTabWarn: 'Не закрывайте вкладку — иначе передача остановится.', p2pFallbackLabel: 'Использовать одноразовую ссылку при сбое прямой связи (≤ 15 МБ)', p2pFallbackRunning: 'Прямая связь заблокирована — создаём ссылку…', p2pFallbackDone: 'Прямая связь заблокирована — ссылка готова!'
+    p2pStoppedToast: 'P2P-сессия закрыта', p2pTabWarn: 'Не закрывайте вкладку — иначе передача остановится.', p2pFallbackLabel: 'Использовать одноразовую ссылку при сбое прямой связи (≤ 15 МБ)', p2pFallbackRunning: 'Прямая связь заблокирована — создаём ссылку…', p2pFallbackDone: 'Прямая связь заблокирована — ссылка готова!', p2pJoinLbl: 'Есть код?', p2pCodePh: 'напр. K8X2M1', p2pJoinBtn: 'Войти', p2pCodeCaption: 'КОД ДОСТУПА'
   }
 });
 
@@ -1975,6 +1997,8 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     el.p2pFill.style.width = '0%';
     el.p2pSpeed.textContent = '';
     el.p2pLinkBox.classList.add('hidden');
+    el.p2pCodeBanner?.classList.add('hidden');
+    el.p2pJoinRow?.classList.remove('hidden');
     el.p2pTabWarn?.classList.add('hidden');
     el.p2pFallbackRow?.classList.add('hidden');
     el.p2pCopyBtn.classList.add('hidden');
@@ -2031,6 +2055,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     p2pState.role = 'sender';
     const totalBytes = fileList.reduce((acc, f) => acc + f.size, 0);
     el.p2pDropZone.classList.add('hidden');
+    el.p2pJoinRow?.classList.add('hidden');
     el.p2pPanel.classList.add('show');
     el.p2pFileName.textContent = fileList.length > 1 ? tr('outFiles', { n: fileList.length }) : fileList[0].name;
     el.p2pFileSize.textContent = formatBytes(totalBytes);
@@ -2045,6 +2070,11 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
       p2pState.link = room.url;
       el.p2pLinkBox.textContent = room.url;
       el.p2pLinkBox.classList.remove('hidden');
+      if (el.p2pCodeText && el.p2pCodeBanner) {
+        const up = String(room.id || '').toUpperCase();
+        el.p2pCodeText.textContent = up.length === 6 ? `${up.slice(0, 3)} ${up.slice(3)}` : up;
+        el.p2pCodeBanner.classList.remove('hidden');
+      }
       el.p2pTabWarn?.classList.remove('hidden');
       el.p2pFallbackRow?.classList.toggle('hidden', totalBytes > MAX_TOTAL_BYTES);
       el.p2pCopyBtn.classList.remove('hidden');
@@ -2075,6 +2105,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
           const finalUrl = `${saved.url}.${autoKey}`;
           p2pState.link = finalUrl;
           el.p2pLinkBox.textContent = finalUrl;
+          el.p2pCodeBanner?.classList.add('hidden');
           el.p2pTabWarn?.classList.add('hidden');
           el.p2pFallbackRow?.classList.add('hidden');
           if (el.p2pQrBox) {
@@ -2167,6 +2198,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     p2pState.role = 'receiver';
     switchTab('p2p');
     el.p2pDropZone.classList.add('hidden');
+    el.p2pJoinRow?.classList.add('hidden');
     el.p2pPanel.classList.add('show');
     el.p2pFileName.textContent = tr('p2pConnecting');
     el.p2pFileSize.textContent = '—';
@@ -2306,6 +2338,11 @@ const el = {
   paneP2p: $('pane-p2p'),
   p2pDropZone: $('p2pDropZone'),
   p2pFileInput: $('p2pFileInput'),
+  p2pJoinRow: $('p2pJoinRow'),
+  p2pCodeInput: $('p2pCodeInput'),
+  p2pJoinBtn: $('p2pJoinBtn'),
+  p2pCodeBanner: $('p2pCodeBanner'),
+  p2pCodeText: $('p2pCodeText'),
   p2pPanel: $('p2pPanel'),
   p2pFileName: $('p2pFileName'),
   p2pFileSize: $('p2pFileSize'),
@@ -2964,6 +3001,14 @@ el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.k
 el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });
 el.p2pCopyBtn.addEventListener('click', async () => { const l = p2p.getLink(); if (l) toast((await copyText(l)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); toast(tr('p2pStoppedToast')); });
+function joinP2PByCode() {
+  const clean = (el.p2pCodeInput?.value || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  if (clean.length < 5 || clean.length > 10) { el.p2pCodeInput?.focus(); return; }
+  if (el.p2pCodeInput) el.p2pCodeInput.value = '';
+  p2p.startReceiver(clean);
+}
+el.p2pJoinBtn?.addEventListener('click', joinP2PByCode);
+el.p2pCodeInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') joinP2PByCode(); });
 
 document.querySelectorAll('.eye').forEach((b) => {
   b.addEventListener('click', () => { const inp = $(b.dataset.toggle); if (inp) inp.type = inp.type === 'password' ? 'text' : 'password'; });

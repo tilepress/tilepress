@@ -289,6 +289,14 @@ el.p2pDropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.k
 el.p2pFileInput.addEventListener('change', (e) => { const fs = Array.from(e.target.files || []); if (fs.length) p2p.startSender(fs); el.p2pFileInput.value = ''; });
 el.p2pCopyBtn.addEventListener('click', async () => { const l = p2p.getLink(); if (l) toast((await copyText(l)) ? tr('toastCopied') : tr('toastCopyErr')); });
 el.p2pStopBtn.addEventListener('click', () => { p2p.cleanup(true); toast(tr('p2pStoppedToast')); });
+function joinP2PByCode() {
+  const clean = (el.p2pCodeInput?.value || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  if (clean.length < 5 || clean.length > 10) { el.p2pCodeInput?.focus(); return; }
+  if (el.p2pCodeInput) el.p2pCodeInput.value = '';
+  p2p.startReceiver(clean);
+}
+el.p2pJoinBtn?.addEventListener('click', joinP2PByCode);
+el.p2pCodeInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') joinP2PByCode(); });
 
 document.querySelectorAll('.eye').forEach((b) => {
   b.addEventListener('click', () => { const inp = $(b.dataset.toggle); if (inp) inp.type = inp.type === 'password' ? 'text' : 'password'; });

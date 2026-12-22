@@ -62,7 +62,7 @@ Object.assign(I18N, {
     p2pStartErr: 'No se pudo iniciar P2P', p2pConnecting: 'Conectando al emisor…',
     p2pJoining: 'Uniéndose al canal…', p2pReceiving: 'Recibiendo directamente…',
     p2pReadySave: '¡Recibido — listo para guardar!', p2pRoomNotFound: 'Sala no encontrada o expirada',
-    p2pStoppedToast: 'Sesión P2P cerrada', p2pTabWarn: 'Mantén esta pestaña abierta — cerrarla detiene el envío.', p2pFallbackLabel: 'Usar enlace cifrado único si falla la conexión directa (≤ 15 MB)', p2pFallbackRunning: 'Directo bloqueado — creando enlace cifrado…', p2pFallbackDone: 'Directo bloqueado — ¡enlace cifrado listo!'
+    p2pStoppedToast: 'Sesión P2P cerrada', p2pTabWarn: 'Mantén esta pestaña abierta — cerrarla detiene el envío.', p2pFallbackLabel: 'Usar enlace cifrado único si falla la conexión directa (≤ 15 MB)', p2pFallbackRunning: 'Directo bloqueado — creando enlace cifrado…', p2pFallbackDone: 'Directo bloqueado — ¡enlace cifrado listo!', p2pJoinLbl: '¿Tienes código?', p2pCodePh: 'ej. K8X2M1', p2pJoinBtn: 'Conectar', p2pCodeCaption: 'CÓDIGO'
   },
   fr: {
     pageTitle: 'TilePress — Envoyez une fois. Sans trace.',
@@ -127,7 +127,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Impossible de lancer le P2P', p2pConnecting: 'Connexion à l’émetteur…',
     p2pJoining: 'Connexion au canal…', p2pReceiving: 'Réception directe…',
     p2pReadySave: 'Reçu — prêt à enregistrer !', p2pRoomNotFound: 'Salon introuvable ou expiré',
-    p2pStoppedToast: 'Session P2P fermée', p2pTabWarn: 'Gardez cet onglet ouvert — le fermer arrête le transfert.', p2pFallbackLabel: 'Utiliser un lien chiffré unique en cas d’échec direct (≤ 15 Mo)', p2pFallbackRunning: 'Direct bloqué — création du lien chiffré…', p2pFallbackDone: 'Direct bloqué — lien chiffré prêt !'
+    p2pStoppedToast: 'Session P2P fermée', p2pTabWarn: 'Gardez cet onglet ouvert — le fermer arrête le transfert.', p2pFallbackLabel: 'Utiliser un lien chiffré unique en cas d’échec direct (≤ 15 Mo)', p2pFallbackRunning: 'Direct bloqué — création du lien chiffré…', p2pFallbackDone: 'Direct bloqué — lien chiffré prêt !', p2pJoinLbl: 'Un code ?', p2pCodePh: 'ex. K8X2M1', p2pJoinBtn: 'Connecter', p2pCodeCaption: 'CODE'
   },
   pt: {
     pageTitle: 'TilePress — Envie uma vez. Sem rastros.',
@@ -192,7 +192,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Não foi possível iniciar P2P', p2pConnecting: 'Conectando ao remetente…',
     p2pJoining: 'Entrando no canal…', p2pReceiving: 'Recebendo diretamente…',
     p2pReadySave: 'Recebido — pronto para salvar!', p2pRoomNotFound: 'Sala não encontrada ou expirada',
-    p2pStoppedToast: 'Sessão P2P encerrada', p2pTabWarn: 'Mantenha esta aba aberta — fechá-la interrompe o envio.', p2pFallbackLabel: 'Usar link criptografado único se falhar o envio direto (≤ 15 MB)', p2pFallbackRunning: 'Direto bloqueado — criando link criptografado…', p2pFallbackDone: 'Direto bloqueado — link criptografado pronto!'
+    p2pStoppedToast: 'Sessão P2P encerrada', p2pTabWarn: 'Mantenha esta aba aberta — fechá-la interrompe o envio.', p2pFallbackLabel: 'Usar link criptografado único se falhar o envio direto (≤ 15 MB)', p2pFallbackRunning: 'Direto bloqueado — criando link criptografado…', p2pFallbackDone: 'Direto bloqueado — link criptografado pronto!', p2pJoinLbl: 'Tem código?', p2pCodePh: 'ex. K8X2M1', p2pJoinBtn: 'Conectar', p2pCodeCaption: 'CÓDIGO'
   },
   ru: {
     pageTitle: 'TilePress — Отправь раз. Без следов.',
@@ -257,7 +257,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Не удалось запустить P2P', p2pConnecting: 'Подключение к отправителю…',
     p2pJoining: 'Вход в канал…', p2pReceiving: 'Прямой приём…',
     p2pReadySave: 'Получено — готово к сохранению!', p2pRoomNotFound: 'Комната не найдена или истекла',
-    p2pStoppedToast: 'P2P-сессия закрыта', p2pTabWarn: 'Не закрывайте вкладку — иначе передача остановится.', p2pFallbackLabel: 'Использовать одноразовую ссылку при сбое прямой связи (≤ 15 МБ)', p2pFallbackRunning: 'Прямая связь заблокирована — создаём ссылку…', p2pFallbackDone: 'Прямая связь заблокирована — ссылка готова!'
+    p2pStoppedToast: 'P2P-сессия закрыта', p2pTabWarn: 'Не закрывайте вкладку — иначе передача остановится.', p2pFallbackLabel: 'Использовать одноразовую ссылку при сбое прямой связи (≤ 15 МБ)', p2pFallbackRunning: 'Прямая связь заблокирована — создаём ссылку…', p2pFallbackDone: 'Прямая связь заблокирована — ссылка готова!', p2pJoinLbl: 'Есть код?', p2pCodePh: 'напр. K8X2M1', p2pJoinBtn: 'Войти', p2pCodeCaption: 'КОД ДОСТУПА'
   }
 });
 
