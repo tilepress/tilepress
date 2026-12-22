@@ -208,7 +208,16 @@ textarea.msg-area::placeholder { color: var(--ink-3); }
 .offline-sub { font-size: 0.74rem; color: var(--ink-3); }
 
 /* ---- Primary Coral Pill CTA ---- */
-.action-strip { padding: 18px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.direct-pill-row {
+  margin: 10px 24px 0; padding: 10px 15px; border-radius: 16px;
+  background: rgba(20, 184, 166, 0.06); border: 1px solid rgba(79, 219, 200, 0.18);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer; user-select: none; transition: border-color 0.16s ease, background 0.16s ease;
+}
+.direct-pill-row:hover { border-color: rgba(79, 219, 200, 0.36); background: rgba(20, 184, 166, 0.1); }
+.direct-pill-text { display: inline-flex; align-items: center; gap: 9px; font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.direct-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px rgba(79, 219, 200, 0.7); flex-shrink: 0; }
+.action-strip { padding: 16px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .local-note { display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--ink-2); }
 .local-note svg { width: 14px; height: 14px; color: var(--teal); }
 
@@ -407,6 +416,7 @@ textarea.code::placeholder { color: var(--ink-3); }
   .shell { padding: 18px 16px 48px; gap: 22px; }
   .composer-pad { padding: 18px 16px 12px; }
   .more-opts { margin: 0 16px; }
+  .direct-pill-row { margin: 10px 16px 0; }
   .action-strip { padding: 14px 16px 18px; }
   .trust-sep { display: none; }
   .compare-strip { padding: 18px 16px; }

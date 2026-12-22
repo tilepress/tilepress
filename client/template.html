@@ -141,16 +141,23 @@
                 </div>
               </div>
               <div class="more-extra">
-                <label class="more-row">
-                  <input type="checkbox" id="directToggle">
-                  <span data-i18n="directLabel">Stream live without uploading (keep tab open)</span>
-                </label>
                 <div id="offlineRow" class="more-row">
                   <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
                   <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
                 </div>
               </div>
             </details>
+
+            <label class="direct-pill-row" for="directToggle">
+              <span class="direct-pill-text">
+                <span class="direct-dot" aria-hidden="true"></span>
+                <span data-i18n="directShort">Stream live without uploading</span>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="directToggle">
+                <span class="slider"></span>
+              </span>
+            </label>
 
             <div class="action-strip">
               <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create share link →</button>

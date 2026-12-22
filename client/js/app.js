@@ -10,6 +10,8 @@ function syncModeUi() {
     el.modeHint.textContent = tr('offlineNote');
   } else {
     el.modeHint.textContent = tr('localNote');
+    const isDirect = Boolean($('directToggle')?.checked);
+    el.shortBtn.textContent = isDirect ? tr('directCtaBtn') : tr('createBtn');
   }
 }
 
@@ -146,8 +148,13 @@ el.p2pQrBtn?.addEventListener('click', () => toggleQrBox(el.p2pQrBox, p2p.getLin
 
 el.shortBtn.addEventListener('click', async () => {
   const text = el.writeInput.value;
-  if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
   const directFiles = state.attachedMedia.map((m) => m.srcFile).filter(Boolean);
+  if ($('directToggle')?.checked && HAS_API && !text.trim()) {
+    switchTab('p2p');
+    if (directFiles.length) p2p.startSender(directFiles);
+    return;
+  }
+  if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
   if ($('directToggle')?.checked && HAS_API && directFiles.length) {
     switchTab('p2p');
     p2p.startSender(directFiles);
@@ -333,6 +340,7 @@ if (el.langSelect) {
 }
 el.ttlSelect?.addEventListener('change', syncOptsSummary);
 el.burnToggle?.addEventListener('change', syncOptsSummary);
+$('directToggle')?.addEventListener('change', syncModeUi);
 syncModeUi();
 syncOptsSummary();
 renderThumbs();

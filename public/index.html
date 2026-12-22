@@ -241,7 +241,16 @@ textarea.msg-area::placeholder { color: var(--ink-3); }
 .offline-sub { font-size: 0.74rem; color: var(--ink-3); }
 
 /* ---- Primary Coral Pill CTA ---- */
-.action-strip { padding: 18px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.direct-pill-row {
+  margin: 10px 24px 0; padding: 10px 15px; border-radius: 16px;
+  background: rgba(20, 184, 166, 0.06); border: 1px solid rgba(79, 219, 200, 0.18);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer; user-select: none; transition: border-color 0.16s ease, background 0.16s ease;
+}
+.direct-pill-row:hover { border-color: rgba(79, 219, 200, 0.36); background: rgba(20, 184, 166, 0.1); }
+.direct-pill-text { display: inline-flex; align-items: center; gap: 9px; font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.direct-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px rgba(79, 219, 200, 0.7); flex-shrink: 0; }
+.action-strip { padding: 16px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .local-note { display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--ink-2); }
 .local-note svg { width: 14px; height: 14px; color: var(--teal); }
 
@@ -440,6 +449,7 @@ textarea.code::placeholder { color: var(--ink-3); }
   .shell { padding: 18px 16px 48px; gap: 22px; }
   .composer-pad { padding: 18px 16px 12px; }
   .more-opts { margin: 0 16px; }
+  .direct-pill-row { margin: 10px 16px 0; }
   .action-strip { padding: 14px 16px 18px; }
   .trust-sep { display: none; }
   .compare-strip { padding: 18px 16px; }
@@ -554,16 +564,23 @@ textarea.code::placeholder { color: var(--ink-3); }
                 </div>
               </div>
               <div class="more-extra">
-                <label class="more-row">
-                  <input type="checkbox" id="directToggle">
-                  <span data-i18n="directLabel">Stream live without uploading (keep tab open)</span>
-                </label>
                 <div id="offlineRow" class="more-row">
                   <button type="button" id="offlineBtn" class="quiet-link" data-i18n="offlineBtn">Offline code</button>
                   <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
                 </div>
               </div>
             </details>
+
+            <label class="direct-pill-row" for="directToggle">
+              <span class="direct-pill-text">
+                <span class="direct-dot" aria-hidden="true"></span>
+                <span data-i18n="directShort">Stream live without uploading</span>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="directToggle">
+                <span class="slider"></span>
+              </span>
+            </label>
 
             <div class="action-strip">
               <button type="button" id="shortBtn" class="btn btn-primary btn-lg" data-i18n="createBtn">Create share link →</button>
@@ -1363,6 +1380,8 @@ Object.assign(I18N.en, {
   footerLeft: 'TilePress · Independent, privacy-first sharing',
   moreInfo: 'Why TilePress? How does it work?',
   navAbout: 'About', navPricing: 'For Teams', navPrivacy: 'Privacy', navTerms: 'Terms',
+  directShort: 'Stream live (no upload)',
+  directCtaBtn: 'Start live transfer →',
   optsFmt: 'Options · {ttl} · {policy}', policyBurn: 'deletes after reading', policyKeep: 'multi-read',
   hintExistingCode: 'Looks like an existing code — switch to Receive to open it.',
   p2pFirewallErr: 'Direct connection blocked — use Send for files ≤ 15 MB',
@@ -1402,6 +1421,8 @@ Object.assign(I18N.tr, {
   footerLeft: 'TilePress · Gizliliğe saygılı, bağımsız paylaşım aracı',
   moreInfo: 'Neden TilePress? Nasıl çalışır?',
   navAbout: 'Hakkında', navPricing: 'Ekipler için', navPrivacy: 'Gizlilik', navTerms: 'Koşullar',
+  directShort: 'Doğrudan canlı aktar (hiç yüklemeden)',
+  directCtaBtn: 'Canlı aktarıma başla →',
   optsFmt: 'Ayarlar ({ttl} · {policy})', policyBurn: 'okununca silinir', policyKeep: 'çoklu okuma',
   hintExistingCode: 'Şifreli bir kod yapıştırdın — açmak için Al sekmesine geç.',
   p2pFirewallErr: 'Güvenlik duvarı doğrudan bağlantıyı engelledi — ≤ 15 MB için Gönder sekmesini kullan.',
@@ -1440,6 +1461,8 @@ Object.assign(I18N.de, {
   diagTitle: 'So bleiben deine Daten bei dir', diagCloudTitle: 'Chats & Cloud-Speicher', diagYou: 'Du', diagPeer: 'Empfänger',
   footerLeft: 'TilePress · Unabhängig & datenschutzfreundlich', moreInfo: 'Warum TilePress? Wie funktioniert es?',
   navAbout: 'Über uns', navPricing: 'Für Teams', navPrivacy: 'Datenschutz', navTerms: 'Bedingungen',
+  directShort: 'Direkt live senden (ohne Upload)',
+  directCtaBtn: 'Live-Transfer starten →',
   optsFmt: 'Optionen · {ttl} · {policy}', policyBurn: 'nach Lesen löschen', policyKeep: 'mehrfach lesbar',
   hintExistingCode: 'Sieht wie ein Code aus — zum Öffnen zu Empfangen wechseln.',
   p2pFirewallErr: 'Firewall blockiert direktes P2P — für ≤ 15 MB Senden nutzen.',
@@ -1473,6 +1496,8 @@ Object.assign(I18N.es, {
   diagTitle: 'Cómo mantenemos tus datos en tus manos', diagCloudTitle: 'Chats y nubes', diagYou: 'Tú', diagPeer: 'Tu amigo',
   footerLeft: 'TilePress · Compartir privado e independiente', moreInfo: '¿Por qué TilePress? ¿Cómo funciona?',
   navAbout: 'Acerca de', navPricing: 'Para equipos', navPrivacy: 'Privacidad', navTerms: 'Términos',
+  directShort: 'Enviar en vivo (sin subir)',
+  directCtaBtn: 'Iniciar envío en vivo →',
   optsFmt: 'Opciones · {ttl} · {policy}', policyBurn: 'borrar al leer', policyKeep: 'lectura múltiple',
   hintExistingCode: 'Parece un código cifrado — cambia a Recibir para abrirlo.',
   p2pFirewallErr: 'El firewall bloqueó P2P directo — usa Enviar para ≤ 15 MB.',
@@ -1506,6 +1531,8 @@ Object.assign(I18N.fr, {
   diagTitle: 'Vos fichiers restent entre vos mains', diagCloudTitle: 'Chats & clouds', diagYou: 'Vous', diagPeer: 'Votre ami',
   footerLeft: 'TilePress · Partage privé et indépendant', moreInfo: 'Pourquoi TilePress ? Comment ça marche ?',
   navAbout: 'À propos', navPricing: 'Pour équipes', navPrivacy: 'Confidentialité', navTerms: 'Conditions',
+  directShort: 'Envoi direct (sans mise en ligne)',
+  directCtaBtn: 'Démarrer le transfert →',
   optsFmt: 'Options · {ttl} · {policy}', policyBurn: 'effacé après lecture', policyKeep: 'lecture multiple',
   hintExistingCode: 'Code détecté — passez sur Recevoir pour l’ouvrir.',
   p2pFirewallErr: 'Pare-feu bloquant le P2P direct — utilisez Envoyer (≤ 15 Mo).',
@@ -1539,6 +1566,8 @@ Object.assign(I18N.pt, {
   diagTitle: 'Como seus dados continuam só seus', diagCloudTitle: 'Chats e nuvens', diagYou: 'Você', diagPeer: 'Seu amigo',
   footerLeft: 'TilePress · Compartilhamento privado e independente', moreInfo: 'Por que TilePress? Como funciona?',
   navAbout: 'Sobre', navPricing: 'Para equipes', navPrivacy: 'Privacidade', navTerms: 'Termos',
+  directShort: 'Transmitir ao vivo (sem upload)',
+  directCtaBtn: 'Iniciar envio ao vivo →',
   optsFmt: 'Opções · {ttl} · {policy}', policyBurn: 'apaga após ler', policyKeep: 'múltiplas leituras',
   hintExistingCode: 'Parece um código existente — mude para Receber para abrir.',
   p2pFirewallErr: 'Firewall bloqueou P2P direto — use Enviar para ≤ 15 MB.',
@@ -1572,6 +1601,8 @@ Object.assign(I18N.ru, {
   diagTitle: 'Как ваши данные остаются только вашими', diagCloudTitle: 'Чаты и облака', diagYou: 'Вы', diagPeer: 'Ваш друг',
   footerLeft: 'TilePress · Независимый приватный обмен', moreInfo: 'Зачем TilePress? Как это работает?',
   navAbout: 'О проекте', navPricing: 'Для команд', navPrivacy: 'Конфиденциальность', navTerms: 'Условия',
+  directShort: 'Прямая передача (без загрузки)',
+  directCtaBtn: 'Начать передачу →',
   optsFmt: 'Настройки · {ttl} · {policy}', policyBurn: 'удалить после чтения', policyKeep: 'многократное чтение',
   hintExistingCode: 'Похоже на шифр-код — перейдите во вкладку «Получить».',
   p2pFirewallErr: 'Сеть блокирует прямой P2P — для ≤ 15 МБ используйте «Отправить».',
@@ -2932,6 +2963,8 @@ function syncModeUi() {
     el.modeHint.textContent = tr('offlineNote');
   } else {
     el.modeHint.textContent = tr('localNote');
+    const isDirect = Boolean($('directToggle')?.checked);
+    el.shortBtn.textContent = isDirect ? tr('directCtaBtn') : tr('createBtn');
   }
 }
 
@@ -3068,8 +3101,13 @@ el.p2pQrBtn?.addEventListener('click', () => toggleQrBox(el.p2pQrBox, p2p.getLin
 
 el.shortBtn.addEventListener('click', async () => {
   const text = el.writeInput.value;
-  if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
   const directFiles = state.attachedMedia.map((m) => m.srcFile).filter(Boolean);
+  if ($('directToggle')?.checked && HAS_API && !text.trim()) {
+    switchTab('p2p');
+    if (directFiles.length) p2p.startSender(directFiles);
+    return;
+  }
+  if (!text.trim() && !state.attachedMedia.length) { setStatus(el.writeStatus, tr('errWriteEmpty')); el.writeInput.focus(); return; }
   if ($('directToggle')?.checked && HAS_API && directFiles.length) {
     switchTab('p2p');
     p2p.startSender(directFiles);
@@ -3255,6 +3293,7 @@ if (el.langSelect) {
 }
 el.ttlSelect?.addEventListener('change', syncOptsSummary);
 el.burnToggle?.addEventListener('change', syncOptsSummary);
+$('directToggle')?.addEventListener('change', syncModeUi);
 syncModeUi();
 syncOptsSummary();
 renderThumbs();
