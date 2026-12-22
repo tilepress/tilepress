@@ -28,6 +28,7 @@ const STATIC_FILES = new Map([
   ['/privacy/', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
   ['/privacy.html', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
   ['/og.png', { file: 'og.png', type: 'image/png', cache: 'public, max-age=86400' }],
+  ['/logo.svg', { file: 'logo.svg', type: 'image/svg+xml; charset=utf-8', cache: 'public, max-age=604800' }],
   ['/manifest.json', { file: 'manifest.json', type: 'application/manifest+json; charset=utf-8', cache: 'public, max-age=86400' }],
   ['/apple-touch-icon.png', { file: 'apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=604800' }],
   ['/icon-192.png', { file: 'icon-192.png', type: 'image/png', cache: 'public, max-age=604800' }],

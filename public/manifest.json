@@ -4,8 +4,8 @@
   "description": "Zero-knowledge encrypted notes, 15 MB media drops, and unlimited Live P2P transfer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f6f2",
-  "theme_color": "#f7f6f2",
+  "background_color": "#04151d",
+  "theme_color": "#04151d",
   "icons": [
     {
       "src": "/icon-192.png",
