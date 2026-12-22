@@ -494,6 +494,8 @@ textarea.code::placeholder { color: var(--ink-3); }
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   font-size: 0.83rem; color: var(--ink-3);
 }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; }
+.footer-brand img { display: block; opacity: 0.9; }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
 .footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; transition: color 0.15s ease; }
 .footer-links a:hover { color: var(--teal); }
@@ -862,7 +864,7 @@ textarea.code::placeholder { color: var(--ink-3); }
 
   <div class="footer-wrap">
     <footer class="footer">
-      <span data-i18n="footerLeft">TilePress · Independent, privacy-first sharing</span>
+      <span class="footer-brand"><img src="/logo.svg" alt="" width="18" height="18"><span data-i18n="footerLeft">TilePress · Independent, privacy-first sharing</span></span>
       <div class="footer-links">
         <a href="/about" data-i18n="navAbout">About</a>
         <a href="/about#pricing" data-i18n="navPricing">For Teams</a>
