@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:;">
   <title>About TilePress — Zero-Knowledge Notes &amp; Live P2P Transfer</title>
   <meta name="description" content="Learn how TilePress protects your notes, screenshots, and files with browser-side AES-GCM encryption, URL-fragment keys, RAM-only burn-after-read, and direct WebRTC P2P transfer.">
   <meta name="robots" content="index, follow">
@@ -56,6 +56,8 @@
   }
   </script>
   <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/pjs-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); }
     :root {
       --bg-deep: #04151d;
       --glass: rgba(255, 255, 255, 0.055);

@@ -12,8 +12,8 @@ export const BASE_SEC_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
 
-const APP_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const DOC_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'";
+const APP_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+const DOC_CSP = "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'";
 
 const STATIC_FILES = new Map([
   ['/', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-store', csp: APP_CSP }],
@@ -32,7 +32,12 @@ const STATIC_FILES = new Map([
   ['/manifest.json', { file: 'manifest.json', type: 'application/manifest+json; charset=utf-8', cache: 'public, max-age=86400' }],
   ['/apple-touch-icon.png', { file: 'apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=604800' }],
   ['/icon-192.png', { file: 'icon-192.png', type: 'image/png', cache: 'public, max-age=604800' }],
-  ['/icon-512.png', { file: 'icon-512.png', type: 'image/png', cache: 'public, max-age=604800' }]
+  ['/icon-512.png', { file: 'icon-512.png', type: 'image/png', cache: 'public, max-age=604800' }],
+  ['/fonts/pjs-latin.woff2', { file: 'fonts/pjs-latin.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/pjs-latin-ext.woff2', { file: 'fonts/pjs-latin-ext.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/inter-latin.woff2', { file: 'fonts/inter-latin.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/inter-latin-ext.woff2', { file: 'fonts/inter-latin-ext.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }],
+  ['/fonts/inter-cyrillic.woff2', { file: 'fonts/inter-cyrillic.woff2', type: 'font/woff2', cache: 'public, max-age=31536000, immutable' }]
 ]);
 
 const INLINE_TEXT = new Map([

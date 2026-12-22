@@ -3,7 +3,7 @@ Object.assign(I18N.en, {
   pageTitle: 'TilePress — Share straight from your device, without a trace',
   brandTag: 'Private sharing, made warm & simple',
   tabDrop: 'Send', tabOpen: 'Receive',
-  heroTitle: 'Share straight from your device, without leaving a trace.',
+  heroTitle: 'Share straight from your device, without a trace.',
   heroSub: 'Send photos, PDFs, big files, or a secret note without creating an account. Only the person with your link can open it — then it disappears for good.',
   perk1: 'No file size limit', perk2: 'Vanishes after reading', perk3: 'End-to-end encrypted', perk4: 'No sign-up, zero ads',
   attach: 'Click to choose or drop files here',
