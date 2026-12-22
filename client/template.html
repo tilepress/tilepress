@@ -303,6 +303,52 @@
         <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
       </div>
     </section>
+    <section class="diagram-strip" aria-label="How TilePress compares">
+      <h2 class="use-title" data-i18n="diagTitle">How TilePress works</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 660 218" width="100%" role="img" aria-labelledby="diagSvgTitle">
+          <title id="diagSvgTitle">Traditional cloud upload vs TilePress encrypted link and direct transfer</title>
+          <defs>
+            <marker id="arrGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M1 1 L7 4 L1 7" fill="none" stroke="#8a877f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="arrRed" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M1 1 L7.5 4.5 L1 8" fill="none" stroke="#c84b31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Top path: traditional cloud / chat servers -->
+          <path d="M 142 124 Q 330 20 518 124" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrGray)"/>
+          <rect x="242" y="14" width="176" height="58" rx="8" fill="#faf9f5" stroke="#c9c6bc" stroke-width="1"/>
+          <text x="330" y="34" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="650" data-i18n="diagCloudTitle">Other tools</text>
+          <text x="330" y="50" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub1">Stored on their servers</text>
+          <text x="330" y="63" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub2">Stays in history &amp; backups</text>
+
+          <!-- Direct TilePress path -->
+          <path d="M 148 156 Q 330 144 510 156" fill="none" stroke="#c84b31" stroke-width="2.4" marker-end="url(#arrRed)"/>
+          <text x="330" y="138" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, serif" font-size="15.5" font-weight="600">TilePress</text>
+          <text x="330" y="176" text-anchor="middle" fill="#111111" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.8" font-weight="600" data-i18n="diagDirectSub1">Key stays in your link</text>
+          <text x="330" y="191" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagDirectSub2">Deleted on read · or direct P2P</text>
+
+          <!-- Sender device -->
+          <g transform="translate(46, 114)">
+            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
+            <path d="M47 36 L47 18 M40 25 L47 18 L54 25" fill="none" stroke="#c84b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagYou">YOU</text>
+          </g>
+
+          <!-- Receiver device -->
+          <g transform="translate(520, 114)">
+            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
+            <path d="M47 18 L47 36 M40 29 L47 36 L54 29" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagPeer">RECIPIENT</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
     <section class="use-strip" aria-label="When to use TilePress">
       <h2 class="use-title" data-i18n="whyTitle">When should you use TilePress?</h2>
       <div class="use-grid">

@@ -337,6 +337,11 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .trust-item strong { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
 .trust-item span { font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
 
+/* Clean inline Swiss comparison diagram */
+.diagram-strip { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; }
+.diagram-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 14px 10px; }
+.diagram-card svg { display: block; width: 100%; height: auto; }
+
 /* Plain-language "When to use" ledger */
 .use-strip { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
 .use-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }

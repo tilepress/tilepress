@@ -370,6 +370,11 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .trust-item strong { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
 .trust-item span { font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
 
+/* Clean inline Swiss comparison diagram */
+.diagram-strip { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; }
+.diagram-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 14px 10px; }
+.diagram-card svg { display: block; width: 100%; height: auto; }
+
 /* Plain-language "When to use" ledger */
 .use-strip { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
 .use-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
@@ -680,6 +685,52 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
       </div>
     </section>
+    <section class="diagram-strip" aria-label="How TilePress compares">
+      <h2 class="use-title" data-i18n="diagTitle">How TilePress works</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 660 218" width="100%" role="img" aria-labelledby="diagSvgTitle">
+          <title id="diagSvgTitle">Traditional cloud upload vs TilePress encrypted link and direct transfer</title>
+          <defs>
+            <marker id="arrGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M1 1 L7 4 L1 7" fill="none" stroke="#8a877f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="arrRed" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M1 1 L7.5 4.5 L1 8" fill="none" stroke="#c84b31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Top path: traditional cloud / chat servers -->
+          <path d="M 142 124 Q 330 20 518 124" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrGray)"/>
+          <rect x="242" y="14" width="176" height="58" rx="8" fill="#faf9f5" stroke="#c9c6bc" stroke-width="1"/>
+          <text x="330" y="34" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="650" data-i18n="diagCloudTitle">Other tools</text>
+          <text x="330" y="50" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub1">Stored on their servers</text>
+          <text x="330" y="63" text-anchor="middle" fill="#5f5d57" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagCloudSub2">Stays in history &amp; backups</text>
+
+          <!-- Direct TilePress path -->
+          <path d="M 148 156 Q 330 144 510 156" fill="none" stroke="#c84b31" stroke-width="2.4" marker-end="url(#arrRed)"/>
+          <text x="330" y="138" text-anchor="middle" fill="#c84b31" font-family="ui-serif, Georgia, serif" font-size="15.5" font-weight="600">TilePress</text>
+          <text x="330" y="176" text-anchor="middle" fill="#111111" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.8" font-weight="600" data-i18n="diagDirectSub1">Key stays in your link</text>
+          <text x="330" y="191" text-anchor="middle" fill="#4a4842" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.2" data-i18n="diagDirectSub2">Deleted on read · or direct P2P</text>
+
+          <!-- Sender device -->
+          <g transform="translate(46, 114)">
+            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
+            <path d="M47 36 L47 18 M40 25 L47 18 L54 25" fill="none" stroke="#c84b31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagYou">YOU</text>
+          </g>
+
+          <!-- Receiver device -->
+          <g transform="translate(520, 114)">
+            <rect x="6" y="0" width="82" height="54" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+            <path d="M0 54 L94 54 L90 61 Q88 64 84 64 L10 64 Q6 64 4 61 Z" fill="#111111"/>
+            <path d="M47 18 L47 36 M40 29 L47 36 L54 29" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="47" y="84" text-anchor="middle" fill="#4a4842" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" data-i18n="diagPeer">RECIPIENT</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
     <section class="use-strip" aria-label="When to use TilePress">
       <h2 class="use-title" data-i18n="whyTitle">When should you use TilePress?</h2>
       <div class="use-grid">
@@ -761,6 +812,7 @@ const I18N = {
     t2Title: '02 / Deleted once opened', t2Desc: 'One-time notes are deleted right after the first view and never written to disk.',
     t3Title: '03 / No accounts or cookies', t3Desc: 'No sign-up, no tracking. Write, send, close.',
     howItWorks: 'How does it work? →',
+    diagTitle: 'How TilePress works', diagCloudTitle: 'Other tools', diagCloudSub1: 'Stored on their servers', diagCloudSub2: 'Stays in history & backups', diagDirectSub1: 'Key stays in your link', diagDirectSub2: 'Deleted on read · or direct P2P', diagYou: 'YOU', diagPeer: 'RECIPIENT',
     whyTitle: 'When should you use TilePress?',
     w1Title: 'Secrets & passwords', w1Desc: 'Share logins, IBANs, or API keys without leaving them in chat history forever.',
     w2Title: 'Private PDFs & docs', w2Desc: 'Disappears after a single read — never lingers in email or cloud backups.',
@@ -836,6 +888,7 @@ const I18N = {
     t2Title: '02 / Okununca silinir', t2Desc: 'Tek kullanımlık notlar ilk açılışta hemen silinir, diske kaydedilmez.',
     t3Title: '03 / Üyelik ve çerez yok', t3Desc: 'Hesap açmanız gerekmez, sizi izlemez. Yazın, gönderin, kapatın.',
     howItWorks: 'Nasıl çalışır? →',
+    diagTitle: 'TilePress nasıl çalışır?', diagCloudTitle: 'Diğer araçlar', diagCloudSub1: 'Sunucularında saklanır', diagCloudSub2: 'Geçmiş ve yedeklerde kalır', diagDirectSub1: 'Anahtar sadece linkte', diagDirectSub2: 'Okununca silinir · veya canlı P2P', diagYou: 'SİZ', diagPeer: 'ALICI',
     whyTitle: 'Neden TilePress kullanmalısınız?',
     w1Title: 'Şifre ve özel bilgiler', w1Desc: 'Parola, IBAN veya API anahtarını sohbet geçmişinde bırakmadan gönderin.',
     w2Title: 'Sözleşme ve özel PDF’ler', w2Desc: 'Bir kez okunduğunda silinir; e-posta, sohbet veya bulut yedeklerinde kalmaz.',
@@ -910,6 +963,7 @@ const I18N = {
     t2Title: '02 / Nach dem Öffnen gelöscht', t2Desc: 'Einmalnotizen verschwinden beim ersten Öffnen und werden nicht gespeichert.',
     t3Title: '03 / Keine Konten, keine Cookies', t3Desc: 'Kein Tracking, keine Anmeldung. Schreiben, senden, schließen.',
     howItWorks: 'Wie funktioniert das? →',
+    diagTitle: 'So funktioniert TilePress', diagCloudTitle: 'Andere Tools', diagCloudSub1: 'Auf deren Servern gespeichert', diagCloudSub2: 'Bleibt in Verlauf & Backups', diagDirectSub1: 'Schlüssel nur im Link', diagDirectSub2: 'Gelöscht beim Lesen · oder direkt P2P', diagYou: 'SIE', diagPeer: 'EMPFÄNGER',
     whyTitle: 'Wann lohnt sich TilePress?',
     w1Title: 'Passwörter & Schlüssel', w1Desc: 'Zugangsdaten oder API-Keys teilen, ohne sie im Chatverlauf zu lassen.',
     w2Title: 'Verträge & private PDFs', w2Desc: 'Nach einmaligem Lesen gelöscht — nicht in E-Mails oder Cloud-Backups.',
@@ -983,6 +1037,7 @@ Object.assign(I18N, {
     t2Title: '02 / Se borra al abrirlo', t2Desc: 'Las notas únicas desaparecen al leerlas.',
     t3Title: '03 / Sin cuentas ni cookies', t3Desc: 'Sin registro ni rastreo. Escribe, envía y cierra.',
     howItWorks: '¿Cómo funciona? →', whyTitle: '¿Cuándo usar TilePress?',
+    diagTitle: 'Cómo funciona TilePress', diagCloudTitle: 'Otras apps', diagCloudSub1: 'Guardado en sus servidores', diagCloudSub2: 'Queda en historial y backups', diagDirectSub1: 'Clave solo en el enlace', diagDirectSub2: 'Se borra al leer · o P2P directo', diagYou: 'TÚ', diagPeer: 'RECEPTOR',
     w1Title: 'Claves y contraseñas', w1Desc: 'Comparte accesos o claves API sin dejarlos en chats para siempre.',
     w2Title: 'PDFs y documentos privados', w2Desc: 'Se borran tras una sola lectura, fuera de copias de seguridad.',
     w3Title: 'PC ↔ Móvil al instante', w3Desc: 'Pasa un archivo por QR sin iniciar sesión en otro dispositivo.',
@@ -1047,6 +1102,7 @@ Object.assign(I18N, {
     t2Title: '02 / Effacé à la lecture', t2Desc: 'Les notes uniques disparaissent dès l’ouverture.',
     t3Title: '03 / Sans compte ni cookie', t3Desc: 'Aucun suivi. Écrivez, envoyez, fermez.',
     howItWorks: 'Comment ça marche ? →', whyTitle: 'Quand utiliser TilePress ?',
+    diagTitle: 'Comment marche TilePress', diagCloudTitle: 'Autres outils', diagCloudSub1: 'Stocké sur leurs serveurs', diagCloudSub2: 'Reste dans les sauvegardes', diagDirectSub1: 'Clé dans le lien uniquement', diagDirectSub2: 'Effacé à la lecture · ou P2P direct', diagYou: 'VOUS', diagPeer: 'DESTINATAIRE',
     w1Title: 'Mots de passe & clés', w1Desc: 'Partagez vos accès sans les laisser dans l’historique de chat.',
     w2Title: 'PDF et documents privés', w2Desc: 'Supprimés dès la première lecture, absents des sauvegardes.',
     w3Title: 'PC ↔ Mobile par QR', w3Desc: 'Transférez un fichier sans vous connecter sur un autre appareil.',
@@ -1111,6 +1167,7 @@ Object.assign(I18N, {
     t2Title: '02 / Apagado ao abrir', t2Desc: 'Notas únicas somem após a primeira leitura.',
     t3Title: '03 / Sem contas ou cookies', t3Desc: 'Sem cadastro nem rastreamento.',
     howItWorks: 'Como funciona? →', whyTitle: 'Quando usar o TilePress?',
+    diagTitle: 'Como o TilePress funciona', diagCloudTitle: 'Outras ferramentas', diagCloudSub1: 'Salvo nos servidores delas', diagCloudSub2: 'Fica em histórico e backups', diagDirectSub1: 'Chave só no link', diagDirectSub2: 'Apagado ao ler · ou P2P direto', diagYou: 'VOCÊ', diagPeer: 'DESTINO',
     w1Title: 'Senhas e chaves', w1Desc: 'Compartilhe acessos sem deixá-los no histórico de chat.',
     w2Title: 'PDFs e documentos privados', w2Desc: 'Apagados após uma leitura, fora dos backups.',
     w3Title: 'PC ↔ Celular por QR', w3Desc: 'Envie arquivos sem fazer login em outro dispositivo.',
@@ -1175,6 +1232,7 @@ Object.assign(I18N, {
     t2Title: '02 / Удаляется после чтения', t2Desc: 'Одноразовые заметки исчезают сразу при открытии.',
     t3Title: '03 / Без аккаунтов и cookie', t3Desc: 'Без регистрации и отслеживания.',
     howItWorks: 'Как это работает? →', whyTitle: 'Когда нужен TilePress?',
+    diagTitle: 'Как работает TilePress', diagCloudTitle: 'Другие сервисы', diagCloudSub1: 'Хранится на их серверах', diagCloudSub2: 'Остаётся в истории и бэкапах', diagDirectSub1: 'Ключ только в ссылке', diagDirectSub2: 'Удаляется при чтении · или P2P', diagYou: 'ВЫ', diagPeer: 'ПОЛУЧАТЕЛЬ',
     w1Title: 'Пароли и ключи', w1Desc: 'Передавайте доступы, не оставляя их в истории чатов.',
     w2Title: 'Личные PDF и документы', w2Desc: 'Удаляются после одного чтения и не попадают в бэкапы.',
     w3Title: 'ПК ↔ Телефон по QR', w3Desc: 'Передайте файл без входа в аккаунт на другом устройстве.',
