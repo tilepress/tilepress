@@ -332,7 +332,7 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
               } else {
                 el.p2pSaveBtn.href = url; el.p2pSaveBtn.download = safeName; el.p2pSaveBtn.classList.remove('hidden');
                 el.p2pFill.style.width = '100%'; setStatus(tr('p2pReadySave'), 'live');
-                el.p2pSaveBtn.click();
+                toast(tr('p2pDoneToast'));
               }
             }
           }
