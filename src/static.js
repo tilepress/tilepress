@@ -24,6 +24,9 @@ const STATIC_FILES = new Map([
   ['/terms', { file: 'terms.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
   ['/terms/', { file: 'terms.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
   ['/terms.html', { file: 'terms.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
+  ['/privacy', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
+  ['/privacy/', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
+  ['/privacy.html', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', csp: DOC_CSP }],
   ['/og.png', { file: 'og.png', type: 'image/png', cache: 'public, max-age=86400' }],
   ['/manifest.json', { file: 'manifest.json', type: 'application/manifest+json; charset=utf-8', cache: 'public, max-age=86400' }],
   ['/apple-touch-icon.png', { file: 'apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=604800' }],
@@ -47,6 +50,7 @@ const INLINE_TEXT = new Map([
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       '  <url><loc>https://tilepress.app/</loc><priority>1.0</priority></url>',
       '  <url><loc>https://tilepress.app/about</loc><priority>0.8</priority></url>',
+      '  <url><loc>https://tilepress.app/privacy</loc><priority>0.7</priority></url>',
       '  <url><loc>https://tilepress.app/terms</loc><priority>0.6</priority></url>',
       '</urlset>'
     ].join('\n')

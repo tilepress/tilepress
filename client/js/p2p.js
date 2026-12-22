@@ -53,6 +53,8 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     el.p2pFill.style.width = '0%';
     el.p2pSpeed.textContent = '';
     el.p2pLinkBox.classList.add('hidden');
+    el.p2pTabWarn?.classList.add('hidden');
+    el.p2pFallbackRow?.classList.add('hidden');
     el.p2pCopyBtn.classList.add('hidden');
     el.p2pQrBtn?.classList.add('hidden');
     el.p2pQrBox?.classList.add('hidden');
@@ -121,20 +123,62 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
       p2pState.link = room.url;
       el.p2pLinkBox.textContent = room.url;
       el.p2pLinkBox.classList.remove('hidden');
+      el.p2pTabWarn?.classList.remove('hidden');
+      el.p2pFallbackRow?.classList.toggle('hidden', totalBytes > MAX_TOTAL_BYTES);
       el.p2pCopyBtn.classList.remove('hidden');
       el.p2pQrBtn?.classList.remove('hidden');
+      if (el.p2pQrBox) {
+        const svg = renderQrSvg(room.url, 156);
+        if (svg) { el.p2pQrBox.innerHTML = svg; el.p2pQrBox.classList.remove('hidden'); }
+      }
       setStatus(tr('p2pWaiting'));
       copyText(room.url).then((ok) => { if (ok) toast(tr('p2pCopied')); });
+
+      let fallbackStarted = false;
+      async function runEncryptedFallback() {
+        if (fallbackStarted || totalBytes > MAX_TOTAL_BYTES || !el.p2pFallbackToggle?.checked) return false;
+        fallbackStarted = true;
+        setStatus(tr('p2pFallbackRunning'));
+        try {
+          const prepared = await Promise.all(fileList.map((f) => prepareMedia(f)));
+          const { payload, autoKey } = await encodeWithAutoKey('', prepared);
+          if (payload.length > MAX_SERVER_PAYLOAD) return false;
+          const fbRes = await fetch(API_BASE, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ payload, ttlMinutes: 60, burn: true })
+          });
+          if (!fbRes.ok) return false;
+          const saved = await fbRes.json();
+          const finalUrl = `${saved.url}.${autoKey}`;
+          p2pState.link = finalUrl;
+          el.p2pLinkBox.textContent = finalUrl;
+          el.p2pTabWarn?.classList.add('hidden');
+          el.p2pFallbackRow?.classList.add('hidden');
+          if (el.p2pQrBox) {
+            const svg = renderQrSvg(finalUrl, 156);
+            if (svg) { el.p2pQrBox.innerHTML = svg; el.p2pQrBox.classList.remove('hidden'); }
+          }
+          el.p2pFill.style.width = '100%';
+          setStatus(tr('p2pFallbackDone'), 'live');
+          copyText(finalUrl).then((ok) => { if (ok) toast(tr('toastLinkCopied')); });
+          return true;
+        } catch {
+          return false;
+        }
+      }
 
       const pc = new RTCPeerConnection({ iceServers: P2P_ICE });
       p2pState.pc = pc;
       pc.onicecandidate = (e) => {
         if (e.candidate && p2pState.roomId) sendSignal(p2pState.roomId, 'sender', 'candidate', e.candidate).catch(() => {});
       };
-      pc.onconnectionstatechange = () => {
+      pc.onconnectionstatechange = async () => {
         if (pc.connectionState === 'connected') setStatus(tr('p2pStreaming'), 'live');
-        if (pc.connectionState === 'failed') setStatus(tr('p2pFirewallErr'), 'err');
-        else if (pc.connectionState === 'disconnected') setStatus(tr('p2pDisconnected'), 'err');
+        if (pc.connectionState === 'failed') {
+          const switched = await runEncryptedFallback();
+          if (!switched) setStatus(tr('p2pFirewallErr'), 'err');
+        } else if (pc.connectionState === 'disconnected') setStatus(tr('p2pDisconnected'), 'err');
       };
 
       const dc = pc.createDataChannel('tilepress', { ordered: true });

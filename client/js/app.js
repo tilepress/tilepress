@@ -114,7 +114,8 @@ function resetAll(switchToWrite = false) {
   clearAttachedMedia(); revokeReaderUrls();
   el.outCode.textContent = ''; el.shortUrlBox.textContent = '';
   el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
-  el.revokeBtn?.classList.add('hidden');
+  el.burnSelfWarn?.classList.add('hidden');
+  resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
   el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
   el.readerGallery.innerHTML = '';
   el.outBox.classList.remove('show'); el.keyBox.classList.remove('show');
@@ -178,8 +179,10 @@ el.shortBtn.addEventListener('click', async () => {
     state.lastDeleteToken = data.deleteToken || '';
     el.shortUrlBox.textContent = finalUrl;
     el.shortUrlBox.classList.remove('hidden');
+    el.burnSelfWarn?.classList.toggle('hidden', !data.burn);
     el.qrBtn?.classList.remove('hidden');
     el.qrBox?.classList.add('hidden');
+    resetRevokeConfirm();
     el.revokeBtn?.classList.toggle('hidden', !state.lastDeleteToken);
     el.outCode.classList.add('hidden');
     el.proofToggle.classList.remove('hidden');
@@ -205,8 +208,9 @@ el.offlineBtn.addEventListener('click', async () => {
     stopOutCountdown();
     const code = await encodeNote(text, el.writeKey.value, state.attachedMedia);
     state.lastOutput = code; state.lastOfflinePayload = code; state.lastCreatedId = ''; state.lastDeleteToken = '';
-    el.shortUrlBox.classList.add('hidden'); el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
-    el.revokeBtn?.classList.add('hidden');
+    el.shortUrlBox.classList.add('hidden'); el.burnSelfWarn?.classList.add('hidden');
+    el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+    resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
     el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
     el.outCode.textContent = code.length > 4000 ? `${code.slice(0, 1800)}… (${formatBytes(code.length)})` : code;
     el.outCode.classList.remove('hidden');
@@ -228,6 +232,14 @@ el.downloadBtn.addEventListener('click', () => {
 });
 el.revokeBtn?.addEventListener('click', async () => {
   if (!state.lastCreatedId || !state.lastDeleteToken) return;
+  if (!state.revokeArmed) {
+    state.revokeArmed = true;
+    el.revokeBtn.classList.add('confirming');
+    el.revokeBtn.textContent = tr('revokeConfirm');
+    state.revokeTimer = setTimeout(resetRevokeConfirm, 4500);
+    return;
+  }
+  resetRevokeConfirm();
   el.revokeBtn.disabled = true;
   try {
     const res = await fetch(`${API_BASE}/${encodeURIComponent(state.lastCreatedId)}`, {
@@ -237,7 +249,8 @@ el.revokeBtn?.addEventListener('click', async () => {
     if (!res.ok && res.status !== 404) throw new Error('revoke');
     stopOutCountdown();
     state.lastCreatedId = ''; state.lastDeleteToken = ''; state.lastOutput = '';
-    el.shortUrlBox.textContent = ''; el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+    el.shortUrlBox.textContent = ''; el.burnSelfWarn?.classList.add('hidden');
+    el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
     el.revokeBtn.classList.add('hidden'); el.outBox.classList.remove('show');
     toast(tr('revokedToast'));
   } catch {
@@ -305,7 +318,6 @@ el.ttlStamp?.addEventListener('click', () => {
   el.ttlSelect.value = TTL_STEPS[(idx + 1) % TTL_STEPS.length];
   syncStamp(true);
 });
-$('stampCallout')?.addEventListener('click', () => el.ttlStamp?.click());
 
 if (el.langSelect) {
   const initialLang = applyLanguage(detectLanguage());

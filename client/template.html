@@ -53,12 +53,10 @@
       </div>
       <div class="nav-right">
         <nav class="tabs" aria-label="Mode">
-          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Drop</button>
-          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live P2P</button>
-          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open</button>
+          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
+          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live transfer</button>
+          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open link</button>
         </nav>
-        <span class="nav-sep" aria-hidden="true"></span>
-        <button type="button" id="clearBtn" class="nav-clear" data-i18n="clear">Clear</button>
         <select id="langSelect" class="lang-select" aria-label="Language">
           <option value="en">EN</option>
           <option value="de">DE</option>
@@ -78,15 +76,6 @@
         <span class="hero-badge"><span class="pulse-dot"></span><span data-i18n="kicker">ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL</span></span>
         <div class="hero-title-row">
           <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
-        </div>
-        <div class="stamp-callout-row">
-          <span class="stamp-callout" id="stampCallout">
-            <span data-i18n="pickTimeCallout">Pick time</span>
-            <svg viewBox="0 0 68 18" width="60" height="16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 11 C 20 14, 44 12, 64 6"/>
-              <path d="M58 4 L 64.5 5.8 L 60.5 11.5"/>
-            </svg>
-          </span>
         </div>
         <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
       </div>
@@ -115,6 +104,7 @@
             <div class="lbl-tools">
               <span class="lbl-hint" data-i18n="msgHint">Markdown · paste screenshots with Ctrl+V</span>
               <button type="button" id="msgMonoBtn" class="mono-pill" title="Toggle monospace font">Mono</button>
+              <button type="button" id="clearBtn" class="nav-clear inline-clear" data-i18n="clear">Clear</button>
             </div>
           </div>
           <textarea id="writeInput" class="msg-area" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
@@ -171,8 +161,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
           </span>
-          <div class="btn-group">
-            <button type="button" id="offlineBtn" class="btn btn-ghost" data-i18n="offlineBtn">Offline code</button>
+          <div class="btn-group action-btns">
+            <div class="offline-wrap">
+              <button type="button" id="offlineBtn" class="offline-link" data-i18n="offlineBtn">Offline code</button>
+              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
+            </div>
             <button type="button" id="shortBtn" class="btn btn-primary" data-i18n="createBtn">Create secure link →</button>
           </div>
         </div>
@@ -181,13 +174,14 @@
 
         <div id="outBox" class="output">
           <div id="shortUrlBox" class="short-box hidden"></div>
+          <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
           <div class="row">
             <span id="outInfo" class="foot"></span>
             <div class="btn-group">
-              <button type="button" id="copyMainBtn" class="btn btn-sm" data-i18n="copyLink">Copy link</button>
+              <button type="button" id="copyMainBtn" class="btn btn-primary btn-sm" data-i18n="copyLink">Copy link</button>
               <button type="button" id="qrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
               <button type="button" id="downloadBtn" class="btn btn-ghost btn-sm" data-i18n="dlTxt">Download .txt</button>
-              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Destroy</button>
+              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Delete link</button>
             </div>
           </div>
           <div id="qrBox" class="qr-box hidden"></div>
@@ -214,6 +208,11 @@
               <span id="p2pFileSize" class="p2p-meta">—</span>
             </div>
             <div id="p2pLinkBox" class="short-box hidden"></div>
+            <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
+            <label id="p2pFallbackRow" class="p2p-fallback-row hidden">
+              <input type="checkbox" id="p2pFallbackToggle" checked>
+              <span data-i18n="p2pFallbackLabel">Use encrypted one-time link if direct transfer fails (≤ 15 MB)</span>
+            </label>
             <div id="p2pQrBox" class="qr-box hidden"></div>
             <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
             <div class="row">
@@ -291,9 +290,34 @@
       </div>
       <div class="trust-item">
         <strong data-i18n="t3Title">03 / No accounts or cookies</strong>
-        <span data-i18n="t3Desc">Zero tracking, zero localStorage. Open, send, done.</span>
+        <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
       </div>
     </section>
+    <section class="use-strip" aria-label="When to use TilePress">
+      <h2 class="use-title" data-i18n="whyTitle">When should you use TilePress?</h2>
+      <div class="use-grid">
+        <div class="use-item">
+          <strong data-i18n="w1Title">Secrets &amp; passwords</strong>
+          <span data-i18n="w1Desc">Share logins, IBANs, or API keys without leaving them in chat history forever.</span>
+        </div>
+        <div class="use-item">
+          <strong data-i18n="w2Title">Private PDFs &amp; docs</strong>
+          <span data-i18n="w2Desc">Disappears after a single read — never lingers in email or cloud backups.</span>
+        </div>
+        <div class="use-item">
+          <strong data-i18n="w3Title">PC ↔ Phone in seconds</strong>
+          <span data-i18n="w3Desc">Move a file via QR code without signing in on another device.</span>
+        </div>
+        <div class="use-item">
+          <strong data-i18n="w4Title">No phone number needed</strong>
+          <span data-i18n="w4Desc">Send to clients or strangers with one link — no accounts, no app install.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="how-link-row">
+      <a href="/about" class="how-link" data-i18n="howItWorks">How does it work? →</a>
+    </div>
   </main>
 
   <div class="footer-wrap">
@@ -304,7 +328,9 @@
         <span>WebRTC DTLS</span>
         <a href="/about#cli-mcp" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">CLI &amp; MCP</a>
         <a href="/about#pricing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pricing</a>
+        <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">GitHub</a>
         <a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">About</a>
+        <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy</a>
         <a href="/terms" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms</a>
       </div>
     </footer>

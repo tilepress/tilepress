@@ -17,6 +17,9 @@ const el = {
   p2pFileName: $('p2pFileName'),
   p2pFileSize: $('p2pFileSize'),
   p2pLinkBox: $('p2pLinkBox'),
+  p2pTabWarn: $('p2pTabWarn'),
+  p2pFallbackRow: $('p2pFallbackRow'),
+  p2pFallbackToggle: $('p2pFallbackToggle'),
   p2pQrBox: $('p2pQrBox'),
   p2pFill: $('p2pFill'),
   p2pDot: $('p2pDot'),
@@ -59,6 +62,7 @@ const el = {
   shortBtn: $('shortBtn'),
   outBox: $('outBox'),
   shortUrlBox: $('shortUrlBox'),
+  burnSelfWarn: $('burnSelfWarn'),
   outInfo: $('outInfo'),
   qrBtn: $('qrBtn'),
   qrBox: $('qrBox'),
@@ -92,8 +96,19 @@ const state = {
   lastDeleteToken: '',
   outExpiresAtMs: 0,
   outBaseInfo: '',
-  countdownTimer: null
+  countdownTimer: null,
+  revokeTimer: null,
+  revokeArmed: false
 };
+
+function resetRevokeConfirm() {
+  state.revokeArmed = false;
+  if (state.revokeTimer) { clearTimeout(state.revokeTimer); state.revokeTimer = null; }
+  if (el.revokeBtn) {
+    el.revokeBtn.classList.remove('confirming');
+    el.revokeBtn.textContent = tr('revokeBtn');
+  }
+}
 
 function stopOutCountdown() {
   if (state.countdownTimer) { clearInterval(state.countdownTimer); state.countdownTimer = null; }

@@ -39,8 +39,8 @@
   --line: #e2e0d8;
   --line-strong: #c9c6bc;
   --ink: #111111;
-  --ink-2: #5e5c56;
-  --ink-3: #8a877f;
+  --ink-2: #4a4842;
+  --ink-3: #5f5d57;
   --vermilion: #c84b31;
   --vermilion-soft: rgba(200, 75, 49, 0.1);
   --ok: #1b6b4d;
@@ -159,9 +159,10 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 
 .composer-pad { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 14px; }
 .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lbl-mono { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-.lbl-hint { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); }
-.lbl-tools { display: inline-flex; align-items: center; gap: 10px; }
+.lbl-mono { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+.lbl-hint { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
+.lbl-tools { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.inline-clear { font-size: 0.8rem; padding: 2px 4px; color: var(--ink-2); }
 .mono-pill {
   border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2);
   font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
@@ -193,7 +194,7 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 }
 .attach-btn:hover { border-color: var(--ink); background: var(--surface-2); }
 .attach-btn svg { width: 14px; height: 14px; }
-.attach-info { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); }
+.attach-info { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-2); }
 
 .quota-bar { width: 100%; height: 3px; background: var(--surface-3); overflow: hidden; border-radius: 999px; }
 .quota-fill { height: 100%; width: 0%; background: var(--ink); transition: width 0.22s var(--ease); }
@@ -237,8 +238,16 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 
 /* Bottom Action Row */
 .action-strip { padding: 14px 22px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); }
-.local-note { display: inline-flex; align-items: center; gap: 7px; font-size: 0.83rem; color: var(--ink-2); }
-.local-note svg { width: 14px; height: 14px; color: var(--ink-3); }
+.local-note { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--ink-2); }
+.local-note svg { width: 14px; height: 14px; color: var(--ink-2); }
+.action-btns { align-items: center; gap: 16px; }
+.offline-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.offline-link { border: 0; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+.offline-link:hover:not(:disabled) { color: var(--ink); }
+.offline-sub { font-size: 0.7rem; color: var(--ink-3); line-height: 1.2; }
+.how-link-row { display: flex; justify-content: flex-start; margin-top: -12px; }
+.how-link { font-size: 0.84rem; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.how-link:hover { color: var(--ink); }
 
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -265,6 +274,8 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .output { display: none; flex-direction: column; gap: 11px; padding: 16px 22px 20px; border-top: 1px solid var(--line); background: var(--surface-2); }
 .output.show { display: flex; }
 .short-box { background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-mono); font-size: 0.88rem; font-weight: 500; color: var(--ink); text-align: center; word-break: break-all; user-select: all; }
+.burn-warn { font-size: 0.82rem; font-weight: 500; color: #8c2a17; background: var(--vermilion-soft); border: 1px solid rgba(200,75,49,0.24); border-radius: 7px; padding: 8px 11px; text-align: center; }
+.btn-danger.confirming { background: var(--vermilion); border-color: var(--vermilion); color: #ffffff; }
 .qr-box { display: flex; justify-content: center; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .qr-box svg { display: block; border-radius: 6px; }
 .out-code { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); word-break: break-all; max-height: 92px; overflow-y: auto; user-select: all; }
@@ -296,6 +307,9 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .p2p-recv-list { display: flex; flex-direction: column; gap: 6px; }
 .p2p-recv-list.hidden { display: none; }
 .p2p-recv-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.p2p-fallback-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--ink-2); cursor: pointer; user-select: none; }
+.p2p-fallback-row.hidden { display: none; }
+.p2p-fallback-row input { width: 15px; height: 15px; accent-color: var(--vermilion); cursor: pointer; flex-shrink: 0; }
 
 /* Reader */
 .reader { display: none; flex-direction: column; gap: 18px; padding: 22px; }
@@ -336,11 +350,20 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 .trust-item strong { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
 .trust-item span { font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
 
+/* Plain-language "When to use" ledger */
+.use-strip { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
+.use-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
+.use-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+@media (max-width: 620px) { .use-grid { grid-template-columns: 1fr; gap: 12px; } }
+.use-item { display: flex; flex-direction: column; gap: 3px; }
+.use-item strong { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.use-item span { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
+
 /* Bottom Editorial Footer */
 .footer-wrap { width: 100%; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); }
-.footer { width: 100%; max-width: 720px; margin: 0 auto; padding: 18px max(24px, env(safe-area-inset-right)) 18px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--ink-3); }
+.footer { width: 100%; max-width: 720px; margin: 0 auto; padding: 18px max(24px, env(safe-area-inset-right)) 18px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--ink-2); }
 .footer-links { display: flex; gap: 20px; }
-.foot { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
+.foot { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-2); }
 .hidden { display: none; }
 
 .toast { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(12px); background: var(--ink); color: #fff; font-size: 0.8rem; font-weight: 500; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.2s var(--ease); z-index: 100; }
@@ -360,8 +383,8 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
   .app { padding: 24px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); gap: 22px; }
   .composer-pad { padding: 16px; }
   .action-strip { padding: 12px 16px; }
-  .action-strip .btn-group { width: 100%; }
-  .action-strip .btn-group .btn { flex: 1; }
+  .action-strip .btn-group { width: 100%; justify-content: space-between; }
+  .offline-wrap { align-items: flex-start; }
   .opt-cell { padding: 12px 16px; }
   .footer { padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
   textarea, input[type="password"], input[type="text"], select { font-size: 16px !important; }
@@ -387,12 +410,10 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
       </div>
       <div class="nav-right">
         <nav class="tabs" aria-label="Mode">
-          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Drop</button>
-          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live P2P</button>
-          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open</button>
+          <button type="button" class="tab active" data-tab="write" data-i18n="tabDrop">Send</button>
+          <button type="button" class="tab" data-tab="p2p" data-i18n="tabP2p">Live transfer</button>
+          <button type="button" class="tab" data-tab="read" data-i18n="tabOpen">Open link</button>
         </nav>
-        <span class="nav-sep" aria-hidden="true"></span>
-        <button type="button" id="clearBtn" class="nav-clear" data-i18n="clear">Clear</button>
         <select id="langSelect" class="lang-select" aria-label="Language">
           <option value="en">EN</option>
           <option value="de">DE</option>
@@ -412,15 +433,6 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         <span class="hero-badge"><span class="pulse-dot"></span><span data-i18n="kicker">ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL</span></span>
         <div class="hero-title-row">
           <h1 data-i18n="heroTitle">Send it once. Leave no trace.</h1>
-        </div>
-        <div class="stamp-callout-row">
-          <span class="stamp-callout" id="stampCallout">
-            <span data-i18n="pickTimeCallout">Pick time</span>
-            <svg viewBox="0 0 68 18" width="60" height="16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 11 C 20 14, 44 12, 64 6"/>
-              <path d="M58 4 L 64.5 5.8 L 60.5 11.5"/>
-            </svg>
-          </span>
         </div>
         <p data-i18n="heroSub">Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.</p>
       </div>
@@ -449,6 +461,7 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
             <div class="lbl-tools">
               <span class="lbl-hint" data-i18n="msgHint">Markdown · paste screenshots with Ctrl+V</span>
               <button type="button" id="msgMonoBtn" class="mono-pill" title="Toggle monospace font">Mono</button>
+              <button type="button" id="clearBtn" class="nav-clear inline-clear" data-i18n="clear">Clear</button>
             </div>
           </div>
           <textarea id="writeInput" class="msg-area" data-i18n-ph="msgPh" placeholder="Write an encrypted note, paste a secret, or drop files..."></textarea>
@@ -505,8 +518,11 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span id="modeHint" data-i18n="localNote">Encrypted locally before upload</span>
           </span>
-          <div class="btn-group">
-            <button type="button" id="offlineBtn" class="btn btn-ghost" data-i18n="offlineBtn">Offline code</button>
+          <div class="btn-group action-btns">
+            <div class="offline-wrap">
+              <button type="button" id="offlineBtn" class="offline-link" data-i18n="offlineBtn">Offline code</button>
+              <span class="offline-sub" data-i18n="offlineSub">For sharing without internet</span>
+            </div>
             <button type="button" id="shortBtn" class="btn btn-primary" data-i18n="createBtn">Create secure link →</button>
           </div>
         </div>
@@ -515,13 +531,14 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
 
         <div id="outBox" class="output">
           <div id="shortUrlBox" class="short-box hidden"></div>
+          <p id="burnSelfWarn" class="burn-warn hidden" data-i18n="burnSelfWarn">One-time link: don’t open it yourself — send it straight to the recipient.</p>
           <div class="row">
             <span id="outInfo" class="foot"></span>
             <div class="btn-group">
-              <button type="button" id="copyMainBtn" class="btn btn-sm" data-i18n="copyLink">Copy link</button>
+              <button type="button" id="copyMainBtn" class="btn btn-primary btn-sm" data-i18n="copyLink">Copy link</button>
               <button type="button" id="qrBtn" class="btn btn-ghost btn-sm hidden" data-i18n="qrBtn">QR</button>
               <button type="button" id="downloadBtn" class="btn btn-ghost btn-sm" data-i18n="dlTxt">Download .txt</button>
-              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Destroy</button>
+              <button type="button" id="revokeBtn" class="btn btn-danger btn-sm hidden" data-i18n="revokeBtn">Delete link</button>
             </div>
           </div>
           <div id="qrBox" class="qr-box hidden"></div>
@@ -548,6 +565,11 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
               <span id="p2pFileSize" class="p2p-meta">—</span>
             </div>
             <div id="p2pLinkBox" class="short-box hidden"></div>
+            <p id="p2pTabWarn" class="burn-warn hidden" data-i18n="p2pTabWarn">Keep this tab open — closing it stops the transfer.</p>
+            <label id="p2pFallbackRow" class="p2p-fallback-row hidden">
+              <input type="checkbox" id="p2pFallbackToggle" checked>
+              <span data-i18n="p2pFallbackLabel">Use encrypted one-time link if direct transfer fails (≤ 15 MB)</span>
+            </label>
             <div id="p2pQrBox" class="qr-box hidden"></div>
             <div class="p2p-bar"><div id="p2pFill" class="p2p-fill"></div></div>
             <div class="row">
@@ -625,9 +647,34 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
       </div>
       <div class="trust-item">
         <strong data-i18n="t3Title">03 / No accounts or cookies</strong>
-        <span data-i18n="t3Desc">Zero tracking, zero localStorage. Open, send, done.</span>
+        <span data-i18n="t3Desc">No sign-up, no tracking. Write, send, close.</span>
       </div>
     </section>
+    <section class="use-strip" aria-label="When to use TilePress">
+      <h2 class="use-title" data-i18n="whyTitle">When should you use TilePress?</h2>
+      <div class="use-grid">
+        <div class="use-item">
+          <strong data-i18n="w1Title">Secrets &amp; passwords</strong>
+          <span data-i18n="w1Desc">Share logins, IBANs, or API keys without leaving them in chat history forever.</span>
+        </div>
+        <div class="use-item">
+          <strong data-i18n="w2Title">Private PDFs &amp; docs</strong>
+          <span data-i18n="w2Desc">Disappears after a single read — never lingers in email or cloud backups.</span>
+        </div>
+        <div class="use-item">
+          <strong data-i18n="w3Title">PC ↔ Phone in seconds</strong>
+          <span data-i18n="w3Desc">Move a file via QR code without signing in on another device.</span>
+        </div>
+        <div class="use-item">
+          <strong data-i18n="w4Title">No phone number needed</strong>
+          <span data-i18n="w4Desc">Send to clients or strangers with one link — no accounts, no app install.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="how-link-row">
+      <a href="/about" class="how-link" data-i18n="howItWorks">How does it work? →</a>
+    </div>
   </main>
 
   <div class="footer-wrap">
@@ -638,7 +685,9 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
         <span>WebRTC DTLS</span>
         <a href="/about#cli-mcp" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">CLI &amp; MCP</a>
         <a href="/about#pricing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pricing</a>
+        <a href="https://github.com/tilepress/tilepress" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">GitHub</a>
         <a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">About</a>
+        <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy</a>
         <a href="/terms" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms</a>
       </div>
     </footer>
@@ -652,20 +701,21 @@ textarea.code:focus, input[type="password"]:focus, input[type="text"]:focus { bo
   /* --- i18n.js --- */
 const I18N = {
   en: {
-    tabDrop: 'Drop', tabP2p: 'Live P2P', tabOpen: 'Open', clear: 'Clear',
-    kicker: 'ZERO-KNOWLEDGE · AUTO-EXPIRING · 15 MB POOL',
+    pageTitle: 'TilePress — Send it once. Leave no trace.',
+    tabDrop: 'Send', tabP2p: 'Live transfer', tabOpen: 'Open link', clear: 'Clear',
+    kicker: 'ENCRYPTED · AUTO-EXPIRING · UP TO 15 MB',
     heroTitle: 'Send it once. Leave no trace.',
     pickTimeCallout: 'Pick time',
-    heroSub: 'Encrypted notes, screenshots, and short clips — keys live inside your URL fragment and never touch the server.',
+    heroSub: 'Send encrypted notes, screenshots, and files — the key stays inside the link and never touches the server.',
     msgLabel: 'MESSAGE', msgHint: 'Markdown · paste screenshots with Ctrl+V',
-    msgPh: 'Write an encrypted note, paste a secret, or drop files...',
-    attach: 'Attach file', attachHint: 'Images, video & files · 15 MB max',
-    passLabel: 'PASSPHRASE', passPh: 'Optional extra lock',
+    msgPh: 'Write a private note, paste a secret, or drop files...',
+    attach: 'Attach file', attachHint: 'Images, video & files · max 15 MB',
+    passLabel: 'PASSWORD', passPh: 'Password (optional)',
     expLabel: 'EXPIRES', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 hour', ttl180: '3 hours', ttl1440: '24 hours',
-    policyLabel: 'POLICY', burnLabel: 'Burn after read',
-    localNote: 'Encrypted locally before upload', offlineNote: 'Offline file mode',
-    offlineBtn: 'Offline code', genOfflineBtn: 'Generate code →', createBtn: 'Create secure link →',
-    copyLink: 'Copy link', qrBtn: 'QR', dlTxt: 'Download .txt', dlMedia: 'Download', revokeBtn: 'Destroy', revokedToast: 'Link destroyed', revokeErr: 'Could not destroy link', expiresIn: '{t} left', expiredTag: 'Expired',
+    policyLabel: 'AFTER READING', burnLabel: 'Delete after first read',
+    localNote: 'Encrypted in your browser before upload', offlineNote: 'Offline mode',
+    offlineBtn: 'Offline code', offlineSub: 'For sharing without internet', genOfflineBtn: 'Generate code →', createBtn: 'Create secure link →',
+    copyLink: 'Copy link', qrBtn: 'QR', dlTxt: 'Download .txt', dlMedia: 'Download', revokeBtn: 'Delete link', revokeConfirm: 'Confirm delete?', burnSelfWarn: 'One-time link: don’t open it yourself — send it straight to the recipient.', revokedToast: 'Link deleted', revokeErr: 'Could not delete link', expiresIn: '{t} left', expiredTag: 'Expired',
     proofToggle: 'See what the server saw',
     p2pTitle: 'Drop any file for direct P2P transfer',
     p2pSub: 'No file size limit. Streamed device-to-device with WebRTC DTLS encryption — never stored online. Keep this tab open until transfer finishes.',
@@ -677,9 +727,15 @@ const I18N = {
     decryptedBadge: 'Decrypted locally', badgeBurnRam: 'Decrypted · destroyed from RAM', badgeOffline: 'Decrypted offline',
     copyText: 'Copy text', close: 'Close',
     ctaNote: 'Decrypted entirely in your browser.', sendBack: 'Send a note back →',
-    t1Title: '01 / Keys stay in #hash', t1Desc: 'Fragments never cross HTTP. Even a database dump reveals nothing.',
-    t2Title: '02 / RAM-only burn notes', t2Desc: 'Burn-after-read messages skip disk and vanish on first open.',
-    t3Title: '03 / No accounts or cookies', t3Desc: 'Zero tracking, zero localStorage. Open, send, done.',
+    t1Title: '01 / Key stays in the link', t1Desc: 'The decryption key stays at the end of the link and is never sent to the server.',
+    t2Title: '02 / Deleted once opened', t2Desc: 'One-time notes are deleted right after the first view and never written to disk.',
+    t3Title: '03 / No accounts or cookies', t3Desc: 'No sign-up, no tracking. Write, send, close.',
+    howItWorks: 'How does it work? →',
+    whyTitle: 'When should you use TilePress?',
+    w1Title: 'Secrets & passwords', w1Desc: 'Share logins, IBANs, or API keys without leaving them in chat history forever.',
+    w2Title: 'Private PDFs & docs', w2Desc: 'Disappears after a single read — never lingers in email or cloud backups.',
+    w3Title: 'PC ↔ Phone in seconds', w3Desc: 'Move a file via QR code without signing in on another device.',
+    w4Title: 'No phone number needed', w4Desc: 'Send to clients or strangers with one link — no accounts, no app install.',
     footerLeft: 'TILEPRESS // ZERO-KNOWLEDGE ENCRYPTED TRANSFER',
     quotaUsed: '{n} file(s) · {used} / 15 MB ({free} left)',
     errTooLarge: 'File too large ({free} remaining)', sendViaP2p: 'Send via Live P2P →',
@@ -713,23 +769,28 @@ const I18N = {
     p2pStartErr: 'Could not start P2P session', p2pConnecting: 'Connecting to sender…',
     p2pJoining: 'Joining channel…', p2pReceiving: 'Receiving directly…',
     p2pReadySave: 'Received — ready to save!', p2pRoomNotFound: 'Room not found or expired',
-    p2pStoppedToast: 'P2P session closed'
+    p2pStoppedToast: 'P2P session closed',
+    p2pTabWarn: 'Keep this tab open — closing it stops the transfer.',
+    p2pFallbackLabel: 'Use encrypted one-time link if direct transfer fails (≤ 15 MB)',
+    p2pFallbackRunning: 'Direct blocked — creating encrypted one-time link…',
+    p2pFallbackDone: 'Direct blocked — encrypted one-time link ready!'
   },
   tr: {
-    tabDrop: 'Bırak', tabP2p: 'Canlı P2P', tabOpen: 'Aç', clear: 'Temizle',
-    kicker: 'SIFIR BİLGİ · OTOMATİK SİLİNMELİ · 15 MB HAVUZ',
+    pageTitle: 'TilePress — Bir kez gönder. İz bırakma.',
+    tabDrop: 'Gönder', tabP2p: 'Canlı aktarım', tabOpen: 'Kodu aç', clear: 'Temizle',
+    kicker: 'ŞİFRELİ · OTOMATİK SİLİNMELİ · MAKS. 15 MB',
     heroTitle: 'Bir kez gönder. İz bırakma.',
     pickTimeCallout: 'Süreyi seç',
-    heroSub: 'Şifreli not, ekran görüntüsü ve kısa video — anahtar yalnızca bağlantı sonunda kalır, sunucuya hiç ulaşmaz.',
+    heroSub: 'Şifreli not, ekran görüntüsü ve dosya gönderin — anahtar sadece linkte kalır, sunucuya hiç ulaşmaz.',
     msgLabel: 'MESAJ', msgHint: 'Markdown · ekran görüntüsü için Ctrl+V',
     msgPh: 'Şifreli bir not yaz, özel bilgi yapıştır veya dosya bırak...',
     attach: 'Dosya ekle', attachHint: 'Görsel, video ve dosyalar · maks. 15 MB',
-    passLabel: 'PAROLA', passPh: 'İsteğe bağlı ek kilit',
+    passLabel: 'PAROLA', passPh: 'Parola (isteğe bağlı)',
     expLabel: 'SÜRE', ttl5: '5 dk', ttl15: '15 dk', ttl30: '30 dk', ttl60: '1 saat', ttl180: '3 saat', ttl1440: '24 saat',
-    policyLabel: 'KURAL', burnLabel: 'Tek okuma',
-    localNote: 'Yüklenmeden önce tarayıcıda şifrelenir', offlineNote: 'Çevrimdışı dosya modu',
-    offlineBtn: 'Çevrimdışı kod', genOfflineBtn: 'Kod üret →', createBtn: 'Güvenli link üret →',
-    copyLink: 'Linki kopyala', qrBtn: 'QR', dlTxt: '.txt indir', dlMedia: 'İndir', revokeBtn: 'İmha et', revokedToast: 'Link imha edildi', revokeErr: 'Link imha edilemedi', expiresIn: '{t} kaldı', expiredTag: 'Süresi doldu',
+    policyLabel: 'OKUNUNCA', burnLabel: 'Bir kez okununca silinsin',
+    localNote: 'Yüklenmeden önce tarayıcıda şifrelenir', offlineNote: 'Çevrimdışı mod',
+    offlineBtn: 'Çevrimdışı kod', offlineSub: 'İnternetsiz paylaşmak için', genOfflineBtn: 'Kod üret →', createBtn: 'Güvenli link üret →',
+    copyLink: 'Linki kopyala', qrBtn: 'QR', dlTxt: '.txt indir', dlMedia: 'İndir', revokeBtn: 'Linki sil', revokeConfirm: 'Emin misin? Sil', burnSelfWarn: 'Tek kullanımlık link: kendiniz açmayın, doğrudan alıcıya gönderin.', revokedToast: 'Link silindi', revokeErr: 'Link silinemedi', expiresIn: '{t} kaldı', expiredTag: 'Süresi doldu',
     proofToggle: 'Sunucu ne gördü?',
     p2pTitle: 'Doğrudan P2P aktarım için dosya bırak',
     p2pSub: 'Boyut sınırı yok. WebRTC DTLS ile doğrudan cihazdan cihaza akar, sunucuya hiç yazılmaz. Aktarım bitene kadar bu sekmeyi açık tut.',
@@ -741,9 +802,15 @@ const I18N = {
     decryptedBadge: 'Tarayıcıda çözüldü', badgeBurnRam: 'Çözüldü · RAM’den imha edildi', badgeOffline: 'Çevrimdışı çözüldü',
     copyText: 'Metni kopyala', close: 'Kapat',
     ctaNote: 'Tamamen tarayıcında çözüldü.', sendBack: 'Yeni not gönder →',
-    t1Title: '01 / Anahtar #hash içinde kalır', t1Desc: 'Parçalar HTTP ile gönderilmez. Veritabanı alınsa bile okunamaz.',
-    t2Title: '02 / RAM-only tek okuma', t2Desc: 'Tek okuma notları diske yazılmaz, ilk açılışta anında silinir.',
-    t3Title: '03 / Hesap ve çerez yok', t3Desc: 'İzleme yok, localStorage yok. Aç, gönder, çık.',
+    t1Title: '01 / Anahtar sadece linkte', t1Desc: 'Şifre çözme anahtarı linkin sonunda kalır, sunucuya hiç gönderilmez.',
+    t2Title: '02 / Okununca silinir', t2Desc: 'Tek kullanımlık notlar ilk açılışta hemen silinir, diske kaydedilmez.',
+    t3Title: '03 / Üyelik ve çerez yok', t3Desc: 'Hesap açmanız gerekmez, sizi izlemez. Yazın, gönderin, kapatın.',
+    howItWorks: 'Nasıl çalışır? →',
+    whyTitle: 'Neden TilePress kullanmalısınız?',
+    w1Title: 'Şifre ve özel bilgiler', w1Desc: 'Parola, IBAN veya API anahtarını sohbet geçmişinde bırakmadan gönderin.',
+    w2Title: 'Sözleşme ve özel PDF’ler', w2Desc: 'Bir kez okunduğunda silinir; e-posta, sohbet veya bulut yedeklerinde kalmaz.',
+    w3Title: 'PC ↔ Telefon hızlı aktarım', w3Desc: 'Başka cihazda oturum açmadan QR okutup saniyeler içinde aktarın.',
+    w4Title: 'Numara ve üyelik yok', w4Desc: 'Müşteriye veya tanımadığınız birine tek linkle gönderin, uygulama kurmayın.',
     footerLeft: 'TILEPRESS // SIFIR BİLGİLİ ŞİFRELİ AKTARIM',
     quotaUsed: '{n} dosya · {used} / 15 MB ({free} kaldı)',
     errTooLarge: 'Dosya çok büyük ({free} yer kaldı)', sendViaP2p: 'Canlı P2P ile gönder →',
@@ -777,22 +844,27 @@ const I18N = {
     p2pStartErr: 'P2P oturumu başlatılamadı', p2pConnecting: 'Göndericiye bağlanılıyor…',
     p2pJoining: 'Kanala katılınıyor…', p2pReceiving: 'Doğrudan alınıyor…',
     p2pReadySave: 'Alındı — kaydetmeye hazır!', p2pRoomNotFound: 'Oda bulunamadı veya süresi doldu',
-    p2pStoppedToast: 'P2P oturumu kapatıldı'
+    p2pStoppedToast: 'P2P oturumu kapatıldı',
+    p2pTabWarn: 'Bu sekmeyi açık tutun — kapatırsanız paylaşım durur.',
+    p2pFallbackLabel: 'Doğrudan bağlantı kurulamazsa şifreli tek-okuma linke geç (≤ 15 MB)',
+    p2pFallbackRunning: 'Doğrudan bağlantı engellendi — şifreli link hazırlanıyor…',
+    p2pFallbackDone: 'Doğrudan bağlantı engellendi — şifreli tek-okuma link hazır!'
   },
   de: {
-    tabDrop: 'Senden', tabP2p: 'Live-P2P', tabOpen: 'Öffnen', clear: 'Leeren',
-    kicker: 'ZERO-KNOWLEDGE · SELBSTLÖSCHEND · 15 MB LIMIT',
+    pageTitle: 'TilePress — Einmal senden. Keine Spuren.',
+    tabDrop: 'Senden', tabP2p: 'Live-Übertragung', tabOpen: 'Link öffnen', clear: 'Leeren',
+    kicker: 'VERSCHLÜSSELT · SELBSTLÖSCHEND · BIS 15 MB',
     heroTitle: 'Einmal senden. Keine Spuren.', pickTimeCallout: 'Zeit wählen',
-    heroSub: 'Verschlüsselte Notizen, Screenshots und kurze Clips — der Schlüssel bleibt im URL-Fragment und erreicht nie den Server.',
+    heroSub: 'Verschlüsselte Notizen, Screenshots und Dateien — der Schlüssel bleibt nur im Link und erreicht nie den Server.',
     msgLabel: 'NACHRICHT', msgHint: 'Markdown · Screenshots mit Strg+V',
     msgPh: 'Verschlüsselte Notiz schreiben oder Dateien ablegen...',
     attach: 'Datei anhängen', attachHint: 'Bilder, Videos & Dateien · max. 15 MB',
-    passLabel: 'PASSWORT', passPh: 'Optionaler Zusatzschutz',
+    passLabel: 'PASSWORT', passPh: 'Passwort (optional)',
     expLabel: 'ABLAUF', ttl5: '5 Min.', ttl15: '15 Min.', ttl30: '30 Min.', ttl60: '1 Std.', ttl180: '3 Std.', ttl1440: '24 Std.',
-    policyLabel: 'REGEL', burnLabel: 'Einmal lesen',
-    localNote: 'Lokal im Browser verschlüsselt', offlineNote: 'Offline-Dateimodus',
-    offlineBtn: 'Offline-Code', genOfflineBtn: 'Code erzeugen →', createBtn: 'Link erstellen →',
-    copyLink: 'Link kopieren', qrBtn: 'QR', dlTxt: '.txt laden', dlMedia: 'Laden', revokeBtn: 'Löschen', revokedToast: 'Link gelöscht', revokeErr: 'Konnte nicht löschen', expiresIn: 'noch {t}', expiredTag: 'Abgelaufen',
+    policyLabel: 'NACH DEM LESEN', burnLabel: 'Nach erstem Lesen löschen',
+    localNote: 'Lokal im Browser verschlüsselt', offlineNote: 'Offline-Modus',
+    offlineBtn: 'Offline-Code', offlineSub: 'Zum Teilen ohne Internet', genOfflineBtn: 'Code erzeugen →', createBtn: 'Link erstellen →',
+    copyLink: 'Link kopieren', qrBtn: 'QR', dlTxt: '.txt laden', dlMedia: 'Laden', revokeBtn: 'Link löschen', revokeConfirm: 'Wirklich löschen?', burnSelfWarn: 'Einmal-Link: nicht selbst öffnen — direkt an den Empfänger senden.', revokedToast: 'Link gelöscht', revokeErr: 'Konnte nicht löschen', expiresIn: 'noch {t}', expiredTag: 'Abgelaufen',
     proofToggle: 'Was der Server sah',
     p2pTitle: 'Datei für direkten P2P-Transfer ablegen',
     p2pSub: 'Kein Größenlimit. Direkt von Gerät zu Gerät per WebRTC DTLS — nichts wird online gespeichert. Tab bis zum Ende offen lassen.',
@@ -804,9 +876,15 @@ const I18N = {
     decryptedBadge: 'Lokal entschlüsselt', badgeBurnRam: 'Entschlüsselt · aus RAM gelöscht', badgeOffline: 'Offline entschlüsselt',
     copyText: 'Text kopieren', close: 'Schließen',
     ctaNote: 'Vollständig lokal entschlüsselt.', sendBack: 'Antwort senden →',
-    t1Title: '01 / Schlüssel im #hash', t1Desc: 'Fragmente werden nie über HTTP gesendet.',
-    t2Title: '02 / RAM-only Einmalnotizen', t2Desc: 'Werden nie auf Festplatte gespeichert und sofort gelöscht.',
-    t3Title: '03 / Keine Konten, keine Cookies', t3Desc: 'Kein Tracking, kein localStorage. Einfach senden.',
+    t1Title: '01 / Schlüssel nur im Link', t1Desc: 'Der Schlüssel bleibt im Link und wird nie an den Server gesendet.',
+    t2Title: '02 / Nach dem Öffnen gelöscht', t2Desc: 'Einmalnotizen verschwinden beim ersten Öffnen und werden nicht gespeichert.',
+    t3Title: '03 / Keine Konten, keine Cookies', t3Desc: 'Kein Tracking, keine Anmeldung. Schreiben, senden, schließen.',
+    howItWorks: 'Wie funktioniert das? →',
+    whyTitle: 'Wann lohnt sich TilePress?',
+    w1Title: 'Passwörter & Schlüssel', w1Desc: 'Zugangsdaten oder API-Keys teilen, ohne sie im Chatverlauf zu lassen.',
+    w2Title: 'Verträge & private PDFs', w2Desc: 'Nach einmaligem Lesen gelöscht — nicht in E-Mails oder Cloud-Backups.',
+    w3Title: 'PC ↔ Handy per QR', w3Desc: 'Dateien übertragen, ohne sich auf einem anderen Gerät anzumelden.',
+    w4Title: 'Ohne Telefonnummer', w4Desc: 'Mit einem Link an Kunden senden — ohne Konto oder App.',
     footerLeft: 'TILEPRESS // ZERO-KNOWLEDGE VERSCHLÜSSELT',
     quotaUsed: '{n} Datei(en) · {used} / 15 MB ({free} frei)',
     errTooLarge: 'Datei zu groß ({free} übrig)', sendViaP2p: 'Per Live-P2P senden →', errPayloadLimit: 'Gesamtgröße überschreitet 15 MB',
@@ -835,14 +913,19 @@ const I18N = {
     p2pStartErr: 'P2P konnte nicht gestartet werden', p2pConnecting: 'Verbinde mit Sender…',
     p2pJoining: 'Trete Kanal bei…', p2pReceiving: 'Direkter Empfang…',
     p2pReadySave: 'Empfangen — bereit zum Speichern!', p2pRoomNotFound: 'Raum nicht gefunden oder abgelaufen',
-    p2pStoppedToast: 'P2P-Sitzung beendet'
+    p2pStoppedToast: 'P2P-Sitzung beendet',
+    p2pTabWarn: 'Tab offen lassen — beim Schließen stoppt die Übertragung.',
+    p2pFallbackLabel: 'Bei Verbindungsproblem verschlüsselten Einmal-Link nutzen (≤ 15 MB)',
+    p2pFallbackRunning: 'Direkt blockiert — Einmal-Link wird erstellt…',
+    p2pFallbackDone: 'Direkt blockiert — verschlüsselter Einmal-Link bereit!'
   }
 };
 
   /* --- i18n-extra.js --- */
 Object.assign(I18N, {
   es: {
-    tabDrop: 'Enviar', tabP2p: 'P2P vivo', tabOpen: 'Abrir', clear: 'Limpiar',
+    pageTitle: 'TilePress — Envíalo una vez. Sin rastro.',
+    tabDrop: 'Enviar', tabP2p: 'Envío en vivo', tabOpen: 'Abrir enlace', clear: 'Limpiar',
     kicker: 'ZERO-KNOWLEDGE · AUTOEXPIRABLE · 15 MB MÁX',
     heroTitle: 'Envíalo una vez. Sin rastro.', pickTimeCallout: 'Elegir tiempo',
     heroSub: 'Notas cifradas, capturas y clips cortos — la clave queda en el fragmento de la URL y nunca toca el servidor.',
@@ -853,8 +936,8 @@ Object.assign(I18N, {
     expLabel: 'EXPIRA', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 hora', ttl180: '3 horas', ttl1440: '24 horas',
     policyLabel: 'POLÍTICA', burnLabel: 'Destruir al leer',
     localNote: 'Cifrado localmente antes de subir', offlineNote: 'Modo sin conexión',
-    offlineBtn: 'Código offline', genOfflineBtn: 'Generar código →', createBtn: 'Crear enlace →',
-    copyLink: 'Copiar enlace', qrBtn: 'QR', dlTxt: 'Descargar .txt', dlMedia: 'Descargar', revokeBtn: 'Destruir', revokedToast: 'Enlace destruido', revokeErr: 'No se pudo destruir', expiresIn: 'quedan {t}', expiredTag: 'Expirado',
+    offlineBtn: 'Código offline', offlineSub: 'Para compartir sin internet', genOfflineBtn: 'Generar código →', createBtn: 'Crear enlace →',
+    copyLink: 'Copiar enlace', qrBtn: 'QR', dlTxt: 'Descargar .txt', dlMedia: 'Descargar', revokeBtn: 'Eliminar enlace', revokeConfirm: '¿Confirmar?', burnSelfWarn: 'Enlace único: no lo abras tú — envíalo directo al destinatario.', revokedToast: 'Enlace eliminado', revokeErr: 'No se pudo eliminar', expiresIn: 'quedan {t}', expiredTag: 'Expirado',
     proofToggle: 'Ver qué recibió el servidor',
     p2pTitle: 'Suelta un archivo para envío P2P directo',
     p2pSub: 'Sin límite de tamaño. De dispositivo a dispositivo con WebRTC DTLS — nunca se almacena. Mantén la pestaña abierta.',
@@ -866,9 +949,14 @@ Object.assign(I18N, {
     decryptedBadge: 'Descifrado localmente', badgeBurnRam: 'Descifrado · borrado de RAM', badgeOffline: 'Descifrado offline',
     copyText: 'Copiar texto', close: 'Cerrar',
     ctaNote: 'Descifrado totalmente en tu navegador.', sendBack: 'Enviar una nota →',
-    t1Title: '01 / Claves en el #hash', t1Desc: 'Los fragmentos nunca se envían por HTTP.',
-    t2Title: '02 / Notas efímeras en RAM', t2Desc: 'Omiten el disco y se eliminan al abrirlas.',
-    t3Title: '03 / Sin cuentas ni cookies', t3Desc: 'Cero rastreo, cero localStorage. Abre y envía.',
+    t1Title: '01 / Clave solo en el enlace', t1Desc: 'La clave nunca se envía al servidor.',
+    t2Title: '02 / Se borra al abrirlo', t2Desc: 'Las notas únicas desaparecen al leerlas.',
+    t3Title: '03 / Sin cuentas ni cookies', t3Desc: 'Sin registro ni rastreo. Escribe, envía y cierra.',
+    howItWorks: '¿Cómo funciona? →', whyTitle: '¿Cuándo usar TilePress?',
+    w1Title: 'Claves y contraseñas', w1Desc: 'Comparte accesos o claves API sin dejarlos en chats para siempre.',
+    w2Title: 'PDFs y documentos privados', w2Desc: 'Se borran tras una sola lectura, fuera de copias de seguridad.',
+    w3Title: 'PC ↔ Móvil al instante', w3Desc: 'Pasa un archivo por QR sin iniciar sesión en otro dispositivo.',
+    w4Title: 'Sin número de teléfono', w4Desc: 'Envía a clientes con un enlace — sin cuenta ni app.',
     footerLeft: 'TILEPRESS // TRANSFERENCIA CIFRADA ZERO-KNOWLEDGE',
     quotaUsed: '{n} archivo(s) · {used} / 15 MB ({free} libre)',
     errTooLarge: 'Archivo demasiado grande ({free} disponible)', sendViaP2p: 'Enviar por P2P vivo →', errPayloadLimit: 'El tamaño supera el límite de 15 MB',
@@ -897,10 +985,11 @@ Object.assign(I18N, {
     p2pStartErr: 'No se pudo iniciar P2P', p2pConnecting: 'Conectando al emisor…',
     p2pJoining: 'Uniéndose al canal…', p2pReceiving: 'Recibiendo directamente…',
     p2pReadySave: '¡Recibido — listo para guardar!', p2pRoomNotFound: 'Sala no encontrada o expirada',
-    p2pStoppedToast: 'Sesión P2P cerrada'
+    p2pStoppedToast: 'Sesión P2P cerrada', p2pTabWarn: 'Mantén esta pestaña abierta — cerrarla detiene el envío.', p2pFallbackLabel: 'Usar enlace cifrado único si falla la conexión directa (≤ 15 MB)', p2pFallbackRunning: 'Directo bloqueado — creando enlace cifrado…', p2pFallbackDone: 'Directo bloqueado — ¡enlace cifrado listo!'
   },
   fr: {
-    tabDrop: 'Déposer', tabP2p: 'P2P direct', tabOpen: 'Ouvrir', clear: 'Effacer',
+    pageTitle: 'TilePress — Envoyez une fois. Sans trace.',
+    tabDrop: 'Envoyer', tabP2p: 'Envoi direct', tabOpen: 'Ouvrir le lien', clear: 'Effacer',
     kicker: 'ZERO-KNOWLEDGE · EXPIRATION AUTO · 15 MO',
     heroTitle: 'Envoyez une fois. Sans trace.', pickTimeCallout: 'Choisir la durée',
     heroSub: 'Notes chiffrées, captures et courtes vidéos — la clé reste dans le fragment d’URL et ne touche jamais le serveur.',
@@ -911,8 +1000,8 @@ Object.assign(I18N, {
     expLabel: 'EXPIRE', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 heure', ttl180: '3 heures', ttl1440: '24 heures',
     policyLabel: 'RÈGLE', burnLabel: 'Détruire à la lecture',
     localNote: 'Chiffré localement avant envoi', offlineNote: 'Mode hors ligne',
-    offlineBtn: 'Code hors ligne', genOfflineBtn: 'Générer le code →', createBtn: 'Créer le lien →',
-    copyLink: 'Copier le lien', qrBtn: 'QR', dlTxt: 'Télécharger .txt', dlMedia: 'Télécharger', revokeBtn: 'Détruire', revokedToast: 'Lien détruit', revokeErr: 'Impossible de détruire', expiresIn: '{t} rest.', expiredTag: 'Expiré',
+    offlineBtn: 'Code hors ligne', offlineSub: 'Partager sans internet', genOfflineBtn: 'Générer le code →', createBtn: 'Créer le lien →',
+    copyLink: 'Copier le lien', qrBtn: 'QR', dlTxt: 'Télécharger .txt', dlMedia: 'Télécharger', revokeBtn: 'Supprimer le lien', revokeConfirm: 'Confirmer ?', burnSelfWarn: 'Lien unique : ne l’ouvrez pas vous-même, envoyez-le au destinataire.', revokedToast: 'Lien supprimé', revokeErr: 'Impossible de supprimer', expiresIn: '{t} rest.', expiredTag: 'Expiré',
     proofToggle: 'Voir ce que reçoit le serveur',
     p2pTitle: 'Déposez un fichier en transfert P2P direct',
     p2pSub: 'Sans limite de taille. Directement via WebRTC DTLS — jamais stocké en ligne. Gardez cet onglet ouvert.',
@@ -924,9 +1013,14 @@ Object.assign(I18N, {
     decryptedBadge: 'Déchiffré localement', badgeBurnRam: 'Déchiffré · effacé de la RAM', badgeOffline: 'Déchiffré hors ligne',
     copyText: 'Copier le texte', close: 'Fermer',
     ctaNote: 'Déchiffré entièrement dans votre navigateur.', sendBack: 'Envoyer une note →',
-    t1Title: '01 / Clés dans le #hash', t1Desc: 'Les fragments ne transitent jamais par HTTP.',
-    t2Title: '02 / Lecture unique en RAM', t2Desc: 'Aucune écriture disque, supprimé à la lecture.',
-    t3Title: '03 / Sans compte ni cookie', t3Desc: 'Zéro suivi, zéro localStorage.',
+    t1Title: '01 / Clé dans le lien', t1Desc: 'La clé n’est jamais envoyée au serveur.',
+    t2Title: '02 / Effacé à la lecture', t2Desc: 'Les notes uniques disparaissent dès l’ouverture.',
+    t3Title: '03 / Sans compte ni cookie', t3Desc: 'Aucun suivi. Écrivez, envoyez, fermez.',
+    howItWorks: 'Comment ça marche ? →', whyTitle: 'Quand utiliser TilePress ?',
+    w1Title: 'Mots de passe & clés', w1Desc: 'Partagez vos accès sans les laisser dans l’historique de chat.',
+    w2Title: 'PDF et documents privés', w2Desc: 'Supprimés dès la première lecture, absents des sauvegardes.',
+    w3Title: 'PC ↔ Mobile par QR', w3Desc: 'Transférez un fichier sans vous connecter sur un autre appareil.',
+    w4Title: 'Sans numéro de téléphone', w4Desc: 'Envoyez à un client via un simple lien, sans compte.',
     footerLeft: 'TILEPRESS // TRANSFERT CHIFFRÉ ZERO-KNOWLEDGE',
     quotaUsed: '{n} fichier(s) · {used} / 15 Mo ({free} libre)',
     errTooLarge: 'Fichier trop lourd ({free} restant)', sendViaP2p: 'Envoyer en P2P direct →', errPayloadLimit: 'La taille dépasse la limite de 15 Mo',
@@ -955,10 +1049,11 @@ Object.assign(I18N, {
     p2pStartErr: 'Impossible de lancer le P2P', p2pConnecting: 'Connexion à l’émetteur…',
     p2pJoining: 'Connexion au canal…', p2pReceiving: 'Réception directe…',
     p2pReadySave: 'Reçu — prêt à enregistrer !', p2pRoomNotFound: 'Salon introuvable ou expiré',
-    p2pStoppedToast: 'Session P2P fermée'
+    p2pStoppedToast: 'Session P2P fermée', p2pTabWarn: 'Gardez cet onglet ouvert — le fermer arrête le transfert.', p2pFallbackLabel: 'Utiliser un lien chiffré unique en cas d’échec direct (≤ 15 Mo)', p2pFallbackRunning: 'Direct bloqué — création du lien chiffré…', p2pFallbackDone: 'Direct bloqué — lien chiffré prêt !'
   },
   pt: {
-    tabDrop: 'Enviar', tabP2p: 'P2P ao vivo', tabOpen: 'Abrir', clear: 'Limpar',
+    pageTitle: 'TilePress — Envie uma vez. Sem rastros.',
+    tabDrop: 'Enviar', tabP2p: 'Envio direto', tabOpen: 'Abrir link', clear: 'Limpar',
     kicker: 'ZERO-KNOWLEDGE · AUTOEXPIRA · 15 MB MÁX',
     heroTitle: 'Envie uma vez. Sem rastros.', pickTimeCallout: 'Escolher tempo',
     heroSub: 'Notas criptografadas, capturas e vídeos curtos — a chave fica no fragmento da URL e nunca chega ao servidor.',
@@ -969,8 +1064,8 @@ Object.assign(I18N, {
     expLabel: 'EXPIRA', ttl5: '5 min', ttl15: '15 min', ttl30: '30 min', ttl60: '1 hora', ttl180: '3 horas', ttl1440: '24 horas',
     policyLabel: 'POLÍTICA', burnLabel: 'Apagar ao ler',
     localNote: 'Criptografado localmente antes do envio', offlineNote: 'Modo offline',
-    offlineBtn: 'Código offline', genOfflineBtn: 'Gerar código →', createBtn: 'Criar link →',
-    copyLink: 'Copiar link', qrBtn: 'QR', dlTxt: 'Baixar .txt', dlMedia: 'Baixar', revokeBtn: 'Destruir', revokedToast: 'Link destruído', revokeErr: 'Falha ao destruir', expiresIn: 'restam {t}', expiredTag: 'Expirado',
+    offlineBtn: 'Código offline', offlineSub: 'Para compartilhar sem internet', genOfflineBtn: 'Gerar código →', createBtn: 'Criar link →',
+    copyLink: 'Copiar link', qrBtn: 'QR', dlTxt: 'Baixar .txt', dlMedia: 'Baixar', revokeBtn: 'Excluir link', revokeConfirm: 'Confirmar?', burnSelfWarn: 'Link único: não abra você mesmo — envie direto ao destinatário.', revokedToast: 'Link excluído', revokeErr: 'Falha ao excluir', expiresIn: 'restam {t}', expiredTag: 'Expirado',
     proofToggle: 'Ver o que o servidor recebeu',
     p2pTitle: 'Solte um arquivo para P2P direto',
     p2pSub: 'Sem limite de tamanho. Via WebRTC DTLS — nunca armazenado online. Mantenha esta aba aberta.',
@@ -982,9 +1077,14 @@ Object.assign(I18N, {
     decryptedBadge: 'Descriptografado localmente', badgeBurnRam: 'Descriptografado · apagado da RAM', badgeOffline: 'Descriptografado offline',
     copyText: 'Copiar texto', close: 'Fechar',
     ctaNote: 'Descriptografado totalmente no navegador.', sendBack: 'Enviar uma nota →',
-    t1Title: '01 / Chaves no #hash', t1Desc: 'Fragmentos nunca trafegam por HTTP.',
-    t2Title: '02 / Notas efêmeras em RAM', t2Desc: 'Não tocam o disco e somem ao abrir.',
-    t3Title: '03 / Sem contas ou cookies', t3Desc: 'Zero rastreamento, zero localStorage.',
+    t1Title: '01 / Chave só no link', t1Desc: 'A chave nunca é enviada ao servidor.',
+    t2Title: '02 / Apagado ao abrir', t2Desc: 'Notas únicas somem após a primeira leitura.',
+    t3Title: '03 / Sem contas ou cookies', t3Desc: 'Sem cadastro nem rastreamento.',
+    howItWorks: 'Como funciona? →', whyTitle: 'Quando usar o TilePress?',
+    w1Title: 'Senhas e chaves', w1Desc: 'Compartilhe acessos sem deixá-los no histórico de chat.',
+    w2Title: 'PDFs e documentos privados', w2Desc: 'Apagados após uma leitura, fora dos backups.',
+    w3Title: 'PC ↔ Celular por QR', w3Desc: 'Envie arquivos sem fazer login em outro dispositivo.',
+    w4Title: 'Sem número de telefone', w4Desc: 'Envie para clientes com um link — sem conta nem app.',
     footerLeft: 'TILEPRESS // TRANSFERÊNCIA ZERO-KNOWLEDGE',
     quotaUsed: '{n} arquivo(s) · {used} / 15 MB ({free} livre)',
     errTooLarge: 'Arquivo muito grande ({free} restante)', sendViaP2p: 'Enviar via P2P ao vivo →', errPayloadLimit: 'O total excede o limite de 15 MB',
@@ -1013,10 +1113,11 @@ Object.assign(I18N, {
     p2pStartErr: 'Não foi possível iniciar P2P', p2pConnecting: 'Conectando ao remetente…',
     p2pJoining: 'Entrando no canal…', p2pReceiving: 'Recebendo diretamente…',
     p2pReadySave: 'Recebido — pronto para salvar!', p2pRoomNotFound: 'Sala não encontrada ou expirada',
-    p2pStoppedToast: 'Sessão P2P encerrada'
+    p2pStoppedToast: 'Sessão P2P encerrada', p2pTabWarn: 'Mantenha esta aba aberta — fechá-la interrompe o envio.', p2pFallbackLabel: 'Usar link criptografado único se falhar o envio direto (≤ 15 MB)', p2pFallbackRunning: 'Direto bloqueado — criando link criptografado…', p2pFallbackDone: 'Direto bloqueado — link criptografado pronto!'
   },
   ru: {
-    tabDrop: 'Отправить', tabP2p: 'Live P2P', tabOpen: 'Открыть', clear: 'Очистить',
+    pageTitle: 'TilePress — Отправь раз. Без следов.',
+    tabDrop: 'Отправить', tabP2p: 'Прямая передача', tabOpen: 'Открыть ссылку', clear: 'Очистить',
     kicker: 'ZERO-KNOWLEDGE · АВТОУДАЛЕНИЕ · 15 МБ',
     heroTitle: 'Отправь раз. Без следов.', pickTimeCallout: 'Выбрать срок',
     heroSub: 'Зашифрованные заметки, скриншоты и короткие видео — ключ остаётся в #фрагменте ссылки и не попадает на сервер.',
@@ -1027,8 +1128,8 @@ Object.assign(I18N, {
     expLabel: 'СРОК', ttl5: '5 мин', ttl15: '15 мин', ttl30: '30 мин', ttl60: '1 час', ttl180: '3 часа', ttl1440: '24 часа',
     policyLabel: 'ПРАВИЛО', burnLabel: 'Удалить после чтения',
     localNote: 'Шифруется локально в браузере', offlineNote: 'Офлайн-режим',
-    offlineBtn: 'Офлайн-код', genOfflineBtn: 'Создать код →', createBtn: 'Создать ссылку →',
-    copyLink: 'Копировать', qrBtn: 'QR', dlTxt: 'Скачать .txt', dlMedia: 'Скачать', revokeBtn: 'Удалить', revokedToast: 'Ссылка удалена', revokeErr: 'Не удалось удалить', expiresIn: 'осталось {t}', expiredTag: 'Истекло',
+    offlineBtn: 'Офлайн-код', offlineSub: 'Для отправки без интернета', genOfflineBtn: 'Создать код →', createBtn: 'Создать ссылку →',
+    copyLink: 'Копировать', qrBtn: 'QR', dlTxt: 'Скачать .txt', dlMedia: 'Скачать', revokeBtn: 'Удалить ссылку', revokeConfirm: 'Точно удалить?', burnSelfWarn: 'Одноразовая ссылка: не открывайте сами — сразу отправьте получателю.', revokedToast: 'Ссылка удалена', revokeErr: 'Не удалось удалить', expiresIn: 'осталось {t}', expiredTag: 'Истекло',
     proofToggle: 'Что получил сервер?',
     p2pTitle: 'Перетащите файл для прямой P2P-передачи',
     p2pSub: 'Без лимита размера. Напрямую через WebRTC DTLS — ничего не хранится на сервере. Не закрывайте вкладку.',
@@ -1040,9 +1141,14 @@ Object.assign(I18N, {
     decryptedBadge: 'Расшифровано локально', badgeBurnRam: 'Расшифровано · удалено из RAM', badgeOffline: 'Расшифровано офлайн',
     copyText: 'Копировать текст', close: 'Закрыть',
     ctaNote: 'Расшифровано полностью в вашем браузере.', sendBack: 'Отправить заметку →',
-    t1Title: '01 / Ключ в #hash', t1Desc: 'Фрагмент URL никогда не отправляется по HTTP.',
-    t2Title: '02 / Одноразовые заметки в RAM', t2Desc: 'Не пишутся на диск и исчезают при открытии.',
-    t3Title: '03 / Без аккаунтов и cookie', t3Desc: 'Ноль трекинга и localStorage.',
+    t1Title: '01 / Ключ только в ссылке', t1Desc: 'Ключ никогда не отправляется на сервер.',
+    t2Title: '02 / Удаляется после чтения', t2Desc: 'Одноразовые заметки исчезают сразу при открытии.',
+    t3Title: '03 / Без аккаунтов и cookie', t3Desc: 'Без регистрации и отслеживания.',
+    howItWorks: 'Как это работает? →', whyTitle: 'Когда нужен TilePress?',
+    w1Title: 'Пароли и ключи', w1Desc: 'Передавайте доступы, не оставляя их в истории чатов.',
+    w2Title: 'Личные PDF и документы', w2Desc: 'Удаляются после одного чтения и не попадают в бэкапы.',
+    w3Title: 'ПК ↔ Телефон по QR', w3Desc: 'Передайте файл без входа в аккаунт на другом устройстве.',
+    w4Title: 'Без номера телефона', w4Desc: 'Отправьте клиенту одной ссылкой — без регистрации и приложений.',
     footerLeft: 'TILEPRESS // ЗАШИФРОВАННАЯ ПЕРЕДАЧА',
     quotaUsed: '{n} файл(ов) · {used} / 15 МБ ({free} свободно)',
     errTooLarge: 'Файл слишком большой (осталось {free})', sendViaP2p: 'Отправить через Live P2P →', errPayloadLimit: 'Размер превышает лимит 15 МБ',
@@ -1071,7 +1177,7 @@ Object.assign(I18N, {
     p2pStartErr: 'Не удалось запустить P2P', p2pConnecting: 'Подключение к отправителю…',
     p2pJoining: 'Вход в канал…', p2pReceiving: 'Прямой приём…',
     p2pReadySave: 'Получено — готово к сохранению!', p2pRoomNotFound: 'Комната не найдена или истекла',
-    p2pStoppedToast: 'P2P-сессия закрыта'
+    p2pStoppedToast: 'P2P-сессия закрыта', p2pTabWarn: 'Не закрывайте вкладку — иначе передача остановится.', p2pFallbackLabel: 'Использовать одноразовую ссылку при сбое прямой связи (≤ 15 МБ)', p2pFallbackRunning: 'Прямая связь заблокирована — создаём ссылку…', p2pFallbackDone: 'Прямая связь заблокирована — ссылка готова!'
   }
 });
 
@@ -1130,6 +1236,7 @@ function applyLanguage(code) {
   currentLang = lang;
   const dict = I18N[lang];
   document.documentElement.lang = lang;
+  if (dict.pageTitle) document.title = dict.pageTitle;
   const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     const k = node.getAttribute('data-i18n');
@@ -1780,6 +1887,8 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
     el.p2pFill.style.width = '0%';
     el.p2pSpeed.textContent = '';
     el.p2pLinkBox.classList.add('hidden');
+    el.p2pTabWarn?.classList.add('hidden');
+    el.p2pFallbackRow?.classList.add('hidden');
     el.p2pCopyBtn.classList.add('hidden');
     el.p2pQrBtn?.classList.add('hidden');
     el.p2pQrBox?.classList.add('hidden');
@@ -1848,20 +1957,62 @@ function createP2PController({ el, hasApi, toast, copyText, switchTab }) {
       p2pState.link = room.url;
       el.p2pLinkBox.textContent = room.url;
       el.p2pLinkBox.classList.remove('hidden');
+      el.p2pTabWarn?.classList.remove('hidden');
+      el.p2pFallbackRow?.classList.toggle('hidden', totalBytes > MAX_TOTAL_BYTES);
       el.p2pCopyBtn.classList.remove('hidden');
       el.p2pQrBtn?.classList.remove('hidden');
+      if (el.p2pQrBox) {
+        const svg = renderQrSvg(room.url, 156);
+        if (svg) { el.p2pQrBox.innerHTML = svg; el.p2pQrBox.classList.remove('hidden'); }
+      }
       setStatus(tr('p2pWaiting'));
       copyText(room.url).then((ok) => { if (ok) toast(tr('p2pCopied')); });
+
+      let fallbackStarted = false;
+      async function runEncryptedFallback() {
+        if (fallbackStarted || totalBytes > MAX_TOTAL_BYTES || !el.p2pFallbackToggle?.checked) return false;
+        fallbackStarted = true;
+        setStatus(tr('p2pFallbackRunning'));
+        try {
+          const prepared = await Promise.all(fileList.map((f) => prepareMedia(f)));
+          const { payload, autoKey } = await encodeWithAutoKey('', prepared);
+          if (payload.length > MAX_SERVER_PAYLOAD) return false;
+          const fbRes = await fetch(API_BASE, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ payload, ttlMinutes: 60, burn: true })
+          });
+          if (!fbRes.ok) return false;
+          const saved = await fbRes.json();
+          const finalUrl = `${saved.url}.${autoKey}`;
+          p2pState.link = finalUrl;
+          el.p2pLinkBox.textContent = finalUrl;
+          el.p2pTabWarn?.classList.add('hidden');
+          el.p2pFallbackRow?.classList.add('hidden');
+          if (el.p2pQrBox) {
+            const svg = renderQrSvg(finalUrl, 156);
+            if (svg) { el.p2pQrBox.innerHTML = svg; el.p2pQrBox.classList.remove('hidden'); }
+          }
+          el.p2pFill.style.width = '100%';
+          setStatus(tr('p2pFallbackDone'), 'live');
+          copyText(finalUrl).then((ok) => { if (ok) toast(tr('toastLinkCopied')); });
+          return true;
+        } catch {
+          return false;
+        }
+      }
 
       const pc = new RTCPeerConnection({ iceServers: P2P_ICE });
       p2pState.pc = pc;
       pc.onicecandidate = (e) => {
         if (e.candidate && p2pState.roomId) sendSignal(p2pState.roomId, 'sender', 'candidate', e.candidate).catch(() => {});
       };
-      pc.onconnectionstatechange = () => {
+      pc.onconnectionstatechange = async () => {
         if (pc.connectionState === 'connected') setStatus(tr('p2pStreaming'), 'live');
-        if (pc.connectionState === 'failed') setStatus(tr('p2pFirewallErr'), 'err');
-        else if (pc.connectionState === 'disconnected') setStatus(tr('p2pDisconnected'), 'err');
+        if (pc.connectionState === 'failed') {
+          const switched = await runEncryptedFallback();
+          if (!switched) setStatus(tr('p2pFirewallErr'), 'err');
+        } else if (pc.connectionState === 'disconnected') setStatus(tr('p2pDisconnected'), 'err');
       };
 
       const dc = pc.createDataChannel('tilepress', { ordered: true });
@@ -2070,6 +2221,9 @@ const el = {
   p2pFileName: $('p2pFileName'),
   p2pFileSize: $('p2pFileSize'),
   p2pLinkBox: $('p2pLinkBox'),
+  p2pTabWarn: $('p2pTabWarn'),
+  p2pFallbackRow: $('p2pFallbackRow'),
+  p2pFallbackToggle: $('p2pFallbackToggle'),
   p2pQrBox: $('p2pQrBox'),
   p2pFill: $('p2pFill'),
   p2pDot: $('p2pDot'),
@@ -2112,6 +2266,7 @@ const el = {
   shortBtn: $('shortBtn'),
   outBox: $('outBox'),
   shortUrlBox: $('shortUrlBox'),
+  burnSelfWarn: $('burnSelfWarn'),
   outInfo: $('outInfo'),
   qrBtn: $('qrBtn'),
   qrBox: $('qrBox'),
@@ -2145,8 +2300,19 @@ const state = {
   lastDeleteToken: '',
   outExpiresAtMs: 0,
   outBaseInfo: '',
-  countdownTimer: null
+  countdownTimer: null,
+  revokeTimer: null,
+  revokeArmed: false
 };
+
+function resetRevokeConfirm() {
+  state.revokeArmed = false;
+  if (state.revokeTimer) { clearTimeout(state.revokeTimer); state.revokeTimer = null; }
+  if (el.revokeBtn) {
+    el.revokeBtn.classList.remove('confirming');
+    el.revokeBtn.textContent = tr('revokeBtn');
+  }
+}
 
 function stopOutCountdown() {
   if (state.countdownTimer) { clearInterval(state.countdownTimer); state.countdownTimer = null; }
@@ -2532,7 +2698,8 @@ function resetAll(switchToWrite = false) {
   clearAttachedMedia(); revokeReaderUrls();
   el.outCode.textContent = ''; el.shortUrlBox.textContent = '';
   el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
-  el.revokeBtn?.classList.add('hidden');
+  el.burnSelfWarn?.classList.add('hidden');
+  resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
   el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
   el.readerGallery.innerHTML = '';
   el.outBox.classList.remove('show'); el.keyBox.classList.remove('show');
@@ -2596,8 +2763,10 @@ el.shortBtn.addEventListener('click', async () => {
     state.lastDeleteToken = data.deleteToken || '';
     el.shortUrlBox.textContent = finalUrl;
     el.shortUrlBox.classList.remove('hidden');
+    el.burnSelfWarn?.classList.toggle('hidden', !data.burn);
     el.qrBtn?.classList.remove('hidden');
     el.qrBox?.classList.add('hidden');
+    resetRevokeConfirm();
     el.revokeBtn?.classList.toggle('hidden', !state.lastDeleteToken);
     el.outCode.classList.add('hidden');
     el.proofToggle.classList.remove('hidden');
@@ -2623,8 +2792,9 @@ el.offlineBtn.addEventListener('click', async () => {
     stopOutCountdown();
     const code = await encodeNote(text, el.writeKey.value, state.attachedMedia);
     state.lastOutput = code; state.lastOfflinePayload = code; state.lastCreatedId = ''; state.lastDeleteToken = '';
-    el.shortUrlBox.classList.add('hidden'); el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
-    el.revokeBtn?.classList.add('hidden');
+    el.shortUrlBox.classList.add('hidden'); el.burnSelfWarn?.classList.add('hidden');
+    el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+    resetRevokeConfirm(); el.revokeBtn?.classList.add('hidden');
     el.proofToggle.classList.add('hidden'); el.proofBox.classList.add('hidden');
     el.outCode.textContent = code.length > 4000 ? `${code.slice(0, 1800)}… (${formatBytes(code.length)})` : code;
     el.outCode.classList.remove('hidden');
@@ -2646,6 +2816,14 @@ el.downloadBtn.addEventListener('click', () => {
 });
 el.revokeBtn?.addEventListener('click', async () => {
   if (!state.lastCreatedId || !state.lastDeleteToken) return;
+  if (!state.revokeArmed) {
+    state.revokeArmed = true;
+    el.revokeBtn.classList.add('confirming');
+    el.revokeBtn.textContent = tr('revokeConfirm');
+    state.revokeTimer = setTimeout(resetRevokeConfirm, 4500);
+    return;
+  }
+  resetRevokeConfirm();
   el.revokeBtn.disabled = true;
   try {
     const res = await fetch(`${API_BASE}/${encodeURIComponent(state.lastCreatedId)}`, {
@@ -2655,7 +2833,8 @@ el.revokeBtn?.addEventListener('click', async () => {
     if (!res.ok && res.status !== 404) throw new Error('revoke');
     stopOutCountdown();
     state.lastCreatedId = ''; state.lastDeleteToken = ''; state.lastOutput = '';
-    el.shortUrlBox.textContent = ''; el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
+    el.shortUrlBox.textContent = ''; el.burnSelfWarn?.classList.add('hidden');
+    el.qrBtn?.classList.add('hidden'); el.qrBox?.classList.add('hidden');
     el.revokeBtn.classList.add('hidden'); el.outBox.classList.remove('show');
     toast(tr('revokedToast'));
   } catch {
@@ -2723,7 +2902,6 @@ el.ttlStamp?.addEventListener('click', () => {
   el.ttlSelect.value = TTL_STEPS[(idx + 1) % TTL_STEPS.length];
   syncStamp(true);
 });
-$('stampCallout')?.addEventListener('click', () => el.ttlStamp?.click());
 
 if (el.langSelect) {
   const initialLang = applyLanguage(detectLanguage());
